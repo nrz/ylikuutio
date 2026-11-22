@@ -37,11 +37,6 @@ namespace yli::load
     struct LoadFbxStruct;
 }
 
-namespace yli::ontology
-{
-    class Ecosystem;
-}
-
 namespace yli::render
 {
     enum class GraphicsApiBackend;

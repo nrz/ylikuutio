@@ -37,11 +37,6 @@ namespace yli::load
     struct LoadFbxStruct;
 }
 
-namespace yli::ontology
-{
-    class Scene;
-}
-
 namespace yli::render
 {
     MeshModule::MeshModule(
