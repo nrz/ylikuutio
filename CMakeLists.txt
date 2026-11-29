@@ -1275,6 +1275,7 @@ if (DO_UNIT_TESTS_WITH_GOOGLE_TEST)
             code/hirvi/lisp/hirvi_console_callbacks.cpp
             code/hirvi/lisp/hirvi_console_callbacks.hpp
             code/hirvi/tests/test_hirvi_application.cpp
+            code/hirvi/tests/test_hirvi_ecosystem.cpp
             code/hirvi/tests/test_hirvi_scene.cpp
             code/hirvi/tests/test_hirvi_scene_struct.cpp
             code/hirvi/tests/test_callback_engine.cpp
