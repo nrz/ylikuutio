@@ -20,6 +20,7 @@
 
 #include "hirvi_application_callback.hpp"
 #include "code/hirvi/data/datatype.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem.hpp"
 #include "code/hirvi/ontology/hirvi_scene.hpp"
 #include "code/hirvi/ontology/police_control_center.hpp"
 #include "code/ylikuutio/core/system_factory.hpp"
@@ -59,6 +60,10 @@ namespace yli::ontology
 
 namespace hirvi::ontology
 {
+    class HirviEcosystem;
+    class SphereShape;
+    class BoxShape;
+    class CapsuleShape;
     class Cat;
     class Elk;
     class PoliceBear;
@@ -73,6 +78,10 @@ namespace hirvi::ontology
 namespace hirvi::core
 {
     // Allocators for custom types.
+    using HirviEcosystemMemoryAllocator = yli::memory::MemoryAllocator<ontology::HirviEcosystem, 256>;
+    using SphereShapeMemoryAllocator = yli::memory::MemoryAllocator<ontology::SphereShape, 256>;
+    using BoxShapeMemoryAllocator = yli::memory::MemoryAllocator<ontology::BoxShape, 256>;
+    using CapsuleShapeMemoryAllocator = yli::memory::MemoryAllocator<ontology::CapsuleShape, 256>;
     using HirviSceneMemoryAllocator = yli::memory::MemoryAllocator<ontology::HirviScene, 256>;
     using PoliceControlCenterMemoryAllocator = yli::memory::MemoryAllocator<ontology::PoliceControlCenter, 256>;
     using CatMemoryAllocator = yli::memory::MemoryAllocator<ontology::Cat, 256>;
@@ -96,7 +105,7 @@ namespace hirvi::core
 
         [[nodiscard]] ontology::HirviScene* create_helsinki_scene() const;
 
-        [[nodiscard]] yli::ontology::Ecosystem* create_earth_ecosystem() const;
+        [[nodiscard]] ontology::HirviEcosystem* create_earth_ecosystem() const;
 
         yli::memory::MemorySystem<data::Datatype> memory_system { data::UNIVERSE };
         yli::ontology::EntityFactory<data::Datatype> entity_factory;

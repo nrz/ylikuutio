@@ -82,6 +82,7 @@ namespace yli::render
 
 namespace yli::ontology
 {
+    class Ecosystem;
     class Scene;
     class Camera;
     class Console;
@@ -487,6 +488,12 @@ namespace yli::ontology
         // `std::numeric_limits<std::size_t>::max()` means that `current_time_before_reading_keyboard` is not defined.
         std::uint32_t current_time_before_reading_keyboard { std::numeric_limits<std::uint32_t>::max() };
     };
+
+    template<>
+    inline GenericParentModule* Universe::get_generic_parent_module<Ecosystem>()
+    {
+        return &this->parent_of_ecosystems;
+    }
 
     template<>
     inline GenericParentModule* Universe::get_generic_parent_module<Scene>()

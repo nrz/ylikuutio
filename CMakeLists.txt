@@ -1027,6 +1027,9 @@ add_library(hirvi_lib STATIC
         code/hirvi/ontology/emancipation_module.hpp
         code/hirvi/ontology/fly_ability.cpp
         code/hirvi/ontology/fly_ability.hpp
+        code/hirvi/ontology/hirvi_ecosystem.cpp
+        code/hirvi/ontology/hirvi_ecosystem.hpp
+        code/hirvi/ontology/hirvi_ecosystem_struct.hpp
         code/hirvi/ontology/hirvi_scene.cpp
         code/hirvi/ontology/hirvi_scene.hpp
         code/hirvi/ontology/hirvi_scene_struct.hpp
@@ -1064,6 +1067,9 @@ add_library(hirvi_lib STATIC
         code/hirvi/ontology/police_tram_struct.hpp
         code/hirvi/ontology/run_ability.cpp
         code/hirvi/ontology/run_ability.hpp
+        code/hirvi/ontology/sphere_shape.cpp
+        code/hirvi/ontology/sphere_shape.hpp
+        code/hirvi/ontology/sphere_shape_struct.hpp
         code/hirvi/ontology/swim_ability.cpp
         code/hirvi/ontology/swim_ability.hpp
         code/hirvi/ontology/train.cpp

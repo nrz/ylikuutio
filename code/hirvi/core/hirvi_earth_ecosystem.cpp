@@ -16,11 +16,12 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "hirvi_core.hpp"
-#include "code/ylikuutio/ontology/ecosystem.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem.hpp"
+#include "code/hirvi/ontology/sphere_shape.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem_struct.hpp"
 #include "code/ylikuutio/ontology/pipeline.hpp"
 #include "code/ylikuutio/ontology/symbiosis.hpp"
 #include "code/ylikuutio/ontology/request.hpp"
-#include "code/ylikuutio/ontology/ecosystem_struct.hpp"
 #include "code/ylikuutio/ontology/pipeline_struct.hpp"
 #include "code/ylikuutio/ontology/symbiosis_struct.hpp"
 #include <ufbx.h>
@@ -37,15 +38,21 @@ namespace hirvi::core
 {
     using namespace yli::ontology;
 
-    Ecosystem* HirviCore::create_earth_ecosystem() const
+    ontology::HirviEcosystem* HirviCore::create_earth_ecosystem() const
     {
         // Earth `Ecosystem` begins here.
 
         std::cout << "Creating Entity* earth_ecosystem and its contents ...\n";
-        EcosystemStruct earth_ecosystem_struct;
+        ontology::HirviEcosystemStruct earth_ecosystem_struct;
         earth_ecosystem_struct.global_name = "earth_ecosystem";
-        std::cout << "Creating Ecosystem* earth_ecosystem ...\n";
-        Ecosystem* const earth_ecosystem = this->entity_factory.create_ecosystem(earth_ecosystem_struct);
+        std::cout << "Creating HirviEcosystem* earth_ecosystem ...\n";
+        ontology::HirviEcosystem* const earth_ecosystem = this->entity_factory.create_ecosystem_derivative<
+            ontology::HirviEcosystem,
+            HirviEcosystemMemoryAllocator,
+            ontology::HirviEcosystemStruct>(
+            data::HIRVI_ECOSYSTEM,
+            earth_ecosystem_struct,
+            *this);
 
         if (earth_ecosystem == nullptr)
         {

@@ -146,6 +146,10 @@ namespace hirvi::data
         // `yli::ontology` datatypes, 'compute' path.
         COMPUTE_TASK                = 280, // CTSK
         // Custom datatypes of Hirvi.
+        HIRVI_ECOSYSTEM   = 400, // HECO
+        SPHERE_SHAPE      = 401, // SPHS
+        BOX_SHAPE         = 402, // BOXS
+        CAPSULE_SHAPE     = 403, // CAPS
         HIRVI_SCENE       = 500, // HSCE
         POLICE_CONTROL_CENTER = 501, // PCON
         CAT               = 511, // CAT!

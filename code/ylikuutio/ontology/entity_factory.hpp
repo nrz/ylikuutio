@@ -139,6 +139,14 @@ namespace yli::ontology
             std::derived_from<T, Entity> && (!std::same_as<T, Universe>);
 
     template<typename T>
+    concept EcosystemDerivative =
+            std::derived_from<T, Ecosystem> && (!std::same_as<T, Ecosystem>);
+
+    template<typename T>
+    concept EcosystemOrEcosystemDerivative =
+            std::derived_from<T, Ecosystem>;
+
+    template<typename T>
     concept SceneDerivative =
             std::derived_from<T, Scene> && (!std::same_as<T, Scene>);
 
@@ -157,6 +165,10 @@ namespace yli::ontology
     template<typename T>
     concept HolobiontOrHolobiontDerivative =
             std::derived_from<T, Holobiont>;
+
+    template<typename T>
+    concept EcosystemStructDerivativeOrEcosystemStruct =
+            std::derived_from<T, EcosystemStruct>;
 
     template<typename T>
     concept SceneStructDerivativeOrSceneStruct =
@@ -840,6 +852,22 @@ namespace yli::ontology
                 callback);
             abstract_console_lisp_function_overload->set_global_name(name);
             return abstract_console_lisp_function_overload;
+        }
+
+        template<EcosystemDerivative T, typename EcosystemDerivativeMemoryAllocator,
+            EcosystemStructDerivativeOrEcosystemStruct EcosystemDerivativeStruct, typename... ModuleArgs>
+        T* create_ecosystem_derivative(
+            TypeEnumType ecosystem_derivative_type,
+            const EcosystemDerivativeStruct& ecosystem_derivative_struct,
+            ModuleArgs&&... module_args) const
+        {
+            return static_cast<T*>(this->template create_child_of_known_parent_type<
+                T, Ecosystem, Universe, EcosystemDerivativeMemoryAllocator, EcosystemDerivativeStruct>(
+                ecosystem_derivative_type,
+                Request<Universe>(&this->get_universe()),
+                ecosystem_derivative_struct,
+                // Feature modules.
+                std::forward<ModuleArgs>(module_args)...));
         }
 
         template<SceneDerivative T, typename SceneDerivativeMemoryAllocator,

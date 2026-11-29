@@ -50,8 +50,9 @@ namespace yli::ontology
     class Scene;
     struct EcosystemStruct;
 
-    class Ecosystem final : public Entity
+    class Ecosystem : public Entity
     {
+    public:
         Ecosystem(
             memory::AllocationData&& allocation_data,
             core::Application& application,
@@ -61,7 +62,6 @@ namespace yli::ontology
 
         ~Ecosystem() override = default;
 
-    public:
         Ecosystem(const Ecosystem&) = delete; // Delete copy constructor.
         Ecosystem& operator=(const Ecosystem&) = delete; // Delete copy assignment.
 
