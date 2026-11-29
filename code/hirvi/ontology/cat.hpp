@@ -19,6 +19,7 @@
 #define HIRVI_ONTOLOGY_CAT_HPP_INCLUDED
 
 #include "code/ylikuutio/ontology/object.hpp"
+#include "code/ylikuutio/ontology/child_module.hpp"
 #include "code/ylikuutio/snippets/locomotion/gait_module.hpp"
 #include "code/ylikuutio/snippets/locomotion/climb_module.hpp"
 
