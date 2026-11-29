@@ -26,8 +26,6 @@
 #include <string_view> // std::string_view
 #include <utility>     // std::move
 
-#include "code/ylikuutio/ontology/sphere_shape_struct.hpp"
-
 namespace yli::core
 {
     class Application;
