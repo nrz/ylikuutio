@@ -45,6 +45,8 @@ namespace yli::ontology
 
 namespace hirvi::ontology
 {
+    struct RigidBodyModuleStruct;
+
     PoliceCar::PoliceCar(
         yli::memory::AllocationData&& allocation_data,
         yli::core::Application& application,
@@ -53,7 +55,9 @@ namespace hirvi::ontology
         yli::ontology::GenericParentModule* const hirvi_scene_parent,
         yli::ontology::GenericMasterModule* const movable_controller_master,
         yli::ontology::GenericMasterModule* const symbiosis_master,
+        yli::ontology::GenericMasterModule* const sphere_shape_master,
         yli::ontology::GenericMasterModule* const police_control_center_master,
+        const RigidBodyModuleStruct& rigid_body_module_struct,
         const yli::ontology::LocomotionModuleStruct& road_vehicle_struct)
         : Holobiont(
               std::move(allocation_data),
@@ -64,6 +68,7 @@ namespace hirvi::ontology
               movable_controller_master,
               symbiosis_master),
           child_of_hirvi_scene(hirvi_scene_parent, *this),
+          rigid_body_apprentice_of_spherical_shape(rigid_body_module_struct, sphere_shape_master, this),
           police(police_control_center_master, this),
           road_vehicle(road_vehicle_struct)
     { }

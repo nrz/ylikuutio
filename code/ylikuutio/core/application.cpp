@@ -40,6 +40,11 @@ namespace yli::ontology
     class Universe;
 }
 
+namespace yli::physics
+{
+    class PhysicsSystem;
+}
+
 namespace yli::core
 {
     Application::Application(const int argc, const char* const argv[])
@@ -67,6 +72,11 @@ namespace yli::core
     }
 
     audio::AudioSystem* Application::get_audio_system() const
+    {
+        return nullptr; // `override` this in the inherited class.
+    }
+
+    physics::PhysicsSystem* Application::get_physics_system() const
     {
         return nullptr; // `override` this in the inherited class.
     }

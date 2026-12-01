@@ -16,14 +16,17 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "hirvi_core.hpp"
+#include "code/hirvi/ontology/sphere_shape.hpp"
 #include "code/hirvi/ontology/hirvi_scene.hpp"
 #include "code/hirvi/ontology/police_control_center.hpp"
 #include "code/hirvi/ontology/cat.hpp"
 #include "code/hirvi/ontology/elk.hpp"
 #include "code/hirvi/ontology/police_bear.hpp"
 #include "code/hirvi/ontology/police_car.hpp"
+#include "code/hirvi/ontology/rigid_body_module_struct.hpp"
 #include "code/hirvi/ontology/hirvi_scene_struct.hpp"
 #include "code/hirvi/ontology/police_control_center_struct.hpp"
+#include "code/hirvi/ontology/cat_struct.hpp"
 #include "code/hirvi/ontology/elk_struct.hpp"
 #include "code/hirvi/ontology/police_bear_struct.hpp"
 #include "code/hirvi/ontology/police_car_struct.hpp"
@@ -46,6 +49,13 @@
 #include "code/ylikuutio/ontology/object_struct.hpp"
 #include "code/ylikuutio/ontology/camera_struct.hpp"
 #include "code/ylikuutio/ontology/movable_controller_struct.hpp"
+#include "code/ylikuutio/physics/layers.hpp"
+
+#include "Jolt/Jolt.h"
+#include "Jolt/Math/Real.h"
+#include "Jolt/Math/Quat.h"
+#include "Jolt/Physics/Body/MotionType.h"
+#include "Jolt/Physics/Collision/Shape/SphereShape.h"
 
 // Include GLM
 #ifndef __GLM_GLM_HPP_INCLUDED
@@ -509,7 +519,11 @@ namespace hirvi::core
             return nullptr;
         }
 
-        ObjectStruct cat1_object_struct { Request<Scene>("helsinki_scene"), Request(cat_species) };
+        ontology::CatStruct cat1_object_struct {
+            Request<Scene>("helsinki_scene"),
+            Request(cat_species),
+            Request<ontology::SphereShape>("sphere_half_meter_radius")
+        };
         cat1_object_struct.global_name = "cat1";
         cat1_object_struct.local_name = "kissa1";
         cat1_object_struct.initial_rotate_vectors = { glm::vec3(0.0f, 0.0f, 1.0f) };
@@ -517,20 +531,34 @@ namespace hirvi::core
         cat1_object_struct.original_scale_vector = glm::vec3(10.0f, 10.0f, 10.0f);
         cat1_object_struct.cartesian_coordinates = CartesianCoordinatesModule(500.00f, -1000.00f, 100.00f);
 
+        ontology::RigidBodyModuleStruct cat1_rigid_body_module_struct {
+            Request<ontology::SphereShape>("sphere_half_meter_radius"),
+            JPH::RVec3 {
+                cat1_object_struct.cartesian_coordinates.get_x(),
+                cat1_object_struct.cartesian_coordinates.get_y(),
+                cat1_object_struct.cartesian_coordinates.get_z()
+            },
+            JPH::Quat::sIdentity(),
+            JPH::EMotionType::Dynamic,
+            yli::physics::layers::MOVING
+        };
+
         LocomotionModuleStruct cat1_walk_struct(1.0f); // 3.6 km/h.
         LocomotionModuleStruct cat1_trot_struct(5.0f);
         LocomotionModuleStruct cat1_canter_struct(10.0f);
         LocomotionModuleStruct cat1_gallop_struct(12.5f); // 45 km/h.
         LocomotionModuleStruct cat1_climb_struct;
 
-        if (this->entity_factory.create_object_derivative<
+        if (this->entity_factory.create_object_derivative_with_body<
                 ontology::Cat,
                 CatMemoryAllocator,
+                ontology::SphereShape,
                 ontology::HirviScene,
-                ObjectStruct>(
+                ontology::CatStruct>(
                 data::CAT,
                 Request(helsinki_scene),
                 cat1_object_struct,
+                cat1_rigid_body_module_struct,
                 cat1_walk_struct,
                 cat1_trot_struct,
                 cat1_canter_struct,
@@ -541,8 +569,11 @@ namespace hirvi::core
             return nullptr;
         }
 
-        ObjectStruct cat2_object_struct {
-            Request<Scene>("helsinki_scene"), Request(rest_movable_controller), Request(cat_species)
+        ontology::CatStruct cat2_object_struct {
+            Request<Scene>("helsinki_scene"),
+            Request(rest_movable_controller),
+            Request(cat_species),
+            Request<ontology::SphereShape>("sphere_half_meter_radius")
         };
         cat2_object_struct.global_name = "cat2";
         cat2_object_struct.local_name = "kissa2";
@@ -552,20 +583,34 @@ namespace hirvi::core
         cat2_object_struct.original_scale_vector = glm::vec3(15.0f, 15.0f, 15.0f);
         cat2_object_struct.cartesian_coordinates = CartesianCoordinatesModule(700.00f, -1200.00f, 100.00f);
 
+        ontology::RigidBodyModuleStruct cat2_rigid_body_module_struct {
+            Request<ontology::SphereShape>("sphere_half_meter_radius"),
+            JPH::RVec3 {
+                cat2_object_struct.cartesian_coordinates.get_x(),
+                cat2_object_struct.cartesian_coordinates.get_y(),
+                cat2_object_struct.cartesian_coordinates.get_z()
+            },
+            JPH::Quat::sIdentity(),
+            JPH::EMotionType::Dynamic,
+            yli::physics::layers::MOVING
+        };
+
         LocomotionModuleStruct cat2_walk_struct(1.0f); // 3.6 km/h.
         LocomotionModuleStruct cat2_trot_struct(5.0f);
         LocomotionModuleStruct cat2_canter_struct(10.0f);
         LocomotionModuleStruct cat2_gallop_struct(12.5f); // 45 km/h.
         LocomotionModuleStruct cat2_climb_struct;
 
-        auto* const cat2 = this->entity_factory.create_object_derivative<
+        auto* const cat2 = this->entity_factory.create_object_derivative_with_body<
             ontology::Cat,
             CatMemoryAllocator,
+            ontology::SphereShape,
             ontology::HirviScene,
-            ObjectStruct>(
+            ontology::CatStruct>(
             data::CAT,
             Request(helsinki_scene),
             cat2_object_struct,
+            cat2_rigid_body_module_struct,
             cat2_walk_struct,
             cat2_trot_struct,
             cat2_canter_struct,
@@ -598,7 +643,8 @@ namespace hirvi::core
         ontology::ElkStruct elk_struct1 {
             Request<Scene>("helsinki_scene"),
             Request(rest_movable_controller),
-            Request(elk_symbiosis)
+            Request(elk_symbiosis),
+            Request<ontology::SphereShape>("sphere_half_meter_radius")
         };
         elk_struct1.initial_rotate_vectors = { glm::vec3(0.0f, 0.0f, 1.0f) };
         elk_struct1.initial_rotate_angles = { static_cast<float>(0.5f * std::numbers::pi) };
@@ -606,20 +652,34 @@ namespace hirvi::core
         elk_struct1.cartesian_coordinates = CartesianCoordinatesModule(
             105.00f, -255.00f, 35.00f);
 
+        ontology::RigidBodyModuleStruct elk1_rigid_body_module_struct {
+            Request<ontology::SphereShape>("sphere_half_meter_radius"),
+            JPH::RVec3 {
+                elk_struct1.cartesian_coordinates.get_x(),
+                elk_struct1.cartesian_coordinates.get_y(),
+                elk_struct1.cartesian_coordinates.get_z()
+            },
+            JPH::Quat::sIdentity(),
+            JPH::EMotionType::Dynamic,
+            yli::physics::layers::MOVING
+        };
+
         LocomotionModuleStruct elk_walk_struct1;
         LocomotionModuleStruct elk_trot_struct1;
         LocomotionModuleStruct elk_canter_struct1;
         LocomotionModuleStruct elk_gallop_struct1;
 
         std::cout << "Creating hirvi::Elk* elk1 ...\n";
-        auto* const elk1 = this->entity_factory.create_holobiont_derivative<
+        auto* const elk1 = this->entity_factory.create_holobiont_derivative_with_body<
             ontology::Elk,
             ElkMemoryAllocator,
+            ontology::SphereShape,
             ontology::HirviScene,
             ontology::ElkStruct>(
             data::ELK,
             Request(helsinki_scene),
             elk_struct1,
+            elk1_rigid_body_module_struct,
             elk_walk_struct1,
             elk_trot_struct1,
             elk_canter_struct1,
@@ -653,7 +713,8 @@ namespace hirvi::core
         ontology::PoliceBearStruct police_bear_struct1 {
             Request<Scene>("helsinki_scene"),
             Request(rest_movable_controller),
-            Request(police_bear_symbiosis)
+            Request(police_bear_symbiosis),
+            Request<ontology::SphereShape>("sphere_half_meter_radius")
         };
         police_bear_struct1.initial_rotate_vectors = { glm::vec3(0.0f, 0.0f, 1.0f) };
         police_bear_struct1.initial_rotate_angles = { static_cast<float>(0.5f * std::numbers::pi) };
@@ -661,21 +722,35 @@ namespace hirvi::core
         police_bear_struct1.cartesian_coordinates = CartesianCoordinatesModule(
             150.00f, -255.00f, 35.00f);
 
+        ontology::RigidBodyModuleStruct police_bear1_rigid_body_module_struct {
+            Request<ontology::SphereShape>("sphere_half_meter_radius"),
+            JPH::RVec3 {
+                police_bear_struct1.cartesian_coordinates.get_x(),
+                police_bear_struct1.cartesian_coordinates.get_y(),
+                police_bear_struct1.cartesian_coordinates.get_z()
+            },
+            JPH::Quat::sIdentity(),
+            JPH::EMotionType::Dynamic,
+            yli::physics::layers::MOVING
+        };
+
         LocomotionModuleStruct police_bear_walk_struct1;
         LocomotionModuleStruct police_bear_trot_struct1;
         LocomotionModuleStruct police_bear_canter_struct1;
         LocomotionModuleStruct police_bear_gallop_struct1;
 
         std::cout << "Creating hirvi::PoliceBear* police_bear1 ...\n";
-        auto* const police_bear1 = this->entity_factory.create_holobiont_derivative<
+        auto* const police_bear1 = this->entity_factory.create_holobiont_derivative_with_body<
             ontology::PoliceBear,
             PoliceBearMemoryAllocator,
+            ontology::SphereShape,
             ontology::HirviScene,
             ontology::PoliceBearStruct>(
             data::POLICE_BEAR,
             Request(helsinki_scene),
             police_bear_struct1,
             helsinki_non_emancipated_control_center->get_generic_master_module<AbstractMovable>(),
+            police_bear1_rigid_body_module_struct,
             police_bear_walk_struct1,
             police_bear_trot_struct1,
             police_bear_canter_struct1,
@@ -710,7 +785,8 @@ namespace hirvi::core
         ontology::PoliceCarStruct turbo_polizei_png_police_car_struct1 {
             Request<Scene>("helsinki_scene"),
             Request(rest_movable_controller),
-            Request(turbo_polizei_png_symbiosis)
+            Request(turbo_polizei_png_symbiosis),
+            Request<ontology::SphereShape>("sphere_half_meter_radius")
         };
         turbo_polizei_png_police_car_struct1.initial_rotate_vectors = { glm::vec3(0.0f, 0.0f, 1.0f) };
         turbo_polizei_png_police_car_struct1.initial_rotate_angles = { static_cast<float>(std::numbers::pi) };
@@ -718,18 +794,32 @@ namespace hirvi::core
         turbo_polizei_png_police_car_struct1.cartesian_coordinates = CartesianCoordinatesModule(
             85.00f, -160.00f, 30.00f);
 
+        ontology::RigidBodyModuleStruct turbo_polizei1_rigid_body_module_struct {
+            Request<ontology::SphereShape>("sphere_half_meter_radius"),
+            JPH::RVec3 {
+                turbo_polizei_png_police_car_struct1.cartesian_coordinates.get_x(),
+                turbo_polizei_png_police_car_struct1.cartesian_coordinates.get_y(),
+                turbo_polizei_png_police_car_struct1.cartesian_coordinates.get_z()
+            },
+            JPH::Quat::sIdentity(),
+            JPH::EMotionType::Dynamic,
+            yli::physics::layers::MOVING
+        };
+
         LocomotionModuleStruct road_vehicle_struct1;
 
         std::cout << "Creating hirvi::PoliceCar* turbo_polizei_png1 ...\n";
-        auto* const turbo_polizei_png1 = this->entity_factory.create_holobiont_derivative<
+        auto* const turbo_polizei_png1 = this->entity_factory.create_holobiont_derivative_with_body<
             ontology::PoliceCar,
             PoliceCarMemoryAllocator,
+            ontology::SphereShape,
             ontology::HirviScene,
             ontology::PoliceCarStruct>(
             data::POLICE_CAR,
             Request(helsinki_scene),
             turbo_polizei_png_police_car_struct1,
             helsinki_non_emancipated_control_center->get_generic_master_module<AbstractMovable>(),
+            turbo_polizei1_rigid_body_module_struct,
             road_vehicle_struct1);
 
         if (turbo_polizei_png1 == nullptr)
@@ -742,7 +832,10 @@ namespace hirvi::core
         turbo_polizei_png1->set_local_name("sinivuokko1");
 
         ontology::PoliceCarStruct turbo_polizei_png_police_car_struct2 {
-            Request<Scene>("helsinki_scene"), Request(rest_movable_controller), Request(turbo_polizei_png_symbiosis)
+            Request<Scene>("helsinki_scene"),
+            Request(rest_movable_controller),
+            Request(turbo_polizei_png_symbiosis),
+            Request<ontology::SphereShape>("sphere_half_meter_radius")
         };
         turbo_polizei_png_police_car_struct2.initial_rotate_vectors = { glm::vec3(0.0f, 0.0f, 1.0f) };
         turbo_polizei_png_police_car_struct2.initial_rotate_angles = { static_cast<float>(std::numbers::pi) };
@@ -750,18 +843,32 @@ namespace hirvi::core
         turbo_polizei_png_police_car_struct2.cartesian_coordinates = CartesianCoordinatesModule(
             85.00f, -175.00f, 30.00f);
 
+        ontology::RigidBodyModuleStruct turbo_polizei2_rigid_body_module_struct {
+            Request<ontology::SphereShape>("sphere_half_meter_radius"),
+            JPH::RVec3 {
+                turbo_polizei_png_police_car_struct2.cartesian_coordinates.get_x(),
+                turbo_polizei_png_police_car_struct2.cartesian_coordinates.get_y(),
+                turbo_polizei_png_police_car_struct2.cartesian_coordinates.get_z()
+            },
+            JPH::Quat::sIdentity(),
+            JPH::EMotionType::Dynamic,
+            yli::physics::layers::MOVING
+        };
+
         LocomotionModuleStruct road_vehicle_struct2;
 
         std::cout << "Creating hirvi::PoliceCar* turbo_polizei_png2 ...\n";
-        auto* const turbo_polizei_png2 = this->entity_factory.create_holobiont_derivative<
+        auto* const turbo_polizei_png2 = this->entity_factory.create_holobiont_derivative_with_body<
             ontology::PoliceCar,
             PoliceCarMemoryAllocator,
+            ontology::SphereShape,
             ontology::HirviScene,
             ontology::PoliceCarStruct>(
             data::POLICE_CAR,
             Request(helsinki_scene),
             turbo_polizei_png_police_car_struct2,
             helsinki_non_emancipated_control_center->get_generic_master_module<AbstractMovable>(),
+            turbo_polizei2_rigid_body_module_struct,
             road_vehicle_struct2);
 
         if (turbo_polizei_png2 == nullptr)

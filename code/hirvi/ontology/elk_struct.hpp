@@ -22,6 +22,7 @@
 #include "code/ylikuutio/ontology/scene.hpp"
 #include "code/ylikuutio/ontology/symbiosis.hpp"
 #include "code/ylikuutio/ontology/request.hpp"
+#include "sphere_shape.hpp"
 
 namespace hirvi::ontology
 {
@@ -29,19 +30,25 @@ namespace hirvi::ontology
     {
         ElkStruct(
             yli::ontology::Request<yli::ontology::Scene>&& scene_parent,
-            yli::ontology::Request<yli::ontology::Symbiosis>&& symbiosis_master)
+            yli::ontology::Request<yli::ontology::Symbiosis>&& symbiosis_master,
+            yli::ontology::Request<SphereShape>&& sphere_shape_master)
             : HolobiontStruct(std::move(scene_parent),
-                              std::move(symbiosis_master))
+                              std::move(symbiosis_master)),
+              sphere_shape_master { std::move(sphere_shape_master) }
         { }
 
         ElkStruct(
             yli::ontology::Request<yli::ontology::Scene>&& scene_parent,
             yli::ontology::Request<yli::ontology::MovableController>&& movable_controller_master,
-            yli::ontology::Request<yli::ontology::Symbiosis>&& symbiosis_master)
+            yli::ontology::Request<yli::ontology::Symbiosis>&& symbiosis_master,
+            yli::ontology::Request<SphereShape>&& sphere_shape_master)
             : HolobiontStruct(std::move(scene_parent),
                               std::move(movable_controller_master),
-                              std::move(symbiosis_master))
+                              std::move(symbiosis_master)),
+              sphere_shape_master { std::move(sphere_shape_master) }
         { }
+
+        yli::ontology::Request<SphereShape> sphere_shape_master {};
     };
 }
 

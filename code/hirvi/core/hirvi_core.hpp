@@ -58,6 +58,11 @@ namespace yli::ontology
     struct UniverseStruct;
 }
 
+namespace yli::physics
+{
+    class PhysicsSystem;
+}
+
 namespace hirvi::ontology
 {
     class HirviEcosystem;
@@ -114,6 +119,7 @@ namespace hirvi::core
         yli::event::EventSystem* const event_system;
         yli::input::InputSystem* const input_system;
         yli::audio::AudioSystem* const audio_system;
+        yli::physics::PhysicsSystem* const physics_system;
     };
 }
 

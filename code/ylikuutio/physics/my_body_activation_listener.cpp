@@ -15,22 +15,18 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#include "scene.hpp"
-#include "rigid_body_module.hpp"
-#include "scene.hpp"
+#include "my_body_activation_listener.hpp"
 
-namespace yli::ontology
+namespace yli::physics
 {
-    class Entity;
-
-    void RigidBodyModule::add_rigid_body_module_to_scene(Scene& scene) const
+    void MyBodyActivationListener::OnBodyActivated(const JPH::BodyID& inBodyID, JPH::uint64 inBodyUserData)
     {
-        // `RigidBodyModule` can not ask the `Scene` using `Entity::get_scene`, because `AbstractMovable`
-        // is not initialized before initialization of `RigidBodyModule` composited in it.
-        // Trying to do that would lead to calling pure virtual method and program termination.
-        // Therefore `scene` needs to be passed to `AbstractMovable` constructor.
+        // TODO.
+    }
 
-        // Add the rigid body to the dynamics world.
-        scene.add_rigid_body_module(*this, scene);
+    void MyBodyActivationListener::OnBodyDeactivated(const JPH::BodyID& inBodyID, JPH::uint64 inBodyUserData)
+    {
+        // TODO.
     }
 }
+

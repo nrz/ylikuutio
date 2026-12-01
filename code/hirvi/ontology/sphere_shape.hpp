@@ -24,7 +24,13 @@
 
 // Include standard headers
 #include <cstddef> // std::size_t
+#include <memory>      // std::unique_ptr
 #include <string_view> // std::string_view
+
+namespace JPH
+{
+    class SphereShape;
+}
 
 namespace yli::core
 {
@@ -63,7 +69,7 @@ namespace hirvi::ontology
         SphereShape(const SphereShape&) = delete;            // Delete copy constructor.
         SphereShape& operator=(const SphereShape&) = delete; // Delete copy assignment.
 
-        ~SphereShape() override = default;
+        ~SphereShape() override;
 
         template<typename ApprenticeType>
         yli::ontology::GenericMasterModule* get_generic_master_module() = delete;
@@ -78,8 +84,13 @@ namespace hirvi::ontology
 
         yli::ontology::Scene* get_scene() const override;
 
+        JPH::SphereShape* get_jph_sphere_shape() const;
+
+    private:
         yli::ontology::ChildModule child_of_hirvi_ecosystem;
         yli::ontology::GenericMasterModule master_of_bodies;
+
+        JPH::SphereShape* jph_sphere_shape;
     };
 
     template<>

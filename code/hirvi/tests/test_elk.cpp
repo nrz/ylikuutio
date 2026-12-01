@@ -20,8 +20,11 @@
 #include "code/hirvi/data/datatype.hpp"
 #include "code/hirvi/ontology/hirvi_scene.hpp"
 #include "code/hirvi/ontology/elk.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem_struct.hpp"
+#include "code/hirvi/ontology/sphere_shape_struct.hpp"
 #include "code/hirvi/ontology/hirvi_scene_struct.hpp"
 #include "code/hirvi/ontology/elk_struct.hpp"
+#include "code/hirvi/ontology/rigid_body_module_struct.hpp"
 #include "code/ylikuutio/snippets/movable_controller_snippets.hpp"
 #include "code/ylikuutio/ontology/callback_engine.hpp"
 #include "code/ylikuutio/ontology/scene.hpp"
@@ -32,6 +35,13 @@
 #include "code/ylikuutio/ontology/pipeline_struct.hpp"
 #include "code/ylikuutio/ontology/symbiosis_struct.hpp"
 #include "code/ylikuutio/ontology/locomotion_module_struct.hpp"
+#include "code/ylikuutio/physics/layers.hpp"
+
+#include "Jolt/Jolt.h"
+#include "Jolt/Math/Real.h"
+#include "Jolt/Math/Quat.h"
+#include "Jolt/Physics/Body/MotionType.h"
+#include "Jolt/Physics/Collision/Shape/SphereShape.h"
 
 // Include GLM
 #ifndef __GLM_GLM_HPP_INCLUDED
@@ -59,6 +69,23 @@ TEST(elk_must_be_initialized_appropriately, hirvi_elk)
     constexpr int argc { 0 };
     const char** const argv { nullptr };
     hirvi::HirviApplication hirvi_application(argc, argv);
+
+    // Create a spherical shape.
+    SphereShapeStruct sphere_shape_struct { 0.5f };
+    sphere_shape_struct.global_name = "sphere_half_meter_radius";
+
+    HirviEcosystemStruct earth_ecosystem_struct;
+    earth_ecosystem_struct.global_name = "earth_ecosystem";
+    earth_ecosystem_struct.sphere_shape_structs = { sphere_shape_struct };
+
+    HirviEcosystem* const earth_ecosystem =
+            hirvi_application.get_entity_factory().create_ecosystem_derivative<
+                HirviEcosystem,
+                hirvi::core::HirviEcosystemMemoryAllocator,
+                HirviEcosystemStruct>(
+                hirvi::data::HIRVI_ECOSYSTEM,
+                earth_ecosystem_struct,
+                hirvi_application.core);
 
     HirviSceneStruct scene_struct;
     scene_struct.global_name = "helsinki_scene";
@@ -105,12 +132,28 @@ TEST(elk_must_be_initialized_appropriately, hirvi_elk)
     ASSERT_NE(parent_of_symbiont_materials, nullptr);
 
     ElkStruct elk_png_elk_struct1 {
-        Request<Scene>(helsinki_scene), Request(rest_movable_controller), Request(elk_png_symbiosis)
+        Request<Scene>(helsinki_scene),
+        Request(rest_movable_controller),
+        Request(elk_png_symbiosis),
+        Request<SphereShape>("sphere_half_meter_radius")
     };
     elk_png_elk_struct1.initial_rotate_vectors = { glm::vec3(0.0f, 1.0f, 1.0f) };
     elk_png_elk_struct1.initial_rotate_angles = { static_cast<float>(std::numbers::pi) };
     elk_png_elk_struct1.original_scale_vector = glm::vec3(1.0f, 1.0f, 1.0f);
     elk_png_elk_struct1.cartesian_coordinates = CartesianCoordinatesModule(85.00f, 30.00f, 160.00f);
+
+    RigidBodyModuleStruct elk1_rigid_body_module_struct {
+        Request<SphereShape>("sphere_half_meter_radius"),
+        JPH::RVec3 {
+            elk_png_elk_struct1.cartesian_coordinates.get_x(),
+            elk_png_elk_struct1.cartesian_coordinates.get_y(),
+            elk_png_elk_struct1.cartesian_coordinates.get_z()
+        },
+        JPH::Quat::sIdentity(),
+        JPH::EMotionType::Dynamic,
+        yli::physics::layers::MOVING
+    };
+
     LocomotionModuleStruct elk1_walk_struct(1.0f); // 3.6 km/h.
     LocomotionModuleStruct elk1_trot_struct(5.0f);
     LocomotionModuleStruct elk1_canter_struct(10.0f);
@@ -120,14 +163,16 @@ TEST(elk_must_be_initialized_appropriately, hirvi_elk)
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::BIONT));
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::ELK));
 
-    auto* const elk1 = hirvi_application.get_entity_factory().create_holobiont_derivative<
+    auto* const elk1 = hirvi_application.get_entity_factory().create_holobiont_derivative_with_body<
         Elk,
         hirvi::core::ElkMemoryAllocator,
+        SphereShape,
         HirviScene,
         ElkStruct>(
         hirvi::data::ELK,
         Request(helsinki_scene),
         elk_png_elk_struct1,
+        elk1_rigid_body_module_struct,
         elk1_walk_struct,
         elk1_trot_struct,
         elk1_canter_struct,
@@ -144,7 +189,7 @@ TEST(elk_must_be_initialized_appropriately, hirvi_elk)
 
     // `Entity` member functions of `Universe`.
     ASSERT_EQ(hirvi_application.get_universe().get_number_of_non_variable_children(),
-              2); // Helsinki `Scene`, `CallbackEngine`.
+              3); // Earth `HirviEcosystem`, Helsinki `Scene`, `CallbackEngine`.
 
     // `Entity` member functions of `Scene`.
     ASSERT_EQ(helsinki_scene->get_scene(), helsinki_scene);

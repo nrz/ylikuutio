@@ -95,10 +95,6 @@ namespace yli::ontology
         GenericMasterModule* const movable_controller_master_module)
         : Entity(std::move(allocation_data), application, universe, movable_struct),
           apprentice_of_movable_controller(movable_controller_master_module, this),
-          rigid_body_module(
-              movable_struct.rigid_body_module_struct,
-              resolve_request(movable_struct.scene, universe.registry),
-              this),
           initial_rotate_vectors { movable_struct.initial_rotate_vectors },
           initial_rotate_angles { movable_struct.initial_rotate_angles },
           original_scale_vector { movable_struct.original_scale_vector },

@@ -24,6 +24,7 @@ include_directories(
         glm/
         pugixml/src/
         ufbx/
+        JoltPhysics/
 )
 
 # Compile external dependencies
@@ -121,3 +122,5 @@ endif ()
 if (COMPILE_SDL_MIXER_FROM_SOURCE)
     add_subdirectory(SDL_mixer)
 endif ()
+
+add_subdirectory(JoltPhysics/Build)

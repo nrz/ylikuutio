@@ -18,9 +18,14 @@
 #include "gtest/gtest.h"
 #include "code/hirvi/hirvi.hpp"
 #include "code/hirvi/data/datatype.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem.hpp"
 #include "code/hirvi/ontology/hirvi_scene.hpp"
 #include "code/hirvi/ontology/cat.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem_struct.hpp"
+#include "code/hirvi/ontology/sphere_shape_struct.hpp"
 #include "code/hirvi/ontology/hirvi_scene_struct.hpp"
+#include "code/hirvi/ontology/cat_struct.hpp"
+#include "code/hirvi/ontology/rigid_body_module_struct.hpp"
 #include "code/ylikuutio/snippets/movable_controller_snippets.hpp"
 #include "code/ylikuutio/memory/allocation_data.hpp"
 #include "code/ylikuutio/ontology/cartesian_coordinates_module.hpp"
@@ -32,8 +37,14 @@
 #include "code/ylikuutio/ontology/pipeline_struct.hpp"
 #include "code/ylikuutio/ontology/material_struct.hpp"
 #include "code/ylikuutio/ontology/species_struct.hpp"
-#include "code/ylikuutio/ontology/object_struct.hpp"
 #include "code/ylikuutio/ontology/locomotion_module_struct.hpp"
+#include "code/ylikuutio/physics/layers.hpp"
+
+#include "Jolt/Jolt.h"
+#include "Jolt/Math/Real.h"
+#include "Jolt/Math/Quat.h"
+#include "Jolt/Physics/Body/MotionType.h"
+#include "Jolt/Physics/Collision/Shape/SphereShape.h"
 
 // Include GLM
 #ifndef __GLM_GLM_HPP_INCLUDED
@@ -61,6 +72,23 @@ TEST(cat_must_be_initialized_appropriately, hirvi_cat)
     constexpr int argc { 0 };
     const char** const argv { nullptr };
     hirvi::HirviApplication hirvi_application(argc, argv);
+
+    // Create a spherical shape.
+    hirvi::ontology::SphereShapeStruct sphere_shape_struct { 0.5f };
+    sphere_shape_struct.global_name = "sphere_half_meter_radius";
+
+    hirvi::ontology::HirviEcosystemStruct earth_ecosystem_struct;
+    earth_ecosystem_struct.global_name = "earth_ecosystem";
+    earth_ecosystem_struct.sphere_shape_structs = { sphere_shape_struct };
+
+    hirvi::ontology::HirviEcosystem* const earth_ecosystem =
+            hirvi_application.get_entity_factory().create_ecosystem_derivative<
+                hirvi::ontology::HirviEcosystem,
+                hirvi::core::HirviEcosystemMemoryAllocator,
+                hirvi::ontology::HirviEcosystemStruct>(
+                hirvi::data::HIRVI_ECOSYSTEM,
+                earth_ecosystem_struct,
+                hirvi_application.core);
 
     hirvi::ontology::HirviSceneStruct scene_struct;
     scene_struct.global_name = "helsinki_scene";
@@ -109,8 +137,11 @@ TEST(cat_must_be_initialized_appropriately, hirvi_cat)
     cat_species_struct.model_loader_struct.model_filename = "cat.fbx";
     Species* const cat_species = hirvi_application.get_entity_factory().create_species(cat_species_struct);
 
-    ObjectStruct cat1_object_struct {
-        Request<Scene>(helsinki_scene), Request(rest_movable_controller), Request(cat_species)
+    hirvi::ontology::CatStruct cat1_object_struct {
+        Request<Scene>(helsinki_scene),
+        Request(rest_movable_controller),
+        Request(cat_species),
+        Request<hirvi::ontology::SphereShape>("sphere_half_meter_radius")
     };
     cat1_object_struct.global_name = "cat1";
     cat1_object_struct.local_name = "kissa1";
@@ -121,6 +152,18 @@ TEST(cat_must_be_initialized_appropriately, hirvi_cat)
     cat1_object_struct.original_scale_vector = glm::vec3(10.0f, 10.0f, 10.0f);
     cat1_object_struct.cartesian_coordinates = CartesianCoordinatesModule(500.00f, 100.00f, 1000.00f);
 
+    hirvi::ontology::RigidBodyModuleStruct cat1_rigid_body_module_struct {
+        Request<hirvi::ontology::SphereShape>("sphere_half_meter_radius"),
+        JPH::RVec3 {
+            cat1_object_struct.cartesian_coordinates.get_x(),
+            cat1_object_struct.cartesian_coordinates.get_y(),
+            cat1_object_struct.cartesian_coordinates.get_z()
+        },
+        JPH::Quat::sIdentity(),
+        JPH::EMotionType::Dynamic,
+        yli::physics::layers::MOVING
+    };
+
     LocomotionModuleStruct cat1_walk_struct(1.0f); // 3.6 km/h.
     LocomotionModuleStruct cat1_trot_struct(5.0f);
     LocomotionModuleStruct cat1_canter_struct(10.0f);
@@ -130,14 +173,16 @@ TEST(cat_must_be_initialized_appropriately, hirvi_cat)
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::OBJECT));
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::CAT));
 
-    auto* const cat1 = hirvi_application.get_entity_factory().create_object_derivative<
+    auto* const cat1 = hirvi_application.get_entity_factory().create_object_derivative_with_body<
         hirvi::ontology::Cat,
         hirvi::core::CatMemoryAllocator,
+        hirvi::ontology::SphereShape,
         hirvi::ontology::HirviScene,
-        ObjectStruct>(
+        hirvi::ontology::CatStruct>(
         hirvi::data::CAT,
         Request(helsinki_scene),
         cat1_object_struct,
+        cat1_rigid_body_module_struct,
         cat1_walk_struct,
         cat1_trot_struct,
         cat1_canter_struct,

@@ -15,27 +15,25 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#ifndef YLIKUUTIO_ONTOLOGY_RIGID_BODY_MODULE_STRUCT_HPP_INCLUDED
-#define YLIKUUTIO_ONTOLOGY_RIGID_BODY_MODULE_STRUCT_HPP_INCLUDED
+#include "object_layer_pair_filter_impl.hpp"
+#include "layers.hpp"
 
-// Include GLM
-#ifndef GLM_GLM_HPP_INCLUDED
-#define GLM_GLM_HPP_INCLUDED
-#include <glm/glm.hpp> // glm
-#endif
+#include "Jolt/Jolt.h"
+#include "Jolt/Physics/Collision/ObjectLayer.h"
 
-// Include standard headers
-#include <string> // std::string
-
-namespace yli::ontology
+namespace yli::physics
 {
-    struct RigidBodyModuleStruct
+    [[nodiscard]] bool ObjectLayerPairFilterImpl::ShouldCollide(JPH::ObjectLayer inObject1, JPH::ObjectLayer inObject2) const
     {
-        std::string type;
-        glm::vec3 half_extents { 0.0f, 0.0f, 0.0f }; // For `"box"` type.
-        float radius           { 0.0f };             // For `"sphere"` type.
-        float mass             { 0.0f };             // An object is static if and only if its mass is 0.
-    };
+        switch (inObject1)
+        {
+            case layers::NON_MOVING:
+                return inObject2 == layers::MOVING;
+            case layers::MOVING:
+                return true;
+            default:
+                JPH_ASSERT(false);
+                return false;
+        }
+    }
 }
-
-#endif

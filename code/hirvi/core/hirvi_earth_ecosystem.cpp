@@ -19,11 +19,13 @@
 #include "code/hirvi/ontology/hirvi_ecosystem.hpp"
 #include "code/hirvi/ontology/sphere_shape.hpp"
 #include "code/hirvi/ontology/hirvi_ecosystem_struct.hpp"
+#include "code/hirvi/ontology/sphere_shape_struct.hpp"
 #include "code/ylikuutio/ontology/pipeline.hpp"
 #include "code/ylikuutio/ontology/symbiosis.hpp"
 #include "code/ylikuutio/ontology/request.hpp"
 #include "code/ylikuutio/ontology/pipeline_struct.hpp"
 #include "code/ylikuutio/ontology/symbiosis_struct.hpp"
+#include "code/ylikuutio/physics/layers.hpp"
 #include <ufbx.h>
 
 // Include standard headers
@@ -42,9 +44,15 @@ namespace hirvi::core
     {
         // Earth `Ecosystem` begins here.
 
+        // Create a spherical shape.
+        ontology::SphereShapeStruct sphere_shape_struct { 0.5f };
+        sphere_shape_struct.global_name = "sphere_half_meter_radius";
+
         std::cout << "Creating Entity* earth_ecosystem and its contents ...\n";
         ontology::HirviEcosystemStruct earth_ecosystem_struct;
         earth_ecosystem_struct.global_name = "earth_ecosystem";
+        earth_ecosystem_struct.sphere_shape_structs = { sphere_shape_struct };
+
         std::cout << "Creating HirviEcosystem* earth_ecosystem ...\n";
         ontology::HirviEcosystem* const earth_ecosystem = this->entity_factory.create_ecosystem_derivative<
             ontology::HirviEcosystem,

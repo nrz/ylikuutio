@@ -181,6 +181,7 @@ include_directories(
         external/glm/
         external/ufbx/
         external/pugixml/src/
+        external/JoltPhysics/
         .
 )
 
@@ -812,9 +813,6 @@ add_library(ylikuutio STATIC
         code/ylikuutio/ontology/request.hpp
         code/ylikuutio/ontology/request_resolver.hpp
         code/ylikuutio/ontology/result.hpp
-        code/ylikuutio/ontology/rigid_body_module.cpp
-        code/ylikuutio/ontology/rigid_body_module.hpp
-        code/ylikuutio/ontology/rigid_body_module_struct.hpp
         code/ylikuutio/ontology/scene.cpp
         code/ylikuutio/ontology/scene.hpp
         code/ylikuutio/ontology/scene_struct.hpp
@@ -891,6 +889,22 @@ add_library(ylikuutio STATIC
         code/ylikuutio/opengl/vbo_indexer.hpp
         code/ylikuutio/opengl/ylikuutio_glew.hpp
 
+        # physics, in alphabetical order
+        code/ylikuutio/physics/broad_phase_layer_interface_impl.cpp
+        code/ylikuutio/physics/broad_phase_layer_interface_impl.hpp
+        code/ylikuutio/physics/broad_phase_layers.hpp
+        code/ylikuutio/physics/layers.hpp
+        code/ylikuutio/physics/my_body_activation_listener.cpp
+        code/ylikuutio/physics/my_body_activation_listener.hpp
+        code/ylikuutio/physics/my_contact_listener.cpp
+        code/ylikuutio/physics/my_contact_listener.hpp
+        code/ylikuutio/physics/object_layer_pair_filter_impl.cpp
+        code/ylikuutio/physics/object_layer_pair_filter_impl.hpp
+        code/ylikuutio/physics/object_vs_broad_phase_layer_filter_impl.cpp
+        code/ylikuutio/physics/object_vs_broad_phase_layer_filter_impl.hpp
+        code/ylikuutio/physics/physics_system.cpp
+        code/ylikuutio/physics/physics_system.hpp
+
         # render, in alphabetical order
         code/ylikuutio/render/graphics_api_backend.hpp
         code/ylikuutio/render/mesh_module.cpp
@@ -947,7 +961,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/triangulation/vertices.cpp
         code/ylikuutio/triangulation/vertices.hpp
 )
-target_link_libraries(ylikuutio PRIVATE yli_file)
+target_link_libraries(ylikuutio PRIVATE yli_file Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
@@ -1018,6 +1032,7 @@ add_library(hirvi_lib STATIC
         code/hirvi/data/trivial_data_analyzer.hpp
         code/hirvi/ontology/cat.cpp
         code/hirvi/ontology/cat.hpp
+        code/hirvi/ontology/cat_struct.hpp
         code/hirvi/ontology/climb_ability.cpp
         code/hirvi/ontology/climb_ability.hpp
         code/hirvi/ontology/elk.cpp
@@ -1065,6 +1080,9 @@ add_library(hirvi_lib STATIC
         code/hirvi/ontology/police_tram.cpp
         code/hirvi/ontology/police_tram.hpp
         code/hirvi/ontology/police_tram_struct.hpp
+        code/hirvi/ontology/rigid_body_module.cpp
+        code/hirvi/ontology/rigid_body_module.hpp
+        code/hirvi/ontology/rigid_body_module_struct.hpp
         code/hirvi/ontology/run_ability.cpp
         code/hirvi/ontology/run_ability.hpp
         code/hirvi/ontology/sphere_shape.cpp
@@ -1319,11 +1337,11 @@ if (DO_UNIT_TESTS_WITH_GOOGLE_TEST)
         endif ()
     else ()
         if (COMPILE_SDL_FROM_SOURCE)
-            target_link_libraries(test_ylikuutio PRIVATE gtest_main snippets ylikuutio ufbx SDL3_mixer-static SDL3-static GLEW_200 ${PNG_LIBRARY} ${THREAD_LIBS})
-            target_link_libraries(test_hirvi PRIVATE gtest_main hirvi_lib snippets ylikuutio ufbx SDL3_mixer-static SDL3-static GLEW_200 ${PNG_LIBRARY} ${THREAD_LIBS})
+            target_link_libraries(test_ylikuutio PRIVATE gtest_main snippets ylikuutio ufbx SDL3_mixer-static SDL3-static GLEW_200 Jolt ${PNG_LIBRARY} ${THREAD_LIBS})
+            target_link_libraries(test_hirvi PRIVATE gtest_main hirvi_lib snippets ylikuutio ufbx SDL3_mixer-static SDL3-static GLEW_200 Jolt ${PNG_LIBRARY} ${THREAD_LIBS})
         else ()
-            target_link_libraries(test_ylikuutio PRIVATE gtest_main snippets ylikuutio ufbx SDL3_mixer-static SDL3 GLEW_200 ${PNG_LIBRARY} ${THREAD_LIBS})
-            target_link_libraries(test_hirvi PRIVATE gtest_main hirvi_lib snippets ylikuutio ufbx SDL3_mixer-static SDL3 GLEW_200 ${PNG_LIBRARY} ${THREAD_LIBS})
+            target_link_libraries(test_ylikuutio PRIVATE gtest_main snippets ylikuutio ufbx SDL3_mixer-static SDL3 GLEW_200 Jolt ${PNG_LIBRARY} ${THREAD_LIBS})
+            target_link_libraries(test_hirvi PRIVATE gtest_main hirvi_lib snippets ylikuutio ufbx SDL3_mixer-static SDL3 GLEW_200 Jolt ${PNG_LIBRARY} ${THREAD_LIBS})
         endif ()
     endif ()
 

@@ -54,6 +54,11 @@ namespace yli::ontology
     struct UniverseStruct;
 }
 
+namespace yli::physics
+{
+    class PhysicsSystem;
+}
+
 namespace yli::core
 {
     class Application
@@ -81,6 +86,8 @@ namespace yli::core
         virtual input::InputSystem* get_input_system() const;
 
         virtual audio::AudioSystem* get_audio_system() const;
+
+        virtual physics::PhysicsSystem* get_physics_system() const;
 
         virtual bool is_universe(ontology::Entity* entity) const = 0;
 

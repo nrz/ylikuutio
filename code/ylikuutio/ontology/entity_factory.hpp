@@ -428,7 +428,8 @@ namespace yli::ontology
                 TypeEnumType::CAMERA,
                 camera_struct.scene,
                 camera_struct,
-                this->get_generic_master_module<AbstractMovable, MovableController>(camera_struct.movable_controller_master));
+                this->get_generic_master_module<AbstractMovable, MovableController>(
+                    camera_struct.movable_controller_master));
         }
 
         Camera* create_default_camera(const CameraStruct& camera_struct) const final
@@ -910,6 +911,32 @@ namespace yli::ontology
             return object_derivative;
         }
 
+        template<ObjectOrObjectDerivative T,
+            typename ObjectDerivativeMemoryAllocator,
+            typename ShapeType,
+            SceneOrSceneDerivative SceneType,
+            ObjectStructDerivativeOrObjectStruct ObjectDerivativeStruct,
+            typename... ModuleArgs>
+        T* create_object_derivative_with_body(
+            TypeEnumType object_derivative_type,
+            const Request<SceneType>& scene,
+            const ObjectDerivativeStruct& object_derivative_struct,
+            ModuleArgs&&... module_args) const
+        {
+            T* const object_derivative = static_cast<T*>(this->template create_child_of_known_parent_type<
+                T, T, SceneType, ObjectDerivativeMemoryAllocator, ObjectDerivativeStruct>(
+                object_derivative_type,
+                scene,
+                object_derivative_struct,
+                this->get_generic_master_module<AbstractMovable, MovableController>(
+                    object_derivative_struct.movable_controller_master),
+                this->get_generic_master_module<Object, Species>(object_derivative_struct.species_master),
+                this->get_generic_master_module<AbstractMovable, ShapeType>(object_derivative_struct.sphere_shape_master),
+                std::forward<ModuleArgs>(module_args)...));
+
+            return object_derivative;
+        }
+
         template<HolobiontOrHolobiontDerivative T,
             typename HolobiontDerivativeMemoryAllocator,
             SceneOrSceneDerivative SceneType,
@@ -928,6 +955,37 @@ namespace yli::ontology
                 this->get_generic_master_module<AbstractMovable, MovableController>(
                     holobiont_derivative_struct.movable_controller_master),
                 this->get_generic_master_module<Holobiont, Symbiosis>(holobiont_derivative_struct.symbiosis_master),
+                std::forward<ModuleArgs>(module_args)...));
+
+            if (holobiont_derivative != nullptr)
+            {
+                Holobiont::create_bionts(*holobiont_derivative,
+                                         holobiont_derivative_struct.should_render_bionts_vector);
+            }
+
+            return holobiont_derivative;
+        }
+
+        template<HolobiontOrHolobiontDerivative T,
+            typename HolobiontDerivativeMemoryAllocator,
+            typename ShapeType,
+            SceneOrSceneDerivative SceneType,
+            HolobiontStructDerivativeOrHolobiontStruct HolobiontDerivativeStruct, typename... ModuleArgs>
+        T* create_holobiont_derivative_with_body(
+            TypeEnumType holobiont_derivative_type,
+            const Request<SceneType>& scene,
+            const HolobiontDerivativeStruct& holobiont_derivative_struct,
+            ModuleArgs&&... module_args) const
+        {
+            T* const holobiont_derivative = static_cast<T*>(this->template create_child_of_known_parent_type<
+                T, T, SceneType, HolobiontDerivativeMemoryAllocator, HolobiontDerivativeStruct>(
+                holobiont_derivative_type,
+                scene,
+                holobiont_derivative_struct,
+                this->get_generic_master_module<AbstractMovable, MovableController>(
+                    holobiont_derivative_struct.movable_controller_master),
+                this->get_generic_master_module<Holobiont, Symbiosis>(holobiont_derivative_struct.symbiosis_master),
+                this->get_generic_master_module<AbstractMovable, ShapeType>(holobiont_derivative_struct.sphere_shape_master),
                 std::forward<ModuleArgs>(module_args)...));
 
             if (holobiont_derivative != nullptr)

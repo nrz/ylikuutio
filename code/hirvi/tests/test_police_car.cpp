@@ -21,9 +21,12 @@
 #include "code/hirvi/ontology/hirvi_scene.hpp"
 #include "code/hirvi/ontology/police_control_center.hpp"
 #include "code/hirvi/ontology/police_car.hpp"
+#include "code/hirvi/ontology/hirvi_ecosystem_struct.hpp"
+#include "code/hirvi/ontology/sphere_shape_struct.hpp"
 #include "code/hirvi/ontology/hirvi_scene_struct.hpp"
 #include "code/hirvi/ontology/police_control_center_struct.hpp"
 #include "code/hirvi/ontology/police_car_struct.hpp"
+#include "code/hirvi/ontology/rigid_body_module_struct.hpp"
 #include "code/ylikuutio/snippets/movable_controller_snippets.hpp"
 #include "code/ylikuutio/ontology/callback_engine.hpp"
 #include "code/ylikuutio/ontology/scene.hpp"
@@ -34,6 +37,13 @@
 #include "code/ylikuutio/ontology/pipeline_struct.hpp"
 #include "code/ylikuutio/ontology/symbiosis_struct.hpp"
 #include "code/ylikuutio/ontology/locomotion_module_struct.hpp"
+#include "code/ylikuutio/physics/layers.hpp"
+
+#include "Jolt/Jolt.h"
+#include "Jolt/Math/Real.h"
+#include "Jolt/Math/Quat.h"
+#include "Jolt/Physics/Body/MotionType.h"
+#include "Jolt/Physics/Collision/Shape/SphereShape.h"
 
 // Include GLM
 #ifndef __GLM_GLM_HPP_INCLUDED
@@ -61,6 +71,23 @@ TEST(police_car_must_be_initialized_appropriately, hirvi_police_car)
     constexpr int argc { 0 };
     const char** const argv { nullptr };
     hirvi::HirviApplication hirvi_application(argc, argv);
+
+    // Create a spherical shape.
+    SphereShapeStruct sphere_shape_struct { 0.5f };
+    sphere_shape_struct.global_name = "sphere_half_meter_radius";
+
+    HirviEcosystemStruct earth_ecosystem_struct;
+    earth_ecosystem_struct.global_name = "earth_ecosystem";
+    earth_ecosystem_struct.sphere_shape_structs = { sphere_shape_struct };
+
+    HirviEcosystem* const earth_ecosystem =
+            hirvi_application.get_entity_factory().create_ecosystem_derivative<
+                HirviEcosystem,
+                hirvi::core::HirviEcosystemMemoryAllocator,
+                HirviEcosystemStruct>(
+                hirvi::data::HIRVI_ECOSYSTEM,
+                earth_ecosystem_struct,
+                hirvi_application.core);
 
     PoliceControlCenterStruct helsinki_non_emancipated_control_center_struct;
     helsinki_non_emancipated_control_center_struct.global_name = "helsinki_non_emancipated_control_center";
@@ -119,27 +146,44 @@ TEST(police_car_must_be_initialized_appropriately, hirvi_police_car)
     ASSERT_NE(parent_of_symbiont_materials, nullptr);
 
     PoliceCarStruct turbo_polizei_png_police_car_struct1 {
-        Request<Scene>(helsinki_scene), Request(rest_movable_controller), Request(turbo_polizei_png_symbiosis)
+        Request<Scene>(helsinki_scene),
+        Request(rest_movable_controller),
+        Request(turbo_polizei_png_symbiosis),
+        Request<SphereShape>("sphere_half_meter_radius")
     };
     turbo_polizei_png_police_car_struct1.initial_rotate_vectors = { glm::vec3(0.0f, 1.0f, 1.0f) };
     turbo_polizei_png_police_car_struct1.initial_rotate_angles = { static_cast<float>(std::numbers::pi) };
     turbo_polizei_png_police_car_struct1.original_scale_vector = glm::vec3(1.0f, 1.0f, 1.0f);
     turbo_polizei_png_police_car_struct1.cartesian_coordinates = CartesianCoordinatesModule(85.00f, 30.00f, 160.00f);
+
+    RigidBodyModuleStruct turbo_polizei1_rigid_body_module_struct {
+        Request<SphereShape>("sphere_half_meter_radius"),
+        JPH::RVec3 {
+            turbo_polizei_png_police_car_struct1.cartesian_coordinates.get_x(),
+            turbo_polizei_png_police_car_struct1.cartesian_coordinates.get_y(),
+            turbo_polizei_png_police_car_struct1.cartesian_coordinates.get_z()
+        },
+        JPH::Quat::sIdentity(),
+        JPH::EMotionType::Dynamic,
+        yli::physics::layers::MOVING
+    };
     LocomotionModuleStruct road_vehicle_struct1;
 
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::HOLOBIONT));
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::BIONT));
     ASSERT_FALSE(hirvi_application.has_memory_allocator(hirvi::data::POLICE_CAR));
 
-    auto* const turbo_polizei1 = hirvi_application.get_entity_factory().create_holobiont_derivative<
+    auto* const turbo_polizei1 = hirvi_application.get_entity_factory().create_holobiont_derivative_with_body<
         PoliceCar,
         hirvi::core::PoliceCarMemoryAllocator,
+        SphereShape,
         HirviScene,
         PoliceCarStruct>(
         hirvi::data::POLICE_CAR,
         Request(helsinki_scene),
         turbo_polizei_png_police_car_struct1,
         helsinki_non_emancipated_control_center->get_generic_master_module<AbstractMovable>(),
+        turbo_polizei1_rigid_body_module_struct,
         road_vehicle_struct1);
     ASSERT_NE(turbo_polizei1, nullptr);
     ASSERT_EQ(reinterpret_cast<uintptr_t>(turbo_polizei1) % alignof(hirvi::ontology::PoliceCar), 0);
@@ -153,7 +197,7 @@ TEST(police_car_must_be_initialized_appropriately, hirvi_police_car)
 
     // `Entity` member functions of `Universe`.
     ASSERT_EQ(hirvi_application.get_universe().get_number_of_non_variable_children(),
-              2); // Helsinki `Scene`, `CallbackEngine`.
+              3); // Earth `HirviEcosystem`, Helsinki `Scene`, `CallbackEngine`.
 
     // `Entity` member functions of `Scene`.
     ASSERT_EQ(helsinki_scene->get_scene(), helsinki_scene);

@@ -77,6 +77,7 @@ namespace hirvi
     using yli::ontology::Request;
     using yli::ontology::UniverseStruct;
     using yli::ontology::AbstractEntityFactory;
+    using yli::physics::PhysicsSystem;
     using yli::string::check_if_float_string;
     using yli::string::check_if_unsigned_integer_string;
 
@@ -140,6 +141,11 @@ namespace hirvi
     AudioSystem* HirviApplication::get_audio_system() const
     {
         return this->core.audio_system;
+    }
+
+    PhysicsSystem* HirviApplication::get_physics_system() const
+    {
+        return this->core.physics_system;
     }
 
     bool HirviApplication::is_universe(Entity* entity) const

@@ -22,7 +22,6 @@
 #include "cartesian_coordinates_module.hpp"
 #include "orientation_module.hpp"
 #include "request.hpp"
-#include "rigid_body_module_struct.hpp"
 #include "code/ylikuutio/input/input.hpp"
 
 // Include GLM
@@ -105,8 +104,6 @@ namespace yli::ontology
         OrientationModule orientation { 0.0f, 0.0f, 0.0f };
 
         float scale { 1.0f };
-
-        RigidBodyModuleStruct rigid_body_module_struct;
     };
 }
 

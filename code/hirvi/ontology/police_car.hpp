@@ -21,6 +21,7 @@
 #include "code/ylikuutio/ontology/holobiont.hpp"
 #include "code/ylikuutio/ontology/child_module.hpp"
 #include "code/ylikuutio/snippets/locomotion/road_vehicle_module.hpp"
+#include "rigid_body_module.hpp"
 #include "police_module.hpp"
 
 // Include standard headers
@@ -49,6 +50,7 @@ namespace yli::ontology
 
 namespace hirvi::ontology
 {
+    struct RigidBodyModuleStruct;
     struct PoliceCarStruct;
 
     class PoliceCar : public yli::ontology::Holobiont
@@ -62,7 +64,9 @@ namespace hirvi::ontology
             yli::ontology::GenericParentModule* hirvi_scene_parent,
             yli::ontology::GenericMasterModule* movable_controller_master,
             yli::ontology::GenericMasterModule* symbiosis_master,
+            yli::ontology::GenericMasterModule* sphere_shape_master,
             yli::ontology::GenericMasterModule* police_control_center_master,
+            const RigidBodyModuleStruct& rigid_body_module_struct,
             const yli::ontology::LocomotionModuleStruct& road_vehicle_struct);
 
         PoliceCar(const PoliceCar&) = delete; // Delete copy constructor.
@@ -78,6 +82,7 @@ namespace hirvi::ontology
         Entity* get_parent() const override;
 
         yli::ontology::ChildModule child_of_hirvi_scene;
+        RigidBodyModule rigid_body_apprentice_of_spherical_shape;
         PoliceModule police;
         yli::snippets::locomotion::RoadVehicleModule road_vehicle;
     };

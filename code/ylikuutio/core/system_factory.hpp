@@ -21,6 +21,7 @@
 #include "code/ylikuutio/event/event_system.hpp"
 #include "code/ylikuutio/input/input_system.hpp"
 #include "code/ylikuutio/audio/audio_system.hpp"
+#include "code/ylikuutio/physics/physics_system.hpp"
 #include "code/ylikuutio/memory/memory_system.hpp"
 
 namespace yli::ontology
@@ -68,6 +69,17 @@ namespace yli::core
             memory::AbstractMemoryAllocator& generic_allocator =
                     this->memory_system.template get_or_create_allocator<AudioSystemMemoryAllocator>(TypeEnumType::AUDIO_SYSTEM);
             auto& allocator = static_cast<AudioSystemMemoryAllocator&>(generic_allocator);
+
+            return allocator.build_in(universe);
+        }
+
+        physics::PhysicsSystem* create_physics_system(ontology::Universe& universe)
+        {
+            using PhysicsSystemMemoryAllocator = memory::MemoryAllocator<physics::PhysicsSystem, 1>;
+
+            memory::AbstractMemoryAllocator& generic_allocator =
+                    this->memory_system.template get_or_create_allocator<PhysicsSystemMemoryAllocator>(TypeEnumType::PHYSICS_SYSTEM);
+            auto& allocator = static_cast<PhysicsSystemMemoryAllocator&>(generic_allocator);
 
             return allocator.build_in(universe);
         }

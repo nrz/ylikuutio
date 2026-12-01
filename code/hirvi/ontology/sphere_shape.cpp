@@ -19,6 +19,9 @@
 #include "hirvi_scene.hpp"
 #include "sphere_shape_struct.hpp"
 
+#include "Jolt/Jolt.h"
+#include "Jolt/Physics/Collision/Shape/SphereShape.h"
+
 // Include standard headers
 #include <cstddef> // std::size_t
 #include <string_view> // std::string_view
@@ -60,7 +63,15 @@ namespace hirvi::ontology
               *this,
               &this->registry,
               "bodies")
-    { }
+    {
+        this->jph_sphere_shape = new JPH::SphereShape(sphere_shape_struct.radius);
+    }
+
+    SphereShape::~SphereShape()
+    {
+        // FIXME: delete the JPH sphere shape if possible to avoid potential memory leak here!
+        // delete this->jph_sphere_shape;
+    }
 
     std::string_view SphereShape::get_type() const
     {
@@ -80,5 +91,10 @@ namespace hirvi::ontology
     yli::ontology::Scene* SphereShape::get_scene() const
     {
         return this->child_of_hirvi_ecosystem.get_scene();
+    }
+
+    JPH::SphereShape* SphereShape::get_jph_sphere_shape() const
+    {
+        return this->jph_sphere_shape;
     }
 }

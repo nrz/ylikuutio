@@ -58,6 +58,7 @@ namespace hirvi::data
         EVENT_SYSTEM        = 30, // ESYS
         INPUT_SYSTEM        = 40, // ISYS
         AUDIO_SYSTEM        = 50, // ASYS
+        PHYSICS_SYSTEM      = 60, // PSYS
         // `yli::ontology` datatypes, interfaces.
         ENTITY              = 110, // ENTY
         LISP_CONTEXT        = 111, // LCTX

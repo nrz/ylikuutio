@@ -22,7 +22,6 @@
 #include "apprentice_module.hpp"
 #include "cartesian_coordinates_module.hpp"
 #include "orientation_module.hpp"
-#include "rigid_body_module.hpp"
 #include "movable_struct.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
 #include "code/ylikuutio/opengl/ylikuutio_glew.hpp" // GLfloat, GLuint etc.
@@ -417,9 +416,6 @@ namespace yli::ontology
 
         public:
                 ApprenticeModule apprentice_of_movable_controller;
-
-        private:
-                RigidBodyModule rigid_body_module;
 
         public:
                 std::vector<glm::vec3> initial_rotate_vectors;

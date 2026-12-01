@@ -21,6 +21,7 @@
 #include "code/ylikuutio/ontology/holobiont.hpp"
 #include "code/ylikuutio/ontology/child_module.hpp"
 #include "code/ylikuutio/snippets/locomotion/gait_module.hpp"
+#include "rigid_body_module.hpp"
 #include "emancipation_module.hpp"
 #include "police_module.hpp"
 
@@ -49,6 +50,7 @@ namespace yli::ontology
 
 namespace hirvi::ontology
 {
+    struct RigidBodyModuleStruct;
     struct PoliceBearStruct;
 
     class PoliceBear : public yli::ontology::Holobiont
@@ -62,7 +64,9 @@ namespace hirvi::ontology
             yli::ontology::GenericParentModule* hirvi_scene_parent,
             yli::ontology::GenericMasterModule* movable_controller_master,
             yli::ontology::GenericMasterModule* symbiosis_master,
+            yli::ontology::GenericMasterModule* sphere_shape_master,
             yli::ontology::GenericMasterModule* master_of_polices,
+            const RigidBodyModuleStruct& rigid_body_module_struct,
             const yli::ontology::LocomotionModuleStruct& walk_struct,
             const yli::ontology::LocomotionModuleStruct& run_struct,
             const yli::ontology::LocomotionModuleStruct& canter_struct,
@@ -81,6 +85,7 @@ namespace hirvi::ontology
         Entity* get_parent() const override;
 
         yli::ontology::ChildModule child_of_hirvi_scene;
+        RigidBodyModule rigid_body_apprentice_of_spherical_shape;
         PoliceModule police;
         EmancipationModule emancipation;
         yli::snippets::locomotion::GaitModule walk;

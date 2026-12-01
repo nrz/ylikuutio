@@ -18,6 +18,7 @@
 #ifndef HIRVI_ONTOLOGY_CAT_HPP_INCLUDED
 #define HIRVI_ONTOLOGY_CAT_HPP_INCLUDED
 
+#include "rigid_body_module.hpp"
 #include "code/ylikuutio/ontology/object.hpp"
 #include "code/ylikuutio/ontology/child_module.hpp"
 #include "code/ylikuutio/snippets/locomotion/gait_module.hpp"
@@ -47,6 +48,8 @@ namespace yli::ontology
 
 namespace hirvi::ontology
 {
+    struct RigidBodyModuleStruct;
+
     class Cat : public yli::ontology::Object
     {
     public:
@@ -58,6 +61,8 @@ namespace hirvi::ontology
             yli::ontology::GenericParentModule* hirvi_scene_parent,
             yli::ontology::GenericMasterModule* movable_controller_master,
             yli::ontology::GenericMasterModule* species_master,
+            yli::ontology::GenericMasterModule* sphere_shape_master,
+            const RigidBodyModuleStruct& rigid_body_module_struct,
             const yli::ontology::LocomotionModuleStruct& walk_struct,
             const yli::ontology::LocomotionModuleStruct& trot_struct,
             const yli::ontology::LocomotionModuleStruct& canter_struct,
@@ -72,6 +77,7 @@ namespace hirvi::ontology
         std::string_view get_type() const override;
 
         yli::ontology::ChildModule child_of_hirvi_scene;
+        RigidBodyModule rigid_body_apprentice_of_spherical_shape;
         yli::snippets::locomotion::GaitModule walk;
         yli::snippets::locomotion::GaitModule trot;
         yli::snippets::locomotion::GaitModule canter;

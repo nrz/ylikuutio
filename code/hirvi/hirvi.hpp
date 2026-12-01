@@ -59,6 +59,11 @@ namespace yli::ontology
     struct UniverseStruct;
 }
 
+namespace yli::physics
+{
+    class PhysicsSystem;
+}
+
 namespace hirvi
 {
     class HirviApplication final : public yli::core::Application
@@ -97,6 +102,8 @@ namespace hirvi
         yli::input::InputSystem* get_input_system() const override;
 
         yli::audio::AudioSystem* get_audio_system() const override;
+
+        yli::physics::PhysicsSystem* get_physics_system() const override;
 
         bool is_universe(yli::ontology::Entity* entity) const override;
 

@@ -52,7 +52,8 @@ namespace hirvi::core
           universe { this->entity_factory.create_universe(universe_struct) },
           event_system { this->system_factory.create_event_system(this->get_universe()) },
           input_system { this->system_factory.create_input_system(this->get_universe()) },
-          audio_system { this->system_factory.create_audio_system(this->get_universe()) }
+          audio_system { this->system_factory.create_audio_system(this->get_universe()) },
+          physics_system { this->system_factory.create_physics_system(this->get_universe()) }
     { }
 
     Universe& HirviCore::get_universe() const

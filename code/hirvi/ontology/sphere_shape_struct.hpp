@@ -22,9 +22,17 @@
 
 namespace hirvi::ontology
 {
+    class HirviEcosystem;
+
     struct SphereShapeStruct final : yli::ontology::EntityStruct
     {
         SphereShapeStruct() = default;
+
+        explicit SphereShapeStruct(const float radius)
+            : radius { radius }
+        { }
+
+        float radius {};
     };
 }
 

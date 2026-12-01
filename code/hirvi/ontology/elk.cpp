@@ -45,6 +45,8 @@ namespace yli::ontology
 
 namespace hirvi::ontology
 {
+    struct RigidBodyModuleStruct;
+
     Elk::Elk(
         yli::memory::AllocationData&& allocation_data,
         yli::core::Application& application,
@@ -53,6 +55,8 @@ namespace hirvi::ontology
         yli::ontology::GenericParentModule* const hirvi_scene_parent,
         yli::ontology::GenericMasterModule* const movable_controller_master,
         yli::ontology::GenericMasterModule* const symbiosis_master,
+        yli::ontology::GenericMasterModule* const sphere_shape_master,
+        const RigidBodyModuleStruct& rigid_body_module_struct,
         const yli::ontology::LocomotionModuleStruct& walk_struct,
         const yli::ontology::LocomotionModuleStruct& trot_struct,
         const yli::ontology::LocomotionModuleStruct& canter_struct,
@@ -66,6 +70,7 @@ namespace hirvi::ontology
               movable_controller_master,
               symbiosis_master),
           child_of_hirvi_scene(hirvi_scene_parent, *this),
+          rigid_body_apprentice_of_spherical_shape(rigid_body_module_struct, sphere_shape_master, this),
           walk(walk_struct),
           trot(trot_struct),
           canter(canter_struct),

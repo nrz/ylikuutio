@@ -68,7 +68,9 @@ namespace hirvi::ontology
               *this,
               this->registry,
               "capsule_shapes")
-    { }
+    {
+        this->create_sphere_shapes(hirvi_core, hirvi_ecosystem_struct.sphere_shape_structs);
+    }
 
     std::size_t HirviEcosystem::get_number_of_children() const
     {
