@@ -123,4 +123,5 @@ if (COMPILE_SDL_MIXER_FROM_SOURCE)
     add_subdirectory(SDL_mixer)
 endif ()
 
+set(JPH_USE_DX12 OFF CACHE BOOL "" FORCE)
 add_subdirectory(JoltPhysics/Build)
