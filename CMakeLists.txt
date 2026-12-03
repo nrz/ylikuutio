@@ -1107,6 +1107,7 @@ add_executable(hirvi
         code/hirvi/lisp/hirvi_console_callbacks.hpp
 )
 target_link_libraries(hirvi PRIVATE hirvi_lib snippets ylikuutio ${ALL_LIBS} ${THREAD_LIBS})
+set_property(TARGET hirvi PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 ### Editor libraries ###
 
@@ -1128,6 +1129,7 @@ add_executable(hirvi_edit
         code/hirvi/lisp/hirvi_edit_console_callbacks.hpp
 )
 target_link_libraries(hirvi_edit PRIVATE hirvi_lib edit_lib snippets ylikuutio ${ALL_LIBS} ${THREAD_LIBS})
+set_property(TARGET hirvi_edit PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 # YliEdit (generic editor for Ylikuutio applications)
 add_executable(yli_edit
@@ -1138,6 +1140,7 @@ add_executable(yli_edit
         code/edit/yli_edit_console_callbacks.hpp
 )
 target_link_libraries(yli_edit PRIVATE edit_lib snippets ylikuutio ${ALL_LIBS} ${THREAD_LIBS})
+set_property(TARGET yli_edit PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 ### Testing ###
 
@@ -1153,6 +1156,7 @@ add_executable(ajokki
         code/ajokki/scene/ajokki_joensuu_center_west_scene.cpp
 )
 target_link_libraries(ajokki PRIVATE snippets ylikuutio ${ALL_LIBS} ${THREAD_LIBS})
+set_property(TARGET ajokki PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 # GPGPU test (for testing GPGPU functionality)
 add_executable(gpgpu_test
@@ -1166,6 +1170,7 @@ add_executable(gpgpu_test
         code/ylikuutio/snippets/keyboard_callback_snippets.hpp
 )
 target_link_libraries(gpgpu_test PRIVATE ylikuutio ${ALL_LIBS} ${THREAD_LIBS})
+set_property(TARGET gpgpu_test PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 # Mock (for unit tests and integration test which need `Application` instance)
 # `mock` executable is not needed for testing but it also works to as an example
@@ -1176,6 +1181,7 @@ add_executable(mock
         code/mock/mock_application.hpp
 )
 target_link_libraries(mock PRIVATE ylikuutio ${ALL_LIBS} ${THREAD_LIBS})
+set_property(TARGET mock PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 if (DO_UNIT_TESTS_WITH_GOOGLE_TEST)
     enable_testing()
@@ -1323,9 +1329,11 @@ if (DO_UNIT_TESTS_WITH_GOOGLE_TEST)
 
     add_executable(test_ylikuutio code/ylikuutio/tests/test_main.cpp ${YLIKUUTIO_UNIT_TESTS})
     set_property(TARGET test_ylikuutio PROPERTY COMPILE_FLAGS "-DGOOGLE_TEST")
+    set_property(TARGET test_ylikuutio PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
     add_executable(test_hirvi code/ylikuutio/tests/test_main.cpp ${HIRVI_UNIT_TESTS})
     set_property(TARGET test_hirvi PROPERTY COMPILE_FLAGS "-DGOOGLE_TEST")
+    set_property(TARGET test_hirvi PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
     if (DEFINED "PNG_LIBRARIES")
         if (COMPILE_SDL_FROM_SOURCE)
