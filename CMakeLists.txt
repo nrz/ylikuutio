@@ -402,6 +402,31 @@ add_library(yli_linear_algebra STATIC
         code/ylikuutio/linear_algebra/vector_functions.hpp
 )
 
+add_library(yli_geometry STATIC
+        # geometry, in alphabetical order.
+        code/ylikuutio/geometry/degrees_to_radians.cpp
+        code/ylikuutio/geometry/degrees_to_radians.hpp
+        code/ylikuutio/geometry/line.cpp
+        code/ylikuutio/geometry/line.hpp
+        code/ylikuutio/geometry/line_2d.cpp
+        code/ylikuutio/geometry/line_2d.hpp
+        code/ylikuutio/geometry/line_3d.cpp
+        code/ylikuutio/geometry/line_3d.hpp
+        code/ylikuutio/geometry/line_line_intersection.cpp
+        code/ylikuutio/geometry/line_line_intersection.hpp
+        code/ylikuutio/geometry/line_segment.cpp
+        code/ylikuutio/geometry/line_segment.hpp
+        code/ylikuutio/geometry/line_segment_2d.cpp
+        code/ylikuutio/geometry/line_segment_2d.hpp
+        code/ylikuutio/geometry/line_segment_3d.cpp
+        code/ylikuutio/geometry/line_segment_3d.hpp
+        code/ylikuutio/geometry/line_segment_line_segment_intersection.cpp
+        code/ylikuutio/geometry/line_segment_line_segment_intersection.hpp
+        code/ylikuutio/geometry/radians_to_degrees.cpp
+        code/ylikuutio/geometry/radians_to_degrees.hpp
+)
+target_link_libraries(yli_geometry PRIVATE yli_linear_algebra)
+
 # YliInterpolation
 add_library(yli_interpolation STATIC
         # interpolation, in alphabetical order
@@ -483,28 +508,6 @@ add_library(ylikuutio STATIC
         # event, in alphabetical order
         code/ylikuutio/event/event_system.cpp
         code/ylikuutio/event/event_system.hpp
-
-        # geometry, in alphabetical order.
-        code/ylikuutio/geometry/degrees_to_radians.cpp
-        code/ylikuutio/geometry/degrees_to_radians.hpp
-        code/ylikuutio/geometry/line.cpp
-        code/ylikuutio/geometry/line.hpp
-        code/ylikuutio/geometry/line_2d.cpp
-        code/ylikuutio/geometry/line_2d.hpp
-        code/ylikuutio/geometry/line_3d.cpp
-        code/ylikuutio/geometry/line_3d.hpp
-        code/ylikuutio/geometry/line_line_intersection.cpp
-        code/ylikuutio/geometry/line_line_intersection.hpp
-        code/ylikuutio/geometry/line_segment.cpp
-        code/ylikuutio/geometry/line_segment.hpp
-        code/ylikuutio/geometry/line_segment_2d.cpp
-        code/ylikuutio/geometry/line_segment_2d.hpp
-        code/ylikuutio/geometry/line_segment_3d.cpp
-        code/ylikuutio/geometry/line_segment_3d.hpp
-        code/ylikuutio/geometry/line_segment_line_segment_intersection.cpp
-        code/ylikuutio/geometry/line_segment_line_segment_intersection.hpp
-        code/ylikuutio/geometry/radians_to_degrees.cpp
-        code/ylikuutio/geometry/radians_to_degrees.hpp
 
         # graph, in alphabetical order.
         code/ylikuutio/graph/shortest_paths.cpp
@@ -970,7 +973,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/time/time.cpp
         code/ylikuutio/time/time.hpp
 )
-target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_interpolation yli_linear_algebra Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_interpolation yli_geometry yli_linear_algebra Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
