@@ -391,6 +391,17 @@ add_library(yli_file STATIC
         code/ylikuutio/file/file_writer.hpp
 )
 
+add_library(yli_linear_algebra STATIC
+        # linear algebra, in alphabetical order.
+        code/ylikuutio/linear_algebra/matrix.cpp
+        code/ylikuutio/linear_algebra/matrix.hpp
+        code/ylikuutio/linear_algebra/matrix_functions.cpp
+        code/ylikuutio/linear_algebra/matrix_functions.hpp
+        code/ylikuutio/linear_algebra/tensor3.cpp
+        code/ylikuutio/linear_algebra/tensor3.hpp
+        code/ylikuutio/linear_algebra/vector_functions.hpp
+)
+
 # YliTriangulation
 add_library(yli_triangulation STATIC
         # triangulation, in alphabetical order
@@ -507,15 +518,6 @@ add_library(ylikuutio STATIC
         # interpolation, in alphabetical order
         code/ylikuutio/interpolation/bilinear_interpolation.hpp
         code/ylikuutio/interpolation/bilinear_interpolation_struct.hpp
-
-        # linear algebra, in alphabetical order.
-        code/ylikuutio/linear_algebra/matrix.cpp
-        code/ylikuutio/linear_algebra/matrix.hpp
-        code/ylikuutio/linear_algebra/matrix_functions.cpp
-        code/ylikuutio/linear_algebra/matrix_functions.hpp
-        code/ylikuutio/linear_algebra/tensor3.cpp
-        code/ylikuutio/linear_algebra/tensor3.hpp
-        code/ylikuutio/linear_algebra/vector_functions.hpp
 
         # lisp, in alphabetical order.
         code/ylikuutio/lisp/bool_expr.cpp
@@ -964,7 +966,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/time/time.cpp
         code/ylikuutio/time/time.hpp
 )
-target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_linear_algebra yli_triangulation Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
