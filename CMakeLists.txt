@@ -407,6 +407,7 @@ add_library(yli_file STATIC
         code/ylikuutio/file/file_writer.hpp
 )
 
+# YliLinearAlgebra
 add_library(yli_linear_algebra STATIC
         # linear algebra, in alphabetical order.
         code/ylikuutio/linear_algebra/matrix.cpp
@@ -418,6 +419,7 @@ add_library(yli_linear_algebra STATIC
         code/ylikuutio/linear_algebra/vector_functions.hpp
 )
 
+# YliGeometry
 add_library(yli_geometry STATIC
         # geometry, in alphabetical order.
         code/ylikuutio/geometry/bilinear_interpolation.hpp
@@ -1024,7 +1026,7 @@ add_library(snippets STATIC
 
 ### Hirvi libraries ###
 
-# hirvi_lib (most of Hirvi code is here)
+# HirviLib (most of Hirvi code is here)
 add_library(hirvi_lib STATIC
         code/hirvi/core/hirvi_application_callback.hpp
         code/hirvi/core/hirvi_core.cpp
