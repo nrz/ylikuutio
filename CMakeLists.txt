@@ -1030,6 +1030,7 @@ add_library(snippets STATIC
         code/ylikuutio/snippets/locomotion/swim_module.cpp
         code/ylikuutio/snippets/locomotion/swim_module.hpp
 )
+target_link_libraries(snippets PRIVATE ylikuutio)
 
 ### Hirvi libraries ###
 
