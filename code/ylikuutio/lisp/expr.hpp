@@ -20,7 +20,6 @@
 
 #include "expr_type.hpp"
 #include "token.hpp"
-#include "code/ylikuutio/unicode/codepoint.hpp"
 
 // Include standard headers
 #include <memory>  // std::unique_ptr
