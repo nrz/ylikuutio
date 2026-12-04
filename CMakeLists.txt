@@ -385,7 +385,7 @@ configure_file(res/textures/test3x3.png test3x3.png COPYONLY)
 
 # YliTime
 add_library(yli_time STATIC
-        # time, in alphabetical order
+        # yli_time, in alphabetical order
         code/ylikuutio/time/time.cpp
         code/ylikuutio/time/time.hpp
 )
@@ -416,7 +416,7 @@ add_library(yli_file STATIC
 
 # YliLinearAlgebra
 add_library(yli_linear_algebra STATIC
-        # linear algebra, in alphabetical order.
+        # yli_linear_algebra, in alphabetical order.
         code/ylikuutio/linear_algebra/matrix.cpp
         code/ylikuutio/linear_algebra/matrix.hpp
         code/ylikuutio/linear_algebra/matrix_functions.cpp
@@ -428,7 +428,7 @@ add_library(yli_linear_algebra STATIC
 
 # YliGeometry
 add_library(yli_geometry STATIC
-        # geometry, in alphabetical order.
+        # yli_geometry, in alphabetical order.
         code/ylikuutio/geometry/bilinear_interpolation.hpp
         code/ylikuutio/geometry/bilinear_interpolation_struct.hpp
         code/ylikuutio/geometry/degrees_to_radians.cpp
@@ -456,7 +456,7 @@ target_link_libraries(yli_geometry PRIVATE yli_linear_algebra)
 
 # YliTriangulation
 add_library(yli_triangulation STATIC
-        # triangulation, in alphabetical order
+        # yli_triangulation, in alphabetical order
         code/ylikuutio/triangulation/face_normals.cpp
         code/ylikuutio/triangulation/face_normals.hpp
         code/ylikuutio/triangulation/indexing.hpp
