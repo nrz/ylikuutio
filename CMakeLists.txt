@@ -383,6 +383,22 @@ configure_file(res/textures/test3x3.png test3x3.png COPYONLY)
 
 ### Ylikuutio libraries ###
 
+# YliString
+add_library(yli_string STATIC
+        # yli_string, in alphabetical order
+        code/ylikuutio/string/convert_string_to_value.hpp
+        code/ylikuutio/string/extract_string.hpp
+        code/ylikuutio/string/extract_value.hpp
+        code/ylikuutio/string/hexdump.cpp
+        code/ylikuutio/string/hexdump.hpp
+        code/ylikuutio/string/match_string.hpp
+        code/ylikuutio/string/string_set.cpp
+        code/ylikuutio/string/string_set.hpp
+        code/ylikuutio/string/unicode.cpp
+        code/ylikuutio/string/unicode.hpp
+        code/ylikuutio/string/ylikuutio_string.hpp
+)
+
 # YliFile
 add_library(yli_file STATIC
         # yli_file, in alphabetical order.
@@ -950,24 +966,11 @@ add_library(ylikuutio STATIC
         code/ylikuutio/shaders/text_vertex_shader.frag
         code/ylikuutio/shaders/text_vertex_shader.vert
 
-        # string, in alphabetical order
-        code/ylikuutio/string/convert_string_to_value.hpp
-        code/ylikuutio/string/extract_string.hpp
-        code/ylikuutio/string/extract_value.hpp
-        code/ylikuutio/string/hexdump.cpp
-        code/ylikuutio/string/hexdump.hpp
-        code/ylikuutio/string/match_string.hpp
-        code/ylikuutio/string/string_set.cpp
-        code/ylikuutio/string/string_set.hpp
-        code/ylikuutio/string/unicode.cpp
-        code/ylikuutio/string/unicode.hpp
-        code/ylikuutio/string/ylikuutio_string.hpp
-
         # time, in alphabetical order
         code/ylikuutio/time/time.cpp
         code/ylikuutio/time/time.hpp
 )
-target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_linear_algebra Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_linear_algebra yli_string Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
