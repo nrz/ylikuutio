@@ -15,7 +15,6 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-
 #ifndef YLIKUUTIO_PHYSICS_MY_BODY_ACTIVATION_LISTENER_HPP_INCLUDED
 #define YLIKUUTIO_PHYSICS_MY_BODY_ACTIVATION_LISTENER_HPP_INCLUDED
 
