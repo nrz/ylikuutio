@@ -390,6 +390,13 @@ add_library(yli_time STATIC
         code/ylikuutio/time/time.hpp
 )
 
+# YliUnicode
+add_library(yli_unicode STATIC
+        # yli_unicode, in alphabetical order
+        code/ylikuutio/unicode/codepoint.cpp
+        code/ylikuutio/unicode/codepoint.hpp
+)
+
 # YliString
 add_library(yli_string STATIC
         # yli_string, in alphabetical order
@@ -523,7 +530,6 @@ add_library(ylikuutio STATIC
         # data, in alphabetical order
         code/ylikuutio/data/any_value.cpp
         code/ylikuutio/data/any_value.hpp
-        code/ylikuutio/data/codepoint.hpp
         code/ylikuutio/data/data_templates.hpp
         code/ylikuutio/data/datatype.hpp
         code/ylikuutio/data/queue.hpp
@@ -979,7 +985,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/shaders/text_vertex_shader.frag
         code/ylikuutio/shaders/text_vertex_shader.vert
 )
-target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_graph yli_linear_algebra yli_string yli_time Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_graph yli_linear_algebra yli_string yli_unicode yli_time Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC

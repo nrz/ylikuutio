@@ -21,13 +21,11 @@
 // Include standard headers
 #include <cstdint> // std::uint32_t
 
-namespace yli::data
+namespace yli::unicode
 {
     struct Codepoint
     {
-        explicit Codepoint(const char codepoint)
-            : codepoint { static_cast<std::uint32_t>(codepoint) }
-        { }
+        explicit Codepoint(char codepoint);
 
         ~Codepoint() = default;
 
@@ -35,15 +33,9 @@ namespace yli::data
 
         Codepoint& operator=(const Codepoint&) = default;
 
-        bool operator==(const Codepoint& other) const
-        {
-            return this->codepoint == other.codepoint;
-        }
+        bool operator==(const Codepoint& other) const;
 
-        bool operator!=(const Codepoint& other) const
-        {
-            return this->codepoint != other.codepoint;
-        }
+        bool operator!=(const Codepoint& other) const;
 
         std::uint32_t codepoint;
     };
