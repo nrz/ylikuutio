@@ -391,6 +391,25 @@ add_library(yli_file STATIC
         code/ylikuutio/file/file_writer.hpp
 )
 
+# YliTriangulation
+add_library(yli_triangulation STATIC
+        # triangulation, in alphabetical order
+        code/ylikuutio/triangulation/face_normals.cpp
+        code/ylikuutio/triangulation/face_normals.hpp
+        code/ylikuutio/triangulation/indexing.hpp
+        code/ylikuutio/triangulation/polygon_triangulation.cpp
+        code/ylikuutio/triangulation/polygon_triangulation.hpp
+        code/ylikuutio/triangulation/quad_triangulation.hpp
+        code/ylikuutio/triangulation/triangulate_polygons_struct.hpp
+        code/ylikuutio/triangulation/triangulate_quads_struct.hpp
+        code/ylikuutio/triangulation/triangulation_enums.hpp
+        code/ylikuutio/triangulation/triangulation_templates.hpp
+        code/ylikuutio/triangulation/vertex_normals.cpp
+        code/ylikuutio/triangulation/vertex_normals.hpp
+        code/ylikuutio/triangulation/vertices.cpp
+        code/ylikuutio/triangulation/vertices.hpp
+)
+
 # Ylikuutio
 add_library(ylikuutio STATIC
         # audio, in alphabetical order
@@ -944,24 +963,8 @@ add_library(ylikuutio STATIC
         # time, in alphabetical order
         code/ylikuutio/time/time.cpp
         code/ylikuutio/time/time.hpp
-
-        # triangulation, in alphabetical order
-        code/ylikuutio/triangulation/face_normals.cpp
-        code/ylikuutio/triangulation/face_normals.hpp
-        code/ylikuutio/triangulation/indexing.hpp
-        code/ylikuutio/triangulation/polygon_triangulation.cpp
-        code/ylikuutio/triangulation/polygon_triangulation.hpp
-        code/ylikuutio/triangulation/quad_triangulation.hpp
-        code/ylikuutio/triangulation/triangulate_polygons_struct.hpp
-        code/ylikuutio/triangulation/triangulate_quads_struct.hpp
-        code/ylikuutio/triangulation/triangulation_enums.hpp
-        code/ylikuutio/triangulation/triangulation_templates.hpp
-        code/ylikuutio/triangulation/vertex_normals.cpp
-        code/ylikuutio/triangulation/vertex_normals.hpp
-        code/ylikuutio/triangulation/vertices.cpp
-        code/ylikuutio/triangulation/vertices.hpp
 )
-target_link_libraries(ylikuutio PRIVATE yli_file Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
