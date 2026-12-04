@@ -43,15 +43,15 @@ namespace yli::geometry
         const float floor_x = std::floor(x);
         const float floor_y = std::floor(y);
 
-        const float weight_x0 = (
-            x - floor_x >= 0.5f ? 1.0f - (x - floor_x - 0.5f) : 0.5f - (x - floor_x)); // 0 <= weight_x0 <= 1
+        const float weight_x0 =
+                (x - floor_x >= 0.5f ? 1.0f - (x - floor_x - 0.5f) : 0.5f - (x - floor_x)); // 0 <= weight_x0 <= 1
         const float weight_x1 =
-                1.0f - weight_x0;                                                      // 0 <= weight_x1 <= 1
+                1.0f - weight_x0;                                                           // 0 <= weight_x1 <= 1
 
-        const float weight_y0 = (
-            y - floor_y >= 0.5f ? 1.0f - (y - floor_y - 0.5f) : 0.5f - (y - floor_y)); // 0 <= weight_y0 <= 1
+        const float weight_y0 =
+                (y - floor_y >= 0.5f ? 1.0f - (y - floor_y - 0.5f) : 0.5f - (y - floor_y)); // 0 <= weight_y0 <= 1
         const float weight_y1 =
-                1.0f - weight_y0;                                                      // 0 <= weight_y1 <= 1
+                1.0f - weight_y0;                                                           // 0 <= weight_y1 <= 1
 
         const std::size_t x0 = (x - floor_x >= 0.5f
                                     ? static_cast<std::size_t>(floor_x)
