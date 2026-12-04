@@ -426,6 +426,14 @@ add_library(yli_linear_algebra STATIC
         code/ylikuutio/linear_algebra/vector_functions.hpp
 )
 
+# YliGraph
+add_library(yli_graph STATIC
+        # yli_graph, in alphabetical order.
+        code/ylikuutio/graph/shortest_paths.cpp
+        code/ylikuutio/graph/shortest_paths.hpp
+)
+target_link_libraries(yli_graph PRIVATE yli_linear_algebra)
+
 # YliGeometry
 add_library(yli_geometry STATIC
         # yli_geometry, in alphabetical order.
@@ -527,10 +535,6 @@ add_library(ylikuutio STATIC
         # event, in alphabetical order
         code/ylikuutio/event/event_system.cpp
         code/ylikuutio/event/event_system.hpp
-
-        # graph, in alphabetical order.
-        code/ylikuutio/graph/shortest_paths.cpp
-        code/ylikuutio/graph/shortest_paths.hpp
 
         # hierarchy, in alphabetical order.
         code/ylikuutio/hierarchy/bind_apprentice_to_master.hpp
@@ -975,7 +979,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/shaders/text_vertex_shader.frag
         code/ylikuutio/shaders/text_vertex_shader.vert
 )
-target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_linear_algebra yli_string yli_time Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_graph yli_linear_algebra yli_string yli_time Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
