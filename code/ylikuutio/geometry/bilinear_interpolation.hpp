@@ -15,8 +15,8 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#ifndef YLIKUUTIO_INTERPOLATION_BILINEAR_INTERPOLATION_HPP_INCLUDED
-#define YLIKUUTIO_INTERPOLATION_BILINEAR_INTERPOLATION_HPP_INCLUDED
+#ifndef YLIKUUTIO_GEOMETRY_BILINEAR_INTERPOLATION_HPP_INCLUDED
+#define YLIKUUTIO_GEOMETRY_BILINEAR_INTERPOLATION_HPP_INCLUDED
 
 #include "bilinear_interpolation_struct.hpp"
 
@@ -27,7 +27,7 @@
 #include <memory>   // std::make_shared, std::shared_ptr
 #include <vector>   // std::vector
 
-namespace yli::interpolation
+namespace yli::geometry
 {
     template<typename T1>
         float sample_2d(
@@ -72,13 +72,13 @@ namespace yli::interpolation
     template<typename T1>
         std::shared_ptr<std::vector<float>> interpolate_bilinearly(
                 const T1* source_image,
-                const yli::interpolation::BilinearInterpolationStruct& bilinear_interpolation_struct)
+                const yli::geometry::BilinearInterpolationStruct& bilinear_interpolation_struct)
         {
             const std::size_t& input_image_width = bilinear_interpolation_struct.input_image_width;
 
             if (input_image_width == 0)
             {
-                std::cerr << "ERROR: `yli::interpolation::interpolate_bilinearly`: the value of `input_image_width` is 0.\n";
+                std::cerr << "ERROR: `yli::geometry::interpolate_bilinearly`: the value of `input_image_width` is 0.\n";
                 return nullptr;
             }
 
@@ -86,7 +86,7 @@ namespace yli::interpolation
 
             if (input_image_height == 0)
             {
-                std::cerr << "ERROR: `yli::interpolation::interpolate_bilinearly`: the value of `input_image_height` is 0.\n";
+                std::cerr << "ERROR: `yli::geometry::interpolate_bilinearly`: the value of `input_image_height` is 0.\n";
                 return nullptr;
             }
 
@@ -94,7 +94,7 @@ namespace yli::interpolation
 
             if (output_image_width == 0)
             {
-                std::cerr << "ERROR: `yli::interpolation::interpolate_bilinearly`: the value of `output_image_width` is 0.\n";
+                std::cerr << "ERROR: `yli::geometry::interpolate_bilinearly`: the value of `output_image_width` is 0.\n";
                 return nullptr;
             }
 
@@ -102,13 +102,13 @@ namespace yli::interpolation
 
             if (output_image_height == 0)
             {
-                std::cerr << "ERROR: `yli::interpolation::interpolate_bilinearly`: the value of `output_image_height` is 0.\n";
+                std::cerr << "ERROR: `yli::geometry::interpolate_bilinearly`: the value of `output_image_height` is 0.\n";
                 return nullptr;
             }
 
             if (output_image_width > input_image_width || output_image_height > input_image_height)
             {
-                std::cerr << "ERROR: `yli::interpolation::interpolate_bilinearly`: enlarging is not currently supported!\n";
+                std::cerr << "ERROR: `yli::geometry::interpolate_bilinearly`: enlarging is not currently supported!\n";
                 return nullptr;
             }
 
@@ -128,7 +128,7 @@ namespace yli::interpolation
 
                 for (std::size_t x_index = 0; x_index < output_image_width; x_index++, x += delta_x)
                 {
-                    const float value = yli::interpolation::sample_2d(source_image, input_image_width, input_image_height, x, y);
+                    const float value = yli::geometry::sample_2d(source_image, input_image_width, input_image_height, x, y);
 
                     output_vector->emplace_back(value);
                 }

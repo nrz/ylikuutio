@@ -15,13 +15,13 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#ifndef YLIKUUTIO_INTERPOLATION_BILINEAR_INTERPOLATION_STRUCT_HPP_INCLUDED
-#define YLIKUUTIO_INTERPOLATION_BILINEAR_INTERPOLATION_STRUCT_HPP_INCLUDED
+#ifndef YLIKUUTIO_GEOMETRY_BILINEAR_INTERPOLATION_STRUCT_HPP_INCLUDED
+#define YLIKUUTIO_GEOMETRY_BILINEAR_INTERPOLATION_STRUCT_HPP_INCLUDED
 
 // Include standard headers
 #include <cstddef>  // std::size_t
 
-namespace yli::interpolation
+namespace yli::geometry
 {
     struct BilinearInterpolationStruct
     {

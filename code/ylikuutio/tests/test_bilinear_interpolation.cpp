@@ -16,8 +16,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "gtest/gtest.h"
-#include "code/ylikuutio/interpolation/bilinear_interpolation.hpp"
-#include "code/ylikuutio/interpolation/bilinear_interpolation_struct.hpp"
+#include "code/ylikuutio/geometry/bilinear_interpolation.hpp"
+#include "code/ylikuutio/geometry/bilinear_interpolation_struct.hpp"
 
 // Include standard headers
 #include <memory> // std::shared_ptr
@@ -25,7 +25,7 @@
 
 TEST(a_1x1_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, no_change)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 1;
     bilinear_interpolation_struct.input_image_height = 1;
     bilinear_interpolation_struct.output_image_width = 1;
@@ -35,7 +35,7 @@ TEST(a_1x1_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, no_chan
     input_vertex_data[0] = 123.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 1);
     ASSERT_EQ((*output_vector)[0], 123.25f);
@@ -43,7 +43,7 @@ TEST(a_1x1_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, no_chan
 
 TEST(a_2x2_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, no_change)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 2;
     bilinear_interpolation_struct.input_image_height = 2;
     bilinear_interpolation_struct.output_image_width = 2;
@@ -57,7 +57,7 @@ TEST(a_2x2_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, no_chan
     *input_vertex_pointer++ = 456.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 4);
     ASSERT_EQ((*output_vector)[0], 123.25f);
@@ -68,7 +68,7 @@ TEST(a_2x2_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, no_chan
 
 TEST(a_2x1_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 2;
     bilinear_interpolation_struct.input_image_height = 1;
     bilinear_interpolation_struct.output_image_width = 1;
@@ -80,7 +80,7 @@ TEST(a_2x1_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpo
     *input_vertex_pointer++ = 234.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 1);
 
@@ -90,7 +90,7 @@ TEST(a_2x1_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpo
 
 TEST(a_1x2_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 1;
     bilinear_interpolation_struct.input_image_height = 2;
     bilinear_interpolation_struct.output_image_width = 1;
@@ -102,7 +102,7 @@ TEST(a_1x2_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpo
     *input_vertex_pointer++ = 234.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 1);
 
@@ -112,7 +112,7 @@ TEST(a_1x2_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpo
 
 TEST(a_2x2_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 2;
     bilinear_interpolation_struct.input_image_height = 2;
     bilinear_interpolation_struct.output_image_width = 1;
@@ -126,7 +126,7 @@ TEST(a_2x2_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpo
     *input_vertex_pointer++ = 456.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 1);
 
@@ -136,7 +136,7 @@ TEST(a_2x2_terrain_must_be_interpolated_bilinearly_to_1x1_appropriately, interpo
 
 TEST(a_3x3_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 3;
     bilinear_interpolation_struct.input_image_height = 3;
     bilinear_interpolation_struct.output_image_width = 2;
@@ -157,7 +157,7 @@ TEST(a_3x3_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpo
     *input_vertex_pointer++ = 100.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 4);
 
@@ -171,7 +171,7 @@ TEST(a_3x3_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpo
 
 TEST(a_4x4_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 4;
     bilinear_interpolation_struct.input_image_height = 4;
     bilinear_interpolation_struct.output_image_width = 2;
@@ -200,7 +200,7 @@ TEST(a_4x4_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpo
     *input_vertex_pointer++ = 1.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 4);
 
@@ -214,7 +214,7 @@ TEST(a_4x4_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpo
 
 TEST(a_5x5_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 5;
     bilinear_interpolation_struct.input_image_height = 5;
     bilinear_interpolation_struct.output_image_width = 2;
@@ -253,7 +253,7 @@ TEST(a_5x5_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpo
     *input_vertex_pointer++ = 9.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 4);
 
@@ -267,7 +267,7 @@ TEST(a_5x5_terrain_must_be_interpolated_bilinearly_to_2x2_appropriately, interpo
 
 TEST(a_5x5_terrain_must_be_interpolated_bilinearly_to_4x4_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 5;
     bilinear_interpolation_struct.input_image_height = 5;
     bilinear_interpolation_struct.output_image_width = 4;
@@ -306,7 +306,7 @@ TEST(a_5x5_terrain_must_be_interpolated_bilinearly_to_4x4_appropriately, interpo
     *input_vertex_pointer++ = 9.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 16);
 
@@ -334,7 +334,7 @@ TEST(a_5x5_terrain_must_be_interpolated_bilinearly_to_4x4_appropriately, interpo
 
 TEST(a_6x6_terrain_must_be_interpolated_bilinearly_to_3x3_appropriately, interpolation)
 {
-    yli::interpolation::BilinearInterpolationStruct bilinear_interpolation_struct;
+    yli::geometry::BilinearInterpolationStruct bilinear_interpolation_struct;
     bilinear_interpolation_struct.input_image_width = 6;
     bilinear_interpolation_struct.input_image_height = 6;
     bilinear_interpolation_struct.output_image_width = 3;
@@ -385,7 +385,7 @@ TEST(a_6x6_terrain_must_be_interpolated_bilinearly_to_3x3_appropriately, interpo
     *input_vertex_pointer++ = 11.25f;
 
     using OutputVector = std::shared_ptr<std::vector<float>>;
-    OutputVector output_vector = yli::interpolation::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
+    OutputVector output_vector = yli::geometry::interpolate_bilinearly(input_vertex_data, bilinear_interpolation_struct);
     ASSERT_NE(output_vector, nullptr);
     ASSERT_EQ(output_vector->size(), 9);
 

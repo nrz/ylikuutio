@@ -404,6 +404,8 @@ add_library(yli_linear_algebra STATIC
 
 add_library(yli_geometry STATIC
         # geometry, in alphabetical order.
+        code/ylikuutio/geometry/bilinear_interpolation.hpp
+        code/ylikuutio/geometry/bilinear_interpolation_struct.hpp
         code/ylikuutio/geometry/degrees_to_radians.cpp
         code/ylikuutio/geometry/degrees_to_radians.hpp
         code/ylikuutio/geometry/line.cpp
@@ -426,14 +428,6 @@ add_library(yli_geometry STATIC
         code/ylikuutio/geometry/radians_to_degrees.hpp
 )
 target_link_libraries(yli_geometry PRIVATE yli_linear_algebra)
-
-# YliInterpolation
-add_library(yli_interpolation STATIC
-        # interpolation, in alphabetical order
-        code/ylikuutio/interpolation/bilinear_interpolation.hpp
-        code/ylikuutio/interpolation/bilinear_interpolation_struct.hpp
-)
-set_property(TARGET yli_interpolation PROPERTY LINKER_LANGUAGE CXX)
 
 # YliTriangulation
 add_library(yli_triangulation STATIC
@@ -973,7 +967,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/time/time.cpp
         code/ylikuutio/time/time.hpp
 )
-target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_interpolation yli_geometry yli_linear_algebra Jolt)
+target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_linear_algebra Jolt)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
