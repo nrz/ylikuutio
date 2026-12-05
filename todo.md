@@ -51,6 +51,7 @@
 - [ ] SERIALIZATION Design and implement deserialization.
 - [ ] SERIALIZATION Design and implement saving games.
 - [ ] SERIALIZATION Design and implement loading games.
+- [ ] HIRVI/AI Check GOAL from Jak and Dexter: https://opengoal.dev/
 - [ ] HIRVI/AI Implement `Emancipable` class.
 - [ ] HIRVI/AI Make `PoliceHorse`, `PoliceDog`, and `PoliceBear` inherit `Emancipable`.
 - [ ] AI/YLILISP Implement new `GenericLispModule` class that supports YliLisp.
@@ -107,7 +108,6 @@
 - [ ] ONTOLOGY/DATA Implement `yli::ontology::HeightmapSheet` class that inherits `yli::ontology::Species`, to handle each sheet of a multisheet heightmap.
 - [ ] ONTOLOGY/DATA Implement support for loading multiple sheets of elevation model of National Land Survey of Finland at once.
 - [ ] ONTOLOGY/DATA Implement support for multiple water levels within a `Scene`.
-- [ ] ONTOLOGY/DATA Plan data structures suitable for 3D model loading with zones with different LOD levels (at any given time).
 - [ ] ONTOLOGY/DATA Add support for OpenStreetMap data: https://www.openstreetmap.org/ (needed for roads, rail network, tram network, road names)
 - [ ] ONTOLOGY/RENDERING/TEXT Add support for billboards.
 - [ ] ONTOLOGY/RENDERING/GRAPHICS Add support for decals.
@@ -194,8 +194,6 @@
 - [ ] Implement `next` console command for changing to the next `Sound` in a `Playlist`.
 - [ ] Implement `prev` console command for changing to the previous `Sound` in a `Playlist`.
 - [ ] Add support for automatic detection of optimal window size.
-- [ ] Implement generation of terrain meshes in different levels of detail (LOD) using different `x_step`s and `z_step`s (e.g. 1, 2, 4, 8, 16, 32, 64, 128).
-- [ ] Implement terrain mesh LOD selection based on the distance between the camera and the terrain.
 - [ ] Implement scene loading which works in the background.
 - [ ] Add support for `help` command in console (a container class with the command callback together with the `help` text for the command).
 - [ ] Optimize `Symbiosis` entities' rendering by going through `SymbiontMaterial`->`SymbiontSpecies`->`Biont` hierarchy.
