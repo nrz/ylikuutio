@@ -67,10 +67,14 @@ namespace yli::geometry
                                     ? static_cast<std::size_t>(floor_y)
                                     : static_cast<std::size_t>(floor_y + 1));
 
-        const auto data_sw_ptrdiff_t = static_cast<ptrdiff_t>(image_width * z0 + x0); // southwest.
-        const auto data_se_ptrdiff_t = static_cast<ptrdiff_t>(image_width * z0 + x1); // southeast.
-        const auto data_nw_ptrdiff_t = static_cast<ptrdiff_t>(image_width * z1 + x0); // northwest.
-        const auto data_ne_ptrdiff_t = static_cast<ptrdiff_t>(image_width * z1 + x1); // northeast.
+        const auto data_sw_ptrdiff_t =
+                static_cast<ptrdiff_t>(image_width * static_cast<float>(z0) + static_cast<float>(x0)); // southwest.
+        const auto data_se_ptrdiff_t =
+                static_cast<ptrdiff_t>(image_width * static_cast<float>(z0) + static_cast<float>(x1)); // southeast.
+        const auto data_nw_ptrdiff_t =
+                static_cast<ptrdiff_t>(image_width * static_cast<float>(z1) + static_cast<float>(x0)); // northwest.
+        const auto data_ne_ptrdiff_t =
+                static_cast<ptrdiff_t>(image_width * static_cast<float>(z1) + static_cast<float>(x1)); // northeast.
         const auto data_sw = static_cast<float>(*(source_image + data_sw_ptrdiff_t));
         const auto data_se = static_cast<float>(*(source_image + data_se_ptrdiff_t));
         const auto data_nw = static_cast<float>(*(source_image + data_nw_ptrdiff_t));
