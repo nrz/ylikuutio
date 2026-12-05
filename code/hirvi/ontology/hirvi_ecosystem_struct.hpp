@@ -19,7 +19,6 @@
 #define HIRVI_ONTOLOGY_HIRVI_ECOSYSTEM_STRUCT_HPP_INCLUDED
 
 #include "code/ylikuutio/ontology/ecosystem_struct.hpp"
-#include "police_control_center_struct.hpp"
 #include "sphere_shape_struct.hpp"
 
 // Include standard headers
@@ -32,7 +31,6 @@ namespace hirvi::ontology
         HirviEcosystemStruct() = default;
 
         std::vector<SphereShapeStruct> sphere_shape_structs;
-        std::vector<PoliceControlCenterStruct> police_control_center_structs;
     };
 }
 
