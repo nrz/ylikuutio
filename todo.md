@@ -14,6 +14,23 @@
 ## Fixes needed
 - [ ] BUG/CONSOLE/UI Ajokki: `miniactivate my_console` in `mini_console` and then exiting `my_console` leaves console text on screen, which it should not.
 
+## Next tasks
+- [ ] LIBRARIES/DATA/TERRAIN/TOOLS Use libgeotiff to load GeoTIFF elevation model 2 m data of the National Land Survey of Finland (`yli_convert`). https://github.com/OSGeo/libgeotiff
+- [ ] CONVERSION/DATA/TERRAIN/TOOLS Implement new `yli_convert` program that converts ASCII files of elevation model of National Land Survey of Finland into custom `.yli` binary format.
+- [ ] ONTOLOGY/DATA/RENDERING Add support for 3D model of Helsinki: http://www.hri.fi/en/dataset/helsingin-3d-kaupunkimalli http://www.hri.fi/fi/dataset/helsingin-3d-kaupunkimalli
+- [ ] CONVERSION/DATA/TERRAIN/TOOLS Implement support for 3D model of Helsinki in `yli_convert`.
+- [ ] PHYSICS Implement `yli::ontology::RigidBodyModule` class (to be used as a component in derived classes of `Holobiont`/`Object`) to be used for Jolt Physics.
+- [ ] LIBRARIES/PHYSICS Implement rigid body physics using using Jolt. https://github.com/jrouwe/JoltPhysics
+- [ ] YLILISP Implement semantic analyzer for YliLisp.
+- [ ] YLILISP Implement intermediate code generator for YliLisp.
+- [ ] YLILISP Implement intermediate code optimizer for YliLisp.
+- [ ] YLILISP Create a basic implementation of YliLisp interpreter (YliLisp is a statically typed Lisp-1 type multiparadigm scripting language).
+- [ ] YLILISP/CONSOLE Convert `Console` into a proper YliLisp REPL that supports S-expressions like a proper Lisp REPL.
+- [ ] WATER Implement FFT waves.
+- [ ] WATER Implement Gerstner waves.
+- [ ] WATER Add Gerstner waves to FFT waves for coastal areas.
+- [ ] ONTOLOGY/EVENT Implement trigger volumes.
+
 ## Tasks which are necessary for the first stage (Hirvi-Demo)
 - [ ] DATA/YLILISP/COMPILER Implement YliGen (`yli_gen`) to generate `yli::ontology` C++ class files, structs, and tests for both.
 - [ ] DATA/YLILISP/COMPILER Add support for application-specific namespaces in YliGen.
@@ -22,10 +39,6 @@
 - [ ] UI/UNIVERSE Move hardcoded info text out of `yli::ontology::Universe`.
 - [ ] VULKAN/RENDERING Add Vulkan support.
 - [ ] OPENGL/RENDERING Remove OpenGL support.
-- [ ] LIBRARIES/DATA/TERRAIN/TOOLS Use libgeotiff to load GeoTIFF elevation model 2 m data of the National Land Survey of Finland (`yli_convert`). https://github.com/OSGeo/libgeotiff
-- [ ] TERRAIN/TOOLS Implement new `yli_convert` program that converts ASCII files of elevation model of National Land Survey of Finland into custom `.yli` binary format.
-- [ ] ONTOLOGY/DATA/RENDERING Add support for 3D model of Helsinki: http://www.hri.fi/en/dataset/helsingin-3d-kaupunkimalli http://www.hri.fi/fi/dataset/helsingin-3d-kaupunkimalli
-- [ ] TERRAIN/TOOLS Implement support for 3D model of Helsinki in `yli_convert`.
 - [ ] DATA/VULKAN/RENDERING/TERRAIN Use displacement fields for height map rendering, like in Far Cry 5: https://www.gdcvault.com/play/1025261/Terrain-Rendering-in-Far-Cry
 - [ ] DATA/VULKAN/RENDERING/TERRAIN Implement GPU terrain quad tree.
 - [ ] DATA/VULKAN/RENDERING/TERRAIN Implement GPU terrain node list.
@@ -43,18 +56,11 @@
 - [ ] AI/YLILISP Implement new `GenericLispModule` class that supports YliLisp.
 - [ ] AI/YLILISP Implement new `ConsoleLispModule` class that inherits `GenericLispModule` and can be composited into `Console`.
 - [ ] AI/YLILISP Implement new `BrainLispModule` class, inherits `GenericLispModule`, knows `ParentOfSkillsModule`, can be composited into derived types of `Movable`.
-- [ ] PHYSICS Implement `yli::ontology::RigidBodyModule` class (to be used as a component of `Movable`) to be used for Jolt Physics.
-- [ ] LIBRARIES/PHYSICS Implement rigid body physics using using Jolt. https://github.com/jrouwe/JoltPhysics
 - [ ] AI/NAVIGATION Implement navigation mesh (navmesh) generation using Recast. https://github.com/recastnavigation/recastnavigation
 - [ ] AI/YLILISP Implement `yli::ontology::BrainLispFunction`, inherits `LispFunction`.
 - [ ] AI/YLILISP Implement `yli::ontology::GenericBrainLispFunctionOverload`, inherits `GenericLispFunctionOverload`.
 - [ ] AI/YLILISP Implement `yli::ontology::BrainLispFunctionOverload`, inherits `GenericBrainLispFunctionOverload`.
 - [ ] CONSOLE/UI Add visible cursor in console.
-- [ ] YLILISP Implement semantic analyzer for YliLisp.
-- [ ] YLILISP Implement intermediate code generator for YliLisp.
-- [ ] YLILISP Implement intermediate code optimizer for YliLisp.
-- [ ] YLILISP Create a basic implementation of YliLisp interpreter (YliLisp is a statically typed Lisp-1 type multiparadigm scripting language).
-- [ ] YLILISP/CONSOLE Convert `Console` into a proper YliLisp REPL that supports S-expressions like a proper Lisp REPL.
 - [ ] UI/KEYBOARD/CONFIG Design and implement keyboard configuration, probably with YliLisp config file.
 - [ ] UI/MOUSE/CONFIG Design and implement mouse configuration, probably with YliLisp config file.
 - [ ] CONSOLE/UI Add support for Tab complete for local names in `Console`.
@@ -131,7 +137,6 @@
 - [ ] TEXT/UI Add support for changing font size.
 - [ ] RENDERING Implement transparent rendering of 3D objects.
 - [ ] RENDERING Implement transparent rendering of 4D objects.
-- [ ] WATER/RENDERING Implement dynamic not flowing water, using Vulkan shaders.
 - [ ] TEXT/GUI Implement better font support.
 
 ## Tasks which are necessary for the fourth stage
@@ -162,7 +167,6 @@
 - [ ] Implement processing of turn files in `yli_server`.
 - [ ] Implement `yli::ontology::Multiverse` class.
 - [ ] Evaluate OpenCV: https://opencv.org/ https://github.com/opencv/opencv
-- [ ] Evaluate LLaVA: https://llava-vl.github.io/ https://github.com/haotian-liu/LLaVA
 - [ ] In `yli_server`, implement creation of the master `Universe`, that is a child of the `Multiverse` and knows everything..
 - [ ] In `yli_server`, implement creation of apprentice `Universe`s, one for each player.
 - [ ] In `yli_server`, implement computing turn outputs to each human and AI player, using software rendering for computing visual detection and rendering turn videos.
@@ -190,16 +194,13 @@
 - [ ] Implement `next` console command for changing to the next `Sound` in a `Playlist`.
 - [ ] Implement `prev` console command for changing to the previous `Sound` in a `Playlist`.
 - [ ] Add support for automatic detection of optimal window size.
-- [ ] Implement modifying of vertices.
 - [ ] Implement generation of terrain meshes in different levels of detail (LOD) using different `x_step`s and `z_step`s (e.g. 1, 2, 4, 8, 16, 32, 64, 128).
 - [ ] Implement terrain mesh LOD selection based on the distance between the camera and the terrain.
 - [ ] Implement scene loading which works in the background.
-- [ ] Evaluate AppVeyor: https://github.com/marketplace/appveyor
 - [ ] Add support for `help` command in console (a container class with the command callback together with the `help` text for the command).
 - [ ] Optimize `Symbiosis` entities' rendering by going through `SymbiontMaterial`->`SymbiontSpecies`->`Biont` hierarchy.
 - [ ] Add support for packed files.
 - [ ] Add support for CityGML file format.
-- [ ] Add support for 3D model of Vantaa: https://hri.fi/data/en_GB/dataset/vantaan-3d-rakennukset https://hri.fi/data/fi/dataset/vantaan-3d-rakennukset
 - [ ] Add support for 3D model of Oulu: http://ubicomp.oulu.fi/infrastructure-virtualoulu/ https://github.com/Oulu-UCC/3D_City_fbx
 - [ ] Add support for 3D model of Turku campus and science park area: http://www.lounaistieto.fi/blog/2017/09/06/turun-kampus-ja-tiedepuistoalueen-3d-kaupunkimalli/
 - [ ] Use TinySpline.
