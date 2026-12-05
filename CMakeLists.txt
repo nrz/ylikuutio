@@ -986,6 +986,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/shaders/text_vertex_shader.vert
 )
 target_link_libraries(ylikuutio PRIVATE yli_file yli_triangulation yli_geometry yli_graph yli_linear_algebra yli_string yli_unicode yli_time Jolt)
+set_property(TARGET ylikuutio PROPERTY INTERPROCEDURAL_OPTIMIZATION)
 
 # Snippets (can be used by applications but these are not core Ylikuutio functionality)
 add_library(snippets STATIC
