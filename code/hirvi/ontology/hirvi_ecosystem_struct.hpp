@@ -29,8 +29,7 @@ namespace hirvi::ontology
 {
     struct HirviEcosystemStruct final : yli::ontology::EcosystemStruct
     {
-        HirviEcosystemStruct()
-        = default;
+        HirviEcosystemStruct() = default;
 
         std::vector<SphereShapeStruct> sphere_shape_structs;
         std::vector<PoliceControlCenterStruct> police_control_center_structs;
