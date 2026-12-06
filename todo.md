@@ -26,9 +26,9 @@
 - [ ] YLILISP Implement intermediate code optimizer for YliLisp.
 - [ ] YLILISP Create a basic implementation of YliLisp interpreter (YliLisp is a statically typed Lisp-1 type multiparadigm scripting language).
 - [ ] YLILISP/CONSOLE Convert `Console` into a proper YliLisp REPL that supports S-expressions like a proper Lisp REPL.
-- [ ] WATER Implement FFT waves.
-- [ ] WATER Implement Gerstner waves.
-- [ ] WATER Add Gerstner waves to FFT waves for coastal areas.
+- [ ] WATER/WAVE Implement FFT waves.
+- [ ] WATER/WAVE Implement Gerstner waves.
+- [ ] WATER/WAVE Add Gerstner waves to FFT waves for coastal areas.
 - [ ] ONTOLOGY/EVENT Implement trigger volumes.
 
 ## Tasks which are necessary for the first stage (Hirvi-Demo)
