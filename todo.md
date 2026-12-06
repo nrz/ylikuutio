@@ -196,7 +196,6 @@
 - [ ] Add support for automatic detection of optimal window size.
 - [ ] Implement scene loading which works in the background.
 - [ ] Add support for `help` command in console (a container class with the command callback together with the `help` text for the command).
-- [ ] Optimize `Symbiosis` entities' rendering by going through `SymbiontMaterial`->`SymbiontSpecies`->`Biont` hierarchy.
 - [ ] Add support for packed files.
 - [ ] Add support for CityGML file format.
 - [ ] Add support for 3D model of Oulu: http://ubicomp.oulu.fi/infrastructure-virtualoulu/ https://github.com/Oulu-UCC/3D_City_fbx
