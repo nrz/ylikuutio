@@ -15,17 +15,17 @@
 - [ ] BUG/CONSOLE/UI Ajokki: `miniactivate my_console` in `mini_console` and then exiting `my_console` leaves console text on screen, which it should not.
 
 ## Next tasks
+- [ ] YLILISP Implement semantic analyzer for YliLisp.
+- [ ] YLILISP Implement intermediate code generator for YliLisp.
+- [ ] YLILISP Implement intermediate code optimizer for YliLisp.
+- [ ] YLILISP Create a basic implementation of YliLisp interpreter (YliLisp is a statically typed Lisp-1 type multiparadigm scripting language).
+- [ ] YLILISP/CONSOLE Convert `Console` into a proper YliLisp REPL that supports S-expressions like a proper Lisp REPL.
 - [ ] LIBRARIES/DATA/TERRAIN/TOOLS Use libgeotiff to load GeoTIFF elevation model 2 m data of the National Land Survey of Finland (`yli_convert`). https://github.com/OSGeo/libgeotiff
 - [ ] CONVERSION/DATA/TERRAIN/TOOLS Implement new `yli_convert` program that converts ASCII files of elevation model of National Land Survey of Finland into custom `.yli` binary format.
 - [ ] ONTOLOGY/DATA/RENDERING Add support for 3D model of Helsinki: http://www.hri.fi/en/dataset/helsingin-3d-kaupunkimalli http://www.hri.fi/fi/dataset/helsingin-3d-kaupunkimalli
 - [ ] CONVERSION/DATA/TERRAIN/TOOLS Implement support for 3D model of Helsinki in `yli_convert`.
 - [ ] PHYSICS Implement `yli::ontology::RigidBodyModule` class (to be used as a component in derived classes of `Holobiont`/`Object`) to be used for Jolt Physics.
 - [ ] LIBRARIES/PHYSICS Implement rigid body physics using using Jolt. https://github.com/jrouwe/JoltPhysics
-- [ ] YLILISP Implement semantic analyzer for YliLisp.
-- [ ] YLILISP Implement intermediate code generator for YliLisp.
-- [ ] YLILISP Implement intermediate code optimizer for YliLisp.
-- [ ] YLILISP Create a basic implementation of YliLisp interpreter (YliLisp is a statically typed Lisp-1 type multiparadigm scripting language).
-- [ ] YLILISP/CONSOLE Convert `Console` into a proper YliLisp REPL that supports S-expressions like a proper Lisp REPL.
 - [ ] WATER/WAVE Implement FFT waves.
 - [ ] WATER/WAVE Implement Gerstner waves.
 - [ ] WATER/WAVE Add Gerstner waves to FFT waves for coastal areas.
