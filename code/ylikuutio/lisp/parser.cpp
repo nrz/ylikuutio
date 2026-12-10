@@ -275,13 +275,11 @@ namespace yli::lisp
             current_parent->emplace_back(std::move(expr));
             return &current_parent->last();
         }
-        else
-        {
-            // There is no parent `Expr`, so start
-            // a new syntax tree by becoming its root `Expr`.
-            this->syntax_tree_list.emplace_back(std::move(expr));
-            return &syntax_tree_list.last();
-        }
+
+        // There is no parent `Expr`, so start
+        // a new syntax tree by becoming its root `Expr`.
+        this->syntax_tree_list.emplace_back(std::move(expr));
+        return &syntax_tree_list.last();
     }
 
     void Parser::add_error(const ErrorType error_type, const TextPosition& text_position)
