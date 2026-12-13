@@ -26,7 +26,9 @@ namespace yli::lisp
         LITERAL,
         FUNCTION_CALL,
         DEFUN,
-        LAMBDA
+        LAMBDA,
+        QUOTE,
+        QUASIQUOTE
     };
 }
 #endif
