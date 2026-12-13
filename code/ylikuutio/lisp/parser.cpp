@@ -40,9 +40,8 @@ namespace yli::lisp
 
     Parser::Parser(const TokenList& token_list)
         : token_list { token_list },
-        is_success { this->parse() }
-    {
-    }
+          is_success { this->parse() }
+    { }
 
     const SyntaxTreeList& Parser::get_syntax_tree_list() const
     {
@@ -68,7 +67,8 @@ namespace yli::lisp
 
         for (std::size_t token_i = 0; token_i < this->token_list.data().size(); token_i++)
         {
-            if (const Token& token = this->token_list.at(token_i); token.get_type() == TokenType::LEFT_PARENTHESIS)
+            if (const Token& token = this->token_list.at(token_i);
+                token.get_type() == TokenType::LEFT_PARENTHESIS)
             {
                 // This token is the beginning of a parenthesis expression.
                 paren_token_stack.push(token);
@@ -90,9 +90,9 @@ namespace yli::lisp
                 current_parent = nullptr;
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS &&
-                    current_parent == nullptr)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS &&
+                     current_parent == nullptr)
             {
                 // This token is the end of an empty parenthesized expression.
                 // `()` is not supported. Use `null` instead.
@@ -107,8 +107,8 @@ namespace yli::lisp
                 this->error_log.add_error(text_position, ErrorType::EMPTY_PARENTHESIS_BLOCK);
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS)
             {
                 // This token is the end of a parenthesized expression.
                 // The current expression is complete.
@@ -119,8 +119,8 @@ namespace yli::lisp
                 parent_stack.pop();
             }
             else if (token.get_type() == TokenType::RIGHT_SQUARE_BRACKET &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_SQUARE_BRACKET)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_SQUARE_BRACKET)
             {
                 // This token is the end of a horizontal concatenation.
                 // The current expression is complete.
@@ -131,8 +131,8 @@ namespace yli::lisp
                 parent_stack.pop();
             }
             else if (token.get_type() == TokenType::RIGHT_CURLY_BRACE &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_CURLY_BRACE)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_CURLY_BRACE)
             {
                 // This token is the end of a vertical concatenation.
                 // The current expression is complete.
@@ -143,48 +143,48 @@ namespace yli::lisp
                 parent_stack.pop();
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_SQUARE_BRACKET)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_SQUARE_BRACKET)
             {
                 // Error: left square bracket and right parenthesis do not match!
                 const TextPosition text_position = token.get_text_position();
                 this->error_log.add_error(text_position, ErrorType::LEFT_SQUARE_BRACKET_WITH_RIGHT_PARENTHESIS);
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_CURLY_BRACE)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_CURLY_BRACE)
             {
                 // Error: left square bracket and right parenthesis do not match!
                 const TextPosition text_position = token.get_text_position();
                 this->error_log.add_error(text_position, ErrorType::LEFT_CURLY_BRACE_WITH_RIGHT_PARENTHESIS);
             }
             else if (token.get_type() == TokenType::RIGHT_SQUARE_BRACKET &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS)
             {
                 // Error: left parenthesis and right square bracket do not match!
                 const TextPosition text_position = token.get_text_position();
                 this->error_log.add_error(text_position, ErrorType::LEFT_PARENTHESIS_WITH_RIGHT_SQUARE_BRACKET);
             }
             else if (token.get_type() == TokenType::RIGHT_SQUARE_BRACKET &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_CURLY_BRACE)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_CURLY_BRACE)
             {
                 // Error: left parenthesis and right square bracket do not match!
                 const TextPosition text_position = token.get_text_position();
                 this->error_log.add_error(text_position, ErrorType::LEFT_CURLY_BRACE_WITH_RIGHT_SQUARE_BRACKET);
             }
             else if (token.get_type() == TokenType::RIGHT_CURLY_BRACE &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_PARENTHESIS)
             {
                 // Error: left parenthesis and right curly brace do not match!
                 const TextPosition text_position = token.get_text_position();
                 this->error_log.add_error(text_position, ErrorType::LEFT_PARENTHESIS_WITH_RIGHT_CURLY_BRACE);
             }
             else if (token.get_type() == TokenType::RIGHT_CURLY_BRACE &&
-                    !paren_token_stack.empty() &&
-                    paren_token_stack.top().get_type() == TokenType::LEFT_SQUARE_BRACKET)
+                     !paren_token_stack.empty() &&
+                     paren_token_stack.top().get_type() == TokenType::LEFT_SQUARE_BRACKET)
             {
                 // Error: left square bracket and right curly brace do not match!
                 const TextPosition text_position = token.get_text_position();
@@ -196,19 +196,27 @@ namespace yli::lisp
                 const TextPosition text_position = token.get_text_position();
                 this->error_log.add_error(text_position, ErrorType::MATCHING_LEFT_PARENTHESIS_MISSING);
             }
-            else if (token.get_type() == TokenType::IDENTIFIER && current_parent == nullptr && paren_token_stack.size() > 1)
+            else if (token.get_type() == TokenType::IDENTIFIER &&
+                     current_parent == nullptr &&
+                     paren_token_stack.size() > 1)
             {
                 // This is a function call (not top level).
                 Token function_call = token;
                 function_call.set_type(TokenType::FUNCTION_CALL);
-                current_parent = this->bind_to_parent_or_become_root(parent_stack.top(), std::make_unique<FunctionCallExpr>(function_call));
+                current_parent = this->bind_to_parent_or_become_root(parent_stack.top(),
+                                                                     std::make_unique<FunctionCallExpr>(
+                                                                         function_call));
             }
-            else if (token.get_type() == TokenType::IDENTIFIER && current_parent == nullptr && paren_token_stack.size() == 1)
+            else if (token.get_type() == TokenType::IDENTIFIER &&
+                     current_parent == nullptr &&
+                     paren_token_stack.size() == 1)
             {
                 // This is a top-level function call.
                 Token function_call = token;
                 function_call.set_type(TokenType::FUNCTION_CALL);
-                current_parent = this->bind_to_parent_or_become_root(current_parent, std::make_unique<FunctionCallExpr>(function_call));
+                current_parent = this->bind_to_parent_or_become_root(current_parent,
+                                                                     std::make_unique<FunctionCallExpr>(
+                                                                         function_call));
             }
             else if (token.get_type() == TokenType::IDENTIFIER)
             {
