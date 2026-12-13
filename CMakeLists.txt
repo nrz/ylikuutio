@@ -593,6 +593,10 @@ add_library(ylikuutio STATIC
         code/ylikuutio/lisp/number_literal.hpp
         code/ylikuutio/lisp/parser.cpp
         code/ylikuutio/lisp/parser.hpp
+        code/ylikuutio/lisp/quasiquote_expr.cpp
+        code/ylikuutio/lisp/quasiquote_expr.hpp
+        code/ylikuutio/lisp/quote_expr.cpp
+        code/ylikuutio/lisp/quote_expr.hpp
         code/ylikuutio/lisp/scanner.cpp
         code/ylikuutio/lisp/scanner.hpp
         code/ylikuutio/lisp/signed_integer_expr.cpp

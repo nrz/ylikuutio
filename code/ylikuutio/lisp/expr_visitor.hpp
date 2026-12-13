@@ -25,6 +25,8 @@ namespace yli::lisp
     class FunctionCallExpr;
     class DefunExpr;
     class LambdaExpr;
+    class QuoteExpr;
+    class QuasiquoteExpr;
 
     class ExprVisitor
     {
@@ -36,6 +38,8 @@ namespace yli::lisp
             virtual void visit_function_call_expr(FunctionCallExpr& function_call_expr) = 0;
             virtual void visit_defun_expr(DefunExpr& defun_expr) = 0;
             virtual void visit_lambda_expr(LambdaExpr& lambda_expr) = 0;
+            virtual void visit_quote_expr(QuoteExpr& quote_expr) = 0;
+            virtual void visit_quasiquote_expr(QuasiquoteExpr& quote_expr) = 0;
     };
 }
 
