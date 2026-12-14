@@ -59,6 +59,7 @@ namespace hirvi::data
         INPUT_SYSTEM        = 40, // ISYS
         AUDIO_SYSTEM        = 50, // ASYS
         PHYSICS_SYSTEM      = 60, // PSYS
+        LISP_SYSTEM         = 70, // LSYS
         // `yli::ontology` datatypes, interfaces.
         ENTITY              = 110, // ENTY
         LISP_CONTEXT        = 111, // LCTX
