@@ -55,11 +55,11 @@ namespace hirvi::data
         GLM_VEC3            = 21,
         GLM_VEC4            = 22,
         // Systems.
-        EVENT_SYSTEM        = 30, // ESYS
-        INPUT_SYSTEM        = 40, // ISYS
-        AUDIO_SYSTEM        = 50, // ASYS
-        PHYSICS_SYSTEM      = 60, // PSYS
-        LISP_SYSTEM         = 70, // LSYS
+        LISP_SYSTEM         = 30, // LSYS
+        EVENT_SYSTEM        = 40, // ESYS
+        INPUT_SYSTEM        = 50, // ISYS
+        AUDIO_SYSTEM        = 60, // ASYS
+        PHYSICS_SYSTEM      = 70, // PSYS
         // `yli::ontology` datatypes, interfaces.
         ENTITY              = 110, // ENTY
         LISP_CONTEXT        = 111, // LCTX
