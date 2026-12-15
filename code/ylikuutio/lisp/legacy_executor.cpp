@@ -29,7 +29,7 @@
 
 namespace yli::lisp
 {
-    std::optional<data::AnyValue> execute(
+    std::optional<data::AnyValue> legacy_execute(
             const ontology::Console& console,
             const std::string& command,
             const std::vector<std::string>& parameter_vector)
