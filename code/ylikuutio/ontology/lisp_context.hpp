@@ -39,17 +39,17 @@ namespace yli::ontology
 
     class LispContext : public Entity
     {
-        public:
-            LispContext(
-                    memory::AllocationData&& allocation_data,
-                    core::Application& application,
-                    Universe& universe,
-                    const LispContextStruct& lisp_context_struct);
+    public:
+        LispContext(
+            memory::AllocationData&& allocation_data,
+            core::Application& application,
+            Universe& universe,
+            const LispContextStruct& lisp_context_struct);
 
-            LispContext(const LispContext&) = delete;            // Delete copy constructor.
-            LispContext &operator=(const LispContext&) = delete; // Delete copy assignment.
+        LispContext(const LispContext&) = delete;            // Delete copy constructor.
+        LispContext& operator=(const LispContext&) = delete; // Delete copy assignment.
 
-            ~LispContext() override = default;
+        ~LispContext() override = default;
     };
 }
 

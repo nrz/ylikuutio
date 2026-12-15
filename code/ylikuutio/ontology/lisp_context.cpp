@@ -37,10 +37,10 @@ namespace yli::ontology
     class Entity;
 
     LispContext::LispContext(
-            memory::AllocationData&& allocation_data,
-            core::Application& application,
-            Universe& universe,
-            const LispContextStruct& lisp_context_struct)
+        memory::AllocationData&& allocation_data,
+        core::Application& application,
+        Universe& universe,
+        const LispContextStruct& lisp_context_struct)
         : Entity(std::move(allocation_data), application, universe, lisp_context_struct)
     {
         // `yli::ontology::Entity` member variables begin here.
