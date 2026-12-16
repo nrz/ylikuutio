@@ -31,6 +31,6 @@ namespace yli::lisp
 
     void QuoteExpr::accept_and_return_void(ExprVisitor& visitor)
     {
-        visitor.visit_quote_expr(*this);
+        visitor.visit_quote_expr_and_return_void(*this);
     }
 }

@@ -31,6 +31,6 @@ namespace yli::lisp
 
     void IdentifierExpr::accept_and_return_void(ExprVisitor& visitor)
     {
-        visitor.visit_identifier_expr(*this);
+        visitor.visit_identifier_expr_and_return_void(*this);
     }
 }

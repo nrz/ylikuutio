@@ -22,6 +22,6 @@ namespace yli::lisp
 {
     void LambdaExpr::accept_and_return_void(ExprVisitor& visitor)
     {
-        visitor.visit_lambda_expr(*this);
+        visitor.visit_lambda_expr_and_return_void(*this);
     }
 }

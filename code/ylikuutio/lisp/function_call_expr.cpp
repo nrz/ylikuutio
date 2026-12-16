@@ -31,6 +31,6 @@ namespace yli::lisp
 
     void FunctionCallExpr::accept_and_return_void(ExprVisitor& visitor)
     {
-        visitor.visit_function_call_expr(*this);
+        visitor.visit_function_call_expr_and_return_void(*this);
     }
 }

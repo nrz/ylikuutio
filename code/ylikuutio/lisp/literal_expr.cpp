@@ -31,6 +31,6 @@ namespace yli::lisp
 
     void LiteralExpr::accept_and_return_void(ExprVisitor& visitor)
     {
-        visitor.visit_literal_expr(*this);
+        visitor.visit_literal_expr_and_return_void(*this);
     }
 }
