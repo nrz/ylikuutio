@@ -27,7 +27,7 @@ namespace yli::lisp
     class LambdaExpr final : public Expr
     {
         public:
-            void accept(ExprVisitor& visitor) override;
+            void accept_and_return_void(ExprVisitor& visitor) override;
     };
 }
 

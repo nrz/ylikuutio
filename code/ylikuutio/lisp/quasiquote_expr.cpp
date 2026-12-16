@@ -29,7 +29,7 @@ namespace yli::lisp
     {
     }
 
-    void QuasiquoteExpr::accept(ExprVisitor& visitor)
+    void QuasiquoteExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_quasiquote_expr(*this);
     }

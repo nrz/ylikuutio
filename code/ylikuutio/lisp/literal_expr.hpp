@@ -30,7 +30,7 @@ namespace yli::lisp
             // Terminal expression.
             explicit LiteralExpr(const Token& expr);
 
-            void accept(ExprVisitor& visitor) override;
+            void accept_and_return_void(ExprVisitor& visitor) override;
     };
 }
 

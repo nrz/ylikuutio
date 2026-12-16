@@ -29,7 +29,7 @@ namespace yli::lisp
     {
     }
 
-    void FunctionCallExpr::accept(ExprVisitor& visitor)
+    void FunctionCallExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_function_call_expr(*this);
     }

@@ -30,7 +30,7 @@ namespace yli::lisp
         public:
             explicit QuoteExpr(const Token& token);
 
-            void accept(ExprVisitor& visitor) override;
+            void accept_and_return_void(ExprVisitor& visitor) override;
     };
 }
 

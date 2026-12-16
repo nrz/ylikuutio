@@ -120,7 +120,7 @@ namespace yli::lisp
 
         void emplace_back(std::unique_ptr<Expr> expr);
 
-        virtual void accept(ExprVisitor& visitor) = 0;
+        virtual void accept_and_return_void(ExprVisitor& visitor) = 0;
 
     private:
         const Token token;

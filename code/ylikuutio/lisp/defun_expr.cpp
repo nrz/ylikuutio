@@ -20,7 +20,7 @@
 
 namespace yli::lisp
 {
-    void DefunExpr::accept(ExprVisitor& visitor)
+    void DefunExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_defun_expr(*this);
     }

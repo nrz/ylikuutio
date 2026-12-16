@@ -20,7 +20,7 @@
 
 namespace yli::lisp
 {
-    void LambdaExpr::accept(ExprVisitor& visitor)
+    void LambdaExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_lambda_expr(*this);
     }

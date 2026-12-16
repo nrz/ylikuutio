@@ -29,7 +29,7 @@ namespace yli::lisp
     {
     }
 
-    void LiteralExpr::accept(ExprVisitor& visitor)
+    void LiteralExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_literal_expr(*this);
     }
