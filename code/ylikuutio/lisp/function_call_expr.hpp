@@ -19,6 +19,7 @@
 #define YLIKUUTIO_LISP_FUNCTION_CALL_EXPR_HPP_INCLUDED
 
 #include "expr.hpp"
+#include "code/ylikuutio/data/any_value.hpp"
 
 namespace yli::lisp
 {
@@ -30,6 +31,8 @@ namespace yli::lisp
             explicit FunctionCallExpr(const Token& token);
 
             void accept_and_return_void(ExprVisitor& visitor) override;
+
+            data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
     };
 }
 

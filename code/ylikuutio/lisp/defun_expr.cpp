@@ -17,11 +17,17 @@
 
 #include "defun_expr.hpp"
 #include "expr_visitor.hpp"
+#include "code/ylikuutio/data/any_value.hpp"
 
 namespace yli::lisp
 {
     void DefunExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_defun_expr_and_return_void(*this);
+    }
+
+    data::AnyValue DefunExpr::accept_and_return_value(ExprVisitor& visitor)
+    {
+        return visitor.visit_defun_expr_and_return_value(*this);
     }
 }

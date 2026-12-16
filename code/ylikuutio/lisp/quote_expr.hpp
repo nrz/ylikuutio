@@ -19,6 +19,7 @@
 #define YLIKUUTIO_LISP_QUOTE_EXPR_HPP_INCLUDED
 
 #include "expr.hpp"
+#include "code/ylikuutio/data/any_value.hpp"
 
 namespace yli::lisp
 {
@@ -31,6 +32,8 @@ namespace yli::lisp
             explicit QuoteExpr(const Token& token);
 
             void accept_and_return_void(ExprVisitor& visitor) override;
+
+            data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
     };
 }
 

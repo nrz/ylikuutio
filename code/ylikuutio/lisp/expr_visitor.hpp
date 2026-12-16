@@ -18,6 +18,8 @@
 #ifndef YLIKUUTIO_LISP_EXPR_VISITOR_HPP_INCLUDED
 #define YLIKUUTIO_LISP_EXPR_VISITOR_HPP_INCLUDED
 
+#include "code/ylikuutio/data/any_value.hpp"
+
 namespace yli::lisp
 {
     class IdentifierExpr;
@@ -46,6 +48,21 @@ namespace yli::lisp
         virtual void visit_quote_expr_and_return_void(QuoteExpr& quote_expr) = 0;
 
         virtual void visit_quasiquote_expr_and_return_void(QuasiquoteExpr& quote_expr) = 0;
+
+        // Visitors that return value.
+        virtual data::AnyValue visit_identifier_expr_and_return_value(IdentifierExpr& identifier_expr) = 0;
+
+        virtual data::AnyValue visit_literal_expr_and_return_value(LiteralExpr& literal_expr) = 0;
+
+        virtual data::AnyValue visit_function_call_expr_and_return_value(FunctionCallExpr& function_call_expr) = 0;
+
+        virtual data::AnyValue visit_defun_expr_and_return_value(DefunExpr& defun_expr) = 0;
+
+        virtual data::AnyValue visit_lambda_expr_and_return_value(LambdaExpr& lambda_expr) = 0;
+
+        virtual data::AnyValue visit_quote_expr_and_return_value(QuoteExpr& quote_expr) = 0;
+
+        virtual data::AnyValue visit_quasiquote_expr_and_return_value(QuasiquoteExpr& quote_expr) = 0;
     };
 }
 

@@ -19,6 +19,7 @@
 #include "expr.hpp"
 #include "expr_type.hpp"
 #include "expr_visitor.hpp"
+#include "code/ylikuutio/data/any_value.hpp"
 
 namespace yli::lisp
 {
@@ -32,5 +33,10 @@ namespace yli::lisp
     void FunctionCallExpr::accept_and_return_void(ExprVisitor& visitor)
     {
         visitor.visit_function_call_expr_and_return_void(*this);
+    }
+
+    data::AnyValue FunctionCallExpr::accept_and_return_value(ExprVisitor& visitor)
+    {
+        return visitor.visit_function_call_expr_and_return_value(*this);
     }
 }
