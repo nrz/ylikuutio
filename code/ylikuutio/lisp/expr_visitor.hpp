@@ -49,7 +49,7 @@ namespace yli::lisp
 
         virtual void visit_quasiquote_expr_and_return_void(QuasiquoteExpr& quote_expr) = 0;
 
-        // Visitors that return value.
+        // Visit functions that return a value.
         virtual data::AnyValue visit_identifier_expr_and_return_value(IdentifierExpr& identifier_expr) = 0;
 
         virtual data::AnyValue visit_literal_expr_and_return_value(LiteralExpr& literal_expr) = 0;
