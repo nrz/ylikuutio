@@ -23,7 +23,6 @@
 
 // Include standard headers
 #include <memory>  // std::unique_ptr
-#include <variant> // std::monostate, std::variant
 #include <vector>  // std::vector
 
 namespace yli::lisp
