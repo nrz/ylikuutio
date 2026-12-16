@@ -22,8 +22,8 @@
 
 namespace yli::lisp
 {
-    class ExprVisitor;
     class Token;
+    class ExprVisitor;
 
     class IdentifierExpr final : public Expr
     {
