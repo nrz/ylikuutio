@@ -99,32 +99,35 @@ namespace yli::lisp
         // more-expressions -> expression more-expressions
         // more-expressions -> ""
 
-        public:
-            // Terminal expression.
-            explicit Expr(const Token& expr, ExprType expr_type);
+    public:
+        // Terminal expression.
+        explicit Expr(const Token& expr, ExprType expr_type);
 
-            virtual ~Expr() = default;
+        virtual ~Expr() = default;
 
-            bool operator==(const Expr& other) const; // Equal `Expr`s have identical data.
-            bool operator!=(const Expr& other) const;
+        bool operator==(const Expr& other) const; // Equal `Expr`s have identical data.
+        bool operator!=(const Expr& other) const;
 
-            [[nodiscard]] ExprType get_type() const;
-            [[nodiscard]] const Token& get_token() const;
-            [[nodiscard]] const Expr& at(const std::size_t index) const;
-            [[nodiscard]] Expr& last() const;
+        [[nodiscard]] ExprType get_type() const;
 
-            [[nodiscard]] std::size_t get_number_of_children() const;
+        [[nodiscard]] const Token& get_token() const;
 
-            void emplace_back(std::unique_ptr<Expr> expr);
+        [[nodiscard]] const Expr& at(const std::size_t index) const;
 
-            virtual void accept(ExprVisitor& visitor) = 0;
+        [[nodiscard]] Expr& last() const;
 
-        private:
-            const Token token;
-            const ExprType type;
+        [[nodiscard]] std::size_t get_number_of_children() const;
 
-            // Every expression may either terminal expressions or it may consist of subexpressions (children `Expr` instances).
-            std::vector<std::unique_ptr<Expr>> children;
+        void emplace_back(std::unique_ptr<Expr> expr);
+
+        virtual void accept(ExprVisitor& visitor) = 0;
+
+    private:
+        const Token token;
+        const ExprType type;
+
+        // Every expression may either terminal expressions or it may consist of subexpressions (children `Expr` instances).
+        std::vector<std::unique_ptr<Expr>> children;
     };
 }
 
