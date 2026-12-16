@@ -30,16 +30,22 @@ namespace yli::lisp
 
     class ExprVisitor
     {
-        public:
-            virtual ~ExprVisitor() = default;
+    public:
+        virtual ~ExprVisitor() = default;
 
-            virtual void visit_identifier_expr_and_return_void(IdentifierExpr& identifier_expr) = 0;
-            virtual void visit_literal_expr_and_return_void(LiteralExpr& literal_expr) = 0;
-            virtual void visit_function_call_expr_and_return_void(FunctionCallExpr& function_call_expr) = 0;
-            virtual void visit_defun_expr_and_return_void(DefunExpr& defun_expr) = 0;
-            virtual void visit_lambda_expr_and_return_void(LambdaExpr& lambda_expr) = 0;
-            virtual void visit_quote_expr_and_return_void(QuoteExpr& quote_expr) = 0;
-            virtual void visit_quasiquote_expr_and_return_void(QuasiquoteExpr& quote_expr) = 0;
+        virtual void visit_identifier_expr_and_return_void(IdentifierExpr& identifier_expr) = 0;
+
+        virtual void visit_literal_expr_and_return_void(LiteralExpr& literal_expr) = 0;
+
+        virtual void visit_function_call_expr_and_return_void(FunctionCallExpr& function_call_expr) = 0;
+
+        virtual void visit_defun_expr_and_return_void(DefunExpr& defun_expr) = 0;
+
+        virtual void visit_lambda_expr_and_return_void(LambdaExpr& lambda_expr) = 0;
+
+        virtual void visit_quote_expr_and_return_void(QuoteExpr& quote_expr) = 0;
+
+        virtual void visit_quasiquote_expr_and_return_void(QuasiquoteExpr& quote_expr) = 0;
     };
 }
 
