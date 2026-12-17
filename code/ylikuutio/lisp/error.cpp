@@ -27,11 +27,10 @@ namespace yli::lisp
 {
     Error::Error(const TextPosition& text_position, ErrorType error_type)
         : filename { text_position.get_filename() },
-        line       { text_position.get_line() },
-        column     { text_position.get_column() },
-        type       { error_type }
-    {
-    }
+          line { text_position.get_line() },
+          column { text_position.get_column() },
+          type { error_type }
+    { }
 
     std::string_view Error::get_filename() const
     {

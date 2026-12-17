@@ -29,18 +29,19 @@ namespace yli::lisp
 {
     class TokenList
     {
-        public:
-            void add_token(Token&& token);
+    public:
+        void add_token(Token&& token);
 
-            [[nodiscard]] const Token& at(std::size_t index) const;
+        [[nodiscard]] const Token& at(std::size_t index) const;
 
-            [[nodiscard]] const std::vector<Token>& data() const;
+        [[nodiscard]] const std::vector<Token>& data() const;
 
-            [[nodiscard]] bool empty() const;
-            [[nodiscard]] std::size_t size() const;
+        [[nodiscard]] bool empty() const;
 
-        private:
-            std::vector<Token> tokens;
+        [[nodiscard]] std::size_t size() const;
+
+    private:
+        std::vector<Token> tokens;
     };
 }
 

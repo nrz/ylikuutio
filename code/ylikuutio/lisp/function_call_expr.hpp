@@ -27,12 +27,12 @@ namespace yli::lisp
 
     class FunctionCallExpr final : public Expr
     {
-        public:
-            explicit FunctionCallExpr(const Token& token);
+    public:
+        explicit FunctionCallExpr(const Token& token);
 
-            void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(ExprVisitor& visitor) override;
 
-            data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
     };
 }
 

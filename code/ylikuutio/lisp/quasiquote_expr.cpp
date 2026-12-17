@@ -27,8 +27,7 @@ namespace yli::lisp
 
     QuasiquoteExpr::QuasiquoteExpr(const Token& token)
         : Expr(token, ExprType::QUASIQUOTE)
-    {
-    }
+    { }
 
     void QuasiquoteExpr::accept_and_return_void(ExprVisitor& visitor)
     {

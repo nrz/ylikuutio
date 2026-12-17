@@ -31,16 +31,17 @@ namespace yli::lisp
 
     class ErrorLog
     {
-        public:
-            void add_error(const TextPosition& text_position, ErrorType error_type);
+    public:
+        void add_error(const TextPosition& text_position, ErrorType error_type);
 
-            [[nodiscard]] const Error& at(std::size_t index) const;
+        [[nodiscard]] const Error& at(std::size_t index) const;
 
-            [[nodiscard]] bool empty() const;
-            [[nodiscard]] std::size_t size() const;
+        [[nodiscard]] bool empty() const;
 
-        private:
-            std::vector<Error> errors;
+        [[nodiscard]] std::size_t size() const;
+
+    private:
+        std::vector<Error> errors;
     };
 }
 

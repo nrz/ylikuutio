@@ -29,35 +29,33 @@ namespace yli::lisp
     class TextPosition;
 
     Token::Token(const TokenType type, std::string&& lexeme, const TextPosition& text_position)
-        : type      { type },
-        lexeme      { std::move(lexeme) },
-        text_position { text_position }
-    {
-    }
+        : type { type },
+          lexeme { std::move(lexeme) },
+          text_position { text_position }
+    { }
 
-    Token::Token(const TokenType type, std::string&& lexeme, const TextPosition& text_position, const std::int64_t value)
-        : type      { type },
-        lexeme      { std::move(lexeme) },
-        text_position { text_position },
-        numeric_value { value }
-    {
-    }
+    Token::Token(const TokenType type, std::string&& lexeme, const TextPosition& text_position,
+                 const std::int64_t value)
+        : type { type },
+          lexeme { std::move(lexeme) },
+          text_position { text_position },
+          numeric_value { value }
+    { }
 
-    Token::Token(const TokenType type, std::string&& lexeme, const TextPosition& text_position, const std::uint64_t value)
-        : type        { type },
-        lexeme        { std::move(lexeme) },
-        text_position { text_position },
-        numeric_value { value }
-    {
-    }
+    Token::Token(const TokenType type, std::string&& lexeme, const TextPosition& text_position,
+                 const std::uint64_t value)
+        : type { type },
+          lexeme { std::move(lexeme) },
+          text_position { text_position },
+          numeric_value { value }
+    { }
 
     Token::Token(const TokenType type, std::string&& lexeme, const TextPosition& text_position, const double value)
-        : type        { type },
-        lexeme        { std::move(lexeme) },
-        text_position { text_position },
-        numeric_value { value }
-    {
-    }
+        : type { type },
+          lexeme { std::move(lexeme) },
+          text_position { text_position },
+          numeric_value { value }
+    { }
 
     bool Token::operator==(const Token& other) const
     {

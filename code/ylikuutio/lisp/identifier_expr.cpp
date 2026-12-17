@@ -27,8 +27,7 @@ namespace yli::lisp
 
     IdentifierExpr::IdentifierExpr(const Token& token)
         : Expr(token, ExprType::IDENTIFIER)
-    {
-    }
+    { }
 
     void IdentifierExpr::accept_and_return_void(ExprVisitor& visitor)
     {

@@ -28,13 +28,13 @@ namespace yli::lisp
 
     class IdentifierExpr final : public Expr
     {
-        public:
-            // Terminal expression.
-            explicit IdentifierExpr(const Token& token);
+    public:
+        // Terminal expression.
+        explicit IdentifierExpr(const Token& token);
 
-            void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(ExprVisitor& visitor) override;
 
-            data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
     };
 }
 

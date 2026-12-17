@@ -29,21 +29,23 @@ namespace yli::lisp
 {
     class SyntaxTreeList
     {
-        public:
-            SyntaxTreeList() = default;
+    public:
+        SyntaxTreeList() = default;
 
-            [[nodiscard]] const std::vector<std::unique_ptr<Expr>>& data() const;
+        [[nodiscard]] const std::vector<std::unique_ptr<Expr>>& data() const;
 
-            [[nodiscard]] const Expr& at(std::size_t i) const;
-            Expr& last();
+        [[nodiscard]] const Expr& at(std::size_t i) const;
 
-            [[nodiscard]] bool empty() const;
-            [[nodiscard]] std::size_t size() const;
+        Expr& last();
 
-            void emplace_back(std::unique_ptr<Expr> expr);
+        [[nodiscard]] bool empty() const;
 
-        private:
-            std::vector<std::unique_ptr<Expr>> syntax_trees;
+        [[nodiscard]] std::size_t size() const;
+
+        void emplace_back(std::unique_ptr<Expr> expr);
+
+    private:
+        std::vector<std::unique_ptr<Expr>> syntax_trees;
     };
 }
 

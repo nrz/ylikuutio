@@ -33,44 +33,52 @@ namespace yli::lisp
 {
     class Token
     {
-        public:
-            Token(TokenType type, std::string&& lexeme, const TextPosition& text_position);
-            Token(TokenType type, std::string&& lexeme, const TextPosition& text_position, std::int64_t value);
-            Token(TokenType type, std::string&& lexeme, const TextPosition& text_position, std::uint64_t value);
-            Token(TokenType type, std::string&& lexeme, const TextPosition& text_position, double value);
+    public:
+        Token(TokenType type, std::string&& lexeme, const TextPosition& text_position);
 
-            bool operator==(const Token& other) const; // Equal `Token`s have identical type and identical lexeme.
-            bool operator!=(const Token& other) const; // Line numbers may differ.
+        Token(TokenType type, std::string&& lexeme, const TextPosition& text_position, std::int64_t value);
 
-            [[nodiscard]] TokenType get_type() const;
-            void set_type(TokenType new_type);
-            [[nodiscard]] std::string_view get_lexeme() const;
-            [[nodiscard]] const TextPosition& get_text_position() const;
-            [[nodiscard]] std::size_t get_line() const;
-            [[nodiscard]] std::size_t get_column() const;
+        Token(TokenType type, std::string&& lexeme, const TextPosition& text_position, std::uint64_t value);
 
-            template<typename T>
-                std::optional<T> get_numeric_value() const
-                {
-                    if (std::holds_alternative<T>(this->numeric_value)) [[likely]]
-                    {
-                        return std::get<T>(this->numeric_value);
-                    }
+        Token(TokenType type, std::string&& lexeme, const TextPosition& text_position, double value);
 
-                    return std::nullopt;
-                }
+        bool operator==(const Token& other) const; // Equal `Token`s have identical type and identical lexeme.
+        bool operator!=(const Token& other) const; // Line numbers may differ.
 
-            std::size_t size() const;
+        [[nodiscard]] TokenType get_type() const;
 
-        private:
-            TokenType type;
-            std::string lexeme;
-            const TextPosition text_position;
-            std::variant<
-                std::monostate, // Uninitialized state.
-                std::int64_t,
-                std::uint64_t,
-                double> numeric_value;
+        void set_type(TokenType new_type);
+
+        [[nodiscard]] std::string_view get_lexeme() const;
+
+        [[nodiscard]] const TextPosition& get_text_position() const;
+
+        [[nodiscard]] std::size_t get_line() const;
+
+        [[nodiscard]] std::size_t get_column() const;
+
+        template<typename T>
+        std::optional<T> get_numeric_value() const
+        {
+            if (std::holds_alternative<T>(this->numeric_value)) [[likely]]
+            {
+                return std::get<T>(this->numeric_value);
+            }
+
+            return std::nullopt;
+        }
+
+        std::size_t size() const;
+
+    private:
+        TokenType type;
+        std::string lexeme;
+        const TextPosition text_position;
+        std::variant<
+            std::monostate, // Uninitialized state.
+            std::int64_t,
+            std::uint64_t,
+            double> numeric_value;
     };
 }
 

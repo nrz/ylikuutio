@@ -27,8 +27,7 @@ namespace yli::lisp
 
     FunctionCallExpr::FunctionCallExpr(const Token& token)
         : Expr(token, ExprType::FUNCTION_CALL)
-    {
-    }
+    { }
 
     void FunctionCallExpr::accept_and_return_void(ExprVisitor& visitor)
     {

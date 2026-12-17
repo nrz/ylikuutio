@@ -26,10 +26,10 @@ namespace yli::lisp
 
     class DefunExpr final : public Expr
     {
-        public:
-            void accept_and_return_void(ExprVisitor& visitor) override;
+    public:
+        void accept_and_return_void(ExprVisitor& visitor) override;
 
-            data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
     };
 }
 

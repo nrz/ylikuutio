@@ -27,13 +27,13 @@ namespace yli::lisp
 
     class LiteralExpr : public Expr
     {
-        public:
-            // Terminal expression.
-            explicit LiteralExpr(const Token& expr);
+    public:
+        // Terminal expression.
+        explicit LiteralExpr(const Token& expr);
 
-            void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(ExprVisitor& visitor) override;
 
-            data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
     };
 }
 

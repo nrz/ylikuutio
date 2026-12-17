@@ -27,8 +27,7 @@ namespace yli::lisp
 
     LiteralExpr::LiteralExpr(const Token& token)
         : Expr(token, ExprType::LITERAL)
-    {
-    }
+    { }
 
     void LiteralExpr::accept_and_return_void(ExprVisitor& visitor)
     {

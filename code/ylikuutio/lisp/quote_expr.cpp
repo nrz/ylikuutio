@@ -27,8 +27,7 @@ namespace yli::lisp
 
     QuoteExpr::QuoteExpr(const Token& token)
         : Expr(token, ExprType::QUOTE)
-    {
-    }
+    { }
 
     void QuoteExpr::accept_and_return_void(ExprVisitor& visitor)
     {

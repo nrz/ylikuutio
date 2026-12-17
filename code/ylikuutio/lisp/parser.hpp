@@ -53,27 +53,28 @@ namespace yli::lisp
         // | + qux
         // + quux
 
-        public:
-            explicit Parser(const TokenList& token_list);
+    public:
+        explicit Parser(const TokenList& token_list);
 
-            [[nodiscard]] const SyntaxTreeList& get_syntax_tree_list() const;
-            [[nodiscard]] const ErrorLog& get_error_log() const;
+        [[nodiscard]] const SyntaxTreeList& get_syntax_tree_list() const;
 
-            [[nodiscard]] bool get_is_success() const;
+        [[nodiscard]] const ErrorLog& get_error_log() const;
 
-        private:
-            bool parse();
+        [[nodiscard]] bool get_is_success() const;
 
-            // If there is a parent `Expr` bind to it, otherwise start a new syntax tree by becoming its root `Expr`.
-            Expr* bind_to_parent_or_become_root(Expr* current_parent, std::unique_ptr<Expr> expr);
+    private:
+        bool parse();
 
-            void add_error(ErrorType error_type, const TextPosition& text_position);
+        // If there is a parent `Expr` bind to it, otherwise start a new syntax tree by becoming its root `Expr`.
+        Expr* bind_to_parent_or_become_root(Expr* current_parent, std::unique_ptr<Expr> expr);
 
-            const TokenList& token_list;
-            SyntaxTreeList syntax_tree_list;
-            ErrorLog error_log;
+        void add_error(ErrorType error_type, const TextPosition& text_position);
 
-            const bool is_success;
+        const TokenList& token_list;
+        SyntaxTreeList syntax_tree_list;
+        ErrorLog error_log;
+
+        const bool is_success;
     };
 }
 
