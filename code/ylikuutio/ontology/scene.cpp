@@ -161,7 +161,7 @@ namespace yli::ontology
         if (this->universe.get_active_scene() == this)
         {
             // Set active `Scene` to `nullptr`.
-            this->universe.set_active_scene(nullptr);
+            this->universe.set_active_scene(Request<Scene>(nullptr));
         }
     }
 
@@ -188,7 +188,7 @@ namespace yli::ontology
         // This function should be called upon `Camera::render`
         // of any `Camera` located in this `Scene`.
 
-        this->universe.set_active_scene(this);
+        this->universe.set_active_scene(Request(this));
     }
 
     void Scene::render()

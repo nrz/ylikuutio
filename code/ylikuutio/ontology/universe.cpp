@@ -35,6 +35,7 @@
 #include "entity_variable_activation.hpp"
 #include "entity_variable_read.hpp"
 #include "request.hpp"
+#include "request_resolver.hpp"
 #include "horizontal_alignment.hpp"
 #include "vertical_alignment.hpp"
 #include "universe_struct.hpp"
@@ -609,8 +610,10 @@ namespace yli::ontology
         this->render(render_struct);
     }
 
-    void Universe::set_active_scene(Scene* const scene)
+    void Universe::set_active_scene(const Request<Scene>& scene_request)
     {
+        Scene* scene = resolve_request(scene_request, this->registry);
+
         this->active_scene = scene;
 
         if (this->active_scene != nullptr)

@@ -22,6 +22,7 @@
 #include "generic_parent_module.hpp"
 #include "parent_of_input_modes_module.hpp"
 #include "framebuffer_module.hpp"
+#include "request.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
 #include "code/ylikuutio/render/graphics_api_backend.hpp"
 #include "code/ylikuutio/sdl/ylikuutio_sdl.hpp"
@@ -139,7 +140,7 @@ namespace yli::ontology
         void render_without_changing_depth_test();
 
         // This method sets the active `Scene`.
-        void set_active_scene(Scene* scene);
+        void set_active_scene(const Request<Scene>& scene_request);
 
         Camera* get_active_camera() const;
 

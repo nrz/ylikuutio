@@ -20,6 +20,7 @@
 #include "code/ylikuutio/ontology/universe.hpp"
 #include "code/ylikuutio/ontology/scene.hpp"
 #include "code/ylikuutio/ontology/scene_struct.hpp"
+#include "code/ylikuutio/ontology/request.hpp"
 
 // Include standard headers
 #include <cstdint> // uintptr_t
@@ -113,9 +114,9 @@ TEST(scene_must_be_activated_appropriately, scene)
             scene_struct);
 
     ASSERT_EQ(application.get_universe().get_active_scene(), scene);
-    application.get_universe().set_active_scene(nullptr);
+    application.get_universe().set_active_scene(yli::ontology::Request<yli::ontology::Scene>(nullptr));
     ASSERT_EQ(application.get_universe().get_active_scene(), nullptr);
-    application.get_universe().set_active_scene(scene);
+    application.get_universe().set_active_scene(yli::ontology::Request(scene));
     ASSERT_EQ(application.get_universe().get_active_scene(), scene);
 }
 

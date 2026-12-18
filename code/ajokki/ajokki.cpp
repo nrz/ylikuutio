@@ -313,7 +313,7 @@ namespace ajokki
 
         // Set `helsinki_east_downtown_scene` to be the currently active `Scene`.
         std::cout << "Setting helsinki_east_downtown_scene as the active scene ...\n";
-        this->get_universe().set_active_scene(helsinki_east_downtown_scene);
+        this->get_universe().set_active_scene(Request(helsinki_east_downtown_scene));
 
         // Helsinki `Scene` ends here.
 

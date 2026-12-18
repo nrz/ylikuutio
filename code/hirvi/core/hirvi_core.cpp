@@ -18,6 +18,7 @@
 #include "hirvi_core.hpp"
 #include "hirvi_application_callback.hpp"
 #include "code/ylikuutio/ontology/console.hpp"
+#include "code/ylikuutio/ontology/request.hpp"
 #include "code/ylikuutio/snippets/framebuffer_snippets.hpp"
 #include "code/ylikuutio/snippets/background_color_snippets.hpp"
 #include "code/ylikuutio/snippets/debug_snippets.hpp"
@@ -116,7 +117,7 @@ namespace hirvi::core
 
         // Set `helsinki_scene` to be the currently active `Scene`.
         std::cout << "Setting helsinki_scene as the active scene ...\n";
-        this->get_universe().set_active_scene(helsinki_scene);
+        this->get_universe().set_active_scene(Request(helsinki_scene));
 
         // Helsinki `Scene` ends here.
 
