@@ -27,6 +27,7 @@
 #include "code/ylikuutio/ontology/entity.hpp"
 #include "code/ylikuutio/ontology/universe.hpp"
 #include "code/ylikuutio/ontology/universe_struct.hpp"
+#include "code/ylikuutio/ontology/request.hpp"
 
 #define SDL_main main
 
@@ -129,7 +130,7 @@ namespace gpgpu_test
 
         // Set `gpgpu_test_scene` to be the currently active `Scene`.
         std::cout << "Setting gpgpu_test_scene as the active scene ...\n";
-        this->get_universe().set_active_scene(gpgpu_test_scene);
+        this->get_universe().set_active_scene(yli::ontology::Request(gpgpu_test_scene));
 
         // GPGPU test `Scene` ends here.
 
