@@ -1047,11 +1047,13 @@ target_link_libraries(snippets PRIVATE ylikuutio)
 
 # HirviLib (most of Hirvi code is here)
 add_library(hirvi_lib STATIC
+        code/hirvi/core/create_helsinki_scene.cpp
+        code/hirvi/core/create_helsinki_scene.hpp
+        code/hirvi/core/create_scenes.cpp
         code/hirvi/core/hirvi_application_callback.hpp
         code/hirvi/core/hirvi_core.cpp
         code/hirvi/core/hirvi_core.hpp
         code/hirvi/core/hirvi_earth_ecosystem.cpp
-        code/hirvi/core/hirvi_helsinki_east_downtown_scene.cpp
         code/hirvi/data/datatype.hpp
         code/hirvi/data/data_analyzer.cpp
         code/hirvi/data/data_analyzer.hpp

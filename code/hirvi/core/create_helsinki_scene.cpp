@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+#include "create_helsinki_scene.hpp"
 #include "hirvi_core.hpp"
 #include "code/hirvi/ontology/sphere_shape.hpp"
 #include "code/hirvi/ontology/hirvi_scene.hpp"
@@ -77,7 +78,7 @@ namespace hirvi::core
 {
     using namespace yli::ontology;
 
-    ontology::HirviScene* HirviCore::create_helsinki_scene() const
+    [[nodiscard]] bool create_helsinki_scene(HirviCore& hirvi_core)
     {
         // Helsinki `Scene` begins here.
 
@@ -96,18 +97,18 @@ namespace hirvi::core
             helsinki_non_emancipated_control_center_struct, helsinki_emancipated_control_center_struct
         };
         std::cout << "Creating Scene* helsinki_scene ...\n";
-        auto* const helsinki_scene = this->entity_factory.create_scene_derivative<
+        auto* const helsinki_scene = hirvi_core.entity_factory.create_scene_derivative<
             ontology::HirviScene,
             HirviSceneMemoryAllocator,
             ontology::HirviSceneStruct>(
             data::HIRVI_SCENE,
             scene_struct,
-            *this);
+            hirvi_core);
 
         if (helsinki_scene == nullptr)
         {
             std::cerr << "Failed to create HirviScene.\n";
-            return nullptr;
+            return false;
         }
 
         helsinki_scene->set_turbo_factor(5.0f);
@@ -118,7 +119,7 @@ namespace hirvi::core
         if (helsinki_non_emancipated_control_center == nullptr)
         {
             std::cerr << "Failed to create PoliceControlCenter.\n";
-            return nullptr;
+            return false;
         }
 
         const auto helsinki_emancipated_control_center = dynamic_cast<ontology::PoliceControlCenter*>(
@@ -126,92 +127,94 @@ namespace hirvi::core
         if (helsinki_emancipated_control_center == nullptr)
         {
             std::cerr << "Failed to create PoliceControlCenter.\n";
-            return nullptr;
+            return false;
         }
 
         // Create the `CallbackEngine`s for the `MovableController`s.
         CallbackEngineStruct rest_callback_engine_struct;
         rest_callback_engine_struct.global_name = "rest_callback_engine";
-        auto rest_callback_engine = this->entity_factory.create_callback_engine(rest_callback_engine_struct);
+        auto rest_callback_engine = hirvi_core.entity_factory.create_callback_engine(rest_callback_engine_struct);
         rest_callback_engine->create_callback_object(&yli::snippets::rest);
 
         CallbackEngineStruct go_east_callback_engine_struct;
         go_east_callback_engine_struct.global_name = "go_east_callback_engine";
-        auto go_east_callback_engine = this->entity_factory.create_callback_engine(go_east_callback_engine_struct);
+        auto go_east_callback_engine = hirvi_core.entity_factory.create_callback_engine(go_east_callback_engine_struct);
         go_east_callback_engine->create_callback_object(&yli::snippets::go_east);
 
         CallbackEngineStruct go_west_callback_engine_struct;
         go_west_callback_engine_struct.global_name = "go_west_callback_engine";
-        auto go_west_callback_engine = this->entity_factory.create_callback_engine(go_west_callback_engine_struct);
+        auto go_west_callback_engine = hirvi_core.entity_factory.create_callback_engine(go_west_callback_engine_struct);
         go_west_callback_engine->create_callback_object(&yli::snippets::go_west);
 
         CallbackEngineStruct go_north_callback_engine_struct;
         go_north_callback_engine_struct.global_name = "go_north_callback_engine";
-        auto go_north_callback_engine = this->entity_factory.create_callback_engine(go_north_callback_engine_struct);
+        auto go_north_callback_engine = hirvi_core.entity_factory.create_callback_engine(
+            go_north_callback_engine_struct);
         go_north_callback_engine->create_callback_object(&yli::snippets::go_north);
 
         CallbackEngineStruct go_south_callback_engine_struct;
         go_south_callback_engine_struct.global_name = "go_south_callback_engine";
-        auto go_south_callback_engine = this->entity_factory.create_callback_engine(go_south_callback_engine_struct);
+        auto go_south_callback_engine = hirvi_core.entity_factory.create_callback_engine(
+            go_south_callback_engine_struct);
         go_south_callback_engine->create_callback_object(&yli::snippets::go_south);
 
         CallbackEngineStruct orient_to_east_callback_engine_struct;
         orient_to_east_callback_engine_struct.global_name = "orient_to_east_callback_engine";
-        auto orient_to_east_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_to_east_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_to_east_callback_engine_struct);
         orient_to_east_callback_engine->create_callback_object(&yli::snippets::orient_to_east);
 
         CallbackEngineStruct orient_to_west_callback_engine_struct;
         orient_to_west_callback_engine_struct.global_name = "orient_to_west_callback_engine";
-        auto orient_to_west_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_to_west_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_to_west_callback_engine_struct);
         orient_to_west_callback_engine->create_callback_object(&yli::snippets::orient_to_west);
 
         CallbackEngineStruct orient_to_north_callback_engine_struct;
         orient_to_north_callback_engine_struct.global_name = "orient_to_north_callback_engine";
-        auto orient_to_north_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_to_north_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_to_north_callback_engine_struct);
         orient_to_north_callback_engine->create_callback_object(&yli::snippets::orient_to_north);
 
         CallbackEngineStruct orient_to_south_callback_engine_struct;
         orient_to_south_callback_engine_struct.global_name = "orient_to_south_callback_engine";
-        auto orient_to_south_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_to_south_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_to_south_callback_engine_struct);
         orient_to_south_callback_engine->create_callback_object(&yli::snippets::orient_to_south);
 
         CallbackEngineStruct orient_and_go_east_callback_engine_struct;
         orient_and_go_east_callback_engine_struct.global_name = "orient_and_go_east_callback_engine";
-        auto orient_and_go_east_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_and_go_east_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_and_go_east_callback_engine_struct);
         orient_and_go_east_callback_engine->create_callback_object(&yli::snippets::orient_and_go_east);
 
         CallbackEngineStruct orient_and_go_west_callback_engine_struct;
         orient_and_go_west_callback_engine_struct.global_name = "orient_and_go_west_callback_engine";
-        auto orient_and_go_west_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_and_go_west_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_and_go_west_callback_engine_struct);
         orient_and_go_west_callback_engine->create_callback_object(&yli::snippets::orient_and_go_west);
 
         CallbackEngineStruct orient_and_go_north_callback_engine_struct;
         orient_and_go_north_callback_engine_struct.global_name = "orient_and_go_north_callback_engine";
-        auto orient_and_go_north_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_and_go_north_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_and_go_north_callback_engine_struct);
         orient_and_go_north_callback_engine->create_callback_object(&yli::snippets::orient_and_go_north);
 
         CallbackEngineStruct orient_and_go_south_callback_engine_struct;
         orient_and_go_south_callback_engine_struct.global_name = "orient_and_go_south_callback_engine";
-        auto orient_and_go_south_callback_engine = this->entity_factory.create_callback_engine(
+        auto orient_and_go_south_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             orient_and_go_south_callback_engine_struct);
         orient_and_go_south_callback_engine->create_callback_object(&yli::snippets::orient_and_go_south);
 
         CallbackEngineStruct rotate_clockwise_callback_engine_struct;
         rotate_clockwise_callback_engine_struct.global_name = "rotate_clockwise_callback_engine";
-        auto rotate_clockwise_callback_engine = this->entity_factory.create_callback_engine(
+        auto rotate_clockwise_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             rotate_clockwise_callback_engine_struct);
         rotate_clockwise_callback_engine->create_callback_object(&yli::snippets::rotate_clockwise);
 
         CallbackEngineStruct rotate_counterclockwise_callback_engine_struct;
         rotate_counterclockwise_callback_engine_struct.global_name = "rotate_counterclockwise_callback_engine";
-        auto rotate_counterclockwise_callback_engine = this->entity_factory.create_callback_engine(
+        auto rotate_counterclockwise_callback_engine = hirvi_core.entity_factory.create_callback_engine(
             rotate_counterclockwise_callback_engine_struct);
         rotate_counterclockwise_callback_engine->create_callback_object(&yli::snippets::rotate_counterclockwise);
 
@@ -224,13 +227,13 @@ namespace hirvi::core
         rest_movable_controller_struct.global_name = "rest_movable_controller";
         rest_movable_controller_struct.local_name = "rest";
         std::cout << "Creating MovableController* rest_movable_controller ...\n";
-        MovableController* const rest_movable_controller = this->entity_factory.create_movable_controller(
+        MovableController* const rest_movable_controller = hirvi_core.entity_factory.create_movable_controller(
             rest_movable_controller_struct);
 
         if (rest_movable_controller == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `go_east_movable_controller`.
@@ -240,10 +243,10 @@ namespace hirvi::core
         go_east_movable_controller_struct.global_name = "go_east_movable_controller";
         go_east_movable_controller_struct.local_name = "go_east";
         std::cout << "Creating MovableController* go_east_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(go_east_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(go_east_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `go_west_movable_controller`.
@@ -253,10 +256,10 @@ namespace hirvi::core
         go_west_movable_controller_struct.global_name = "go_west_movable_controller";
         go_west_movable_controller_struct.local_name = "go_west";
         std::cout << "Creating MovableController* go_west_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(go_west_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(go_west_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `go_north_movable_controller`.
@@ -266,10 +269,10 @@ namespace hirvi::core
         go_north_movable_controller_struct.global_name = "go_north_movable_controller";
         go_north_movable_controller_struct.local_name = "go_north";
         std::cout << "Creating MovableController* go_north_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(go_north_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(go_north_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `go_south_movable_controller`.
@@ -279,10 +282,10 @@ namespace hirvi::core
         go_south_movable_controller_struct.global_name = "go_south_movable_controller";
         go_south_movable_controller_struct.local_name = "go_south";
         std::cout << "Creating MovableController* go_south_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(go_south_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(go_south_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_to_east_movable_controller`.
@@ -292,10 +295,10 @@ namespace hirvi::core
         orient_to_east_movable_controller_struct.global_name = "orient_to_east_movable_controller";
         orient_to_east_movable_controller_struct.local_name = "orient_to_east";
         std::cout << "Creating MovableController* orient_to_east_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_to_east_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_to_east_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_to_west_movable_controller`.
@@ -305,10 +308,10 @@ namespace hirvi::core
         orient_to_west_movable_controller_struct.global_name = "orient_to_west_movable_controller";
         orient_to_west_movable_controller_struct.local_name = "orient_to_west";
         std::cout << "Creating MovableController* orient_to_west_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_to_west_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_to_west_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_to_north_movable_controller`.
@@ -318,10 +321,10 @@ namespace hirvi::core
         orient_to_north_movable_controller_struct.global_name = "orient_to_north_movable_controller";
         orient_to_north_movable_controller_struct.local_name = "orient_to_north";
         std::cout << "Creating MovableController* orient_to_north_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_to_north_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_to_north_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_to_south_movable_controller`.
@@ -331,10 +334,10 @@ namespace hirvi::core
         orient_to_south_movable_controller_struct.global_name = "orient_to_south_movable_controller";
         orient_to_south_movable_controller_struct.local_name = "orient_to_south";
         std::cout << "Creating MovableController* orient_to_south_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_to_south_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_to_south_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `rotate_clockwise_movable_controller`.
@@ -344,10 +347,10 @@ namespace hirvi::core
         rotate_clockwise_movable_controller_struct.global_name = "rotate_clockwise_movable_controller";
         rotate_clockwise_movable_controller_struct.local_name = "rotate_clockwise";
         std::cout << "Creating MovableController* rotate_clockwise_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(rotate_clockwise_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(rotate_clockwise_movable_controller_struct) == nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_and_go_east_movable_controller`.
@@ -357,10 +360,11 @@ namespace hirvi::core
         orient_and_go_east_movable_controller_struct.global_name = "orient_and_go_east_movable_controller";
         orient_and_go_east_movable_controller_struct.local_name = "orient_and_go_east";
         std::cout << "Creating MovableController* orient_and_go_east_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_and_go_east_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_and_go_east_movable_controller_struct) ==
+            nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_and_go_west_movable_controller`.
@@ -370,10 +374,11 @@ namespace hirvi::core
         orient_and_go_west_movable_controller_struct.global_name = "orient_and_go_west_movable_controller";
         orient_and_go_west_movable_controller_struct.local_name = "orient_and_go_west";
         std::cout << "Creating MovableController* orient_and_go_west_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_and_go_west_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_and_go_west_movable_controller_struct) ==
+            nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_and_go_north_movable_controller`.
@@ -383,10 +388,11 @@ namespace hirvi::core
         orient_and_go_north_movable_controller_struct.global_name = "orient_and_go_north_movable_controller";
         orient_and_go_north_movable_controller_struct.local_name = "orient_and_go_north";
         std::cout << "Creating MovableController* orient_and_go_north_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_and_go_north_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_and_go_north_movable_controller_struct) ==
+            nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `orient_and_go_south_movable_controller`.
@@ -396,10 +402,11 @@ namespace hirvi::core
         orient_and_go_south_movable_controller_struct.global_name = "orient_and_go_south_movable_controller";
         orient_and_go_south_movable_controller_struct.local_name = "orient_and_go_south";
         std::cout << "Creating MovableController* orient_and_go_south_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(orient_and_go_south_movable_controller_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_movable_controller(orient_and_go_south_movable_controller_struct) ==
+            nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // `rotate_counterclockwise_movable_controller`.
@@ -409,11 +416,11 @@ namespace hirvi::core
         rotate_counterclockwise_movable_controller_struct.global_name = "rotate_counterclockwise_movable_controller";
         rotate_counterclockwise_movable_controller_struct.local_name = "rotate_counterclockwise";
         std::cout << "Creating MovableController* rotate_counterclockwise_movable_controller ...\n";
-        if (this->entity_factory.create_movable_controller(rotate_counterclockwise_movable_controller_struct) ==
+        if (hirvi_core.entity_factory.create_movable_controller(rotate_counterclockwise_movable_controller_struct) ==
             nullptr)
         {
             std::cerr << "Failed to create MovableController.\n";
-            return nullptr;
+            return false;
         }
 
         // Create the pipeline, store it in `helsinki_pipeline`.
@@ -424,12 +431,12 @@ namespace hirvi::core
         helsinki_pipeline_struct.fragment_shader = "standard_shading.frag";
 
         std::cout << "Creating Pipeline* helsinki_pipeline ...\n";
-        Pipeline* const helsinki_pipeline = this->entity_factory.create_pipeline(helsinki_pipeline_struct);
+        Pipeline* const helsinki_pipeline = hirvi_core.entity_factory.create_pipeline(helsinki_pipeline_struct);
 
         if (helsinki_pipeline == nullptr)
         {
             std::cerr << "Failed to create Pipeline.\n";
-            return nullptr;
+            return false;
         }
 
         // Create the grayscale pipeline, store it in `helsinki_grayscale_pipeline`.
@@ -440,10 +447,10 @@ namespace hirvi::core
         helsinki_grayscale_pipeline_struct.fragment_shader = "grayscale_standard_shading.frag";
 
         std::cout << "Creating Pipeline* helsinki_grayscale_pipeline ...\n";
-        if (this->entity_factory.create_pipeline(helsinki_grayscale_pipeline_struct) == nullptr)
+        if (hirvi_core.entity_factory.create_pipeline(helsinki_grayscale_pipeline_struct) == nullptr)
         {
             std::cerr << "Failed to create Pipeline.\n";
-            return nullptr;
+            return false;
         }
 
         // Create the material, store it in `helsinki_grass_material`.
@@ -453,12 +460,13 @@ namespace hirvi::core
         helsinki_grass_material_struct.texture_filename = "GrassGreenTexture0002.png";
 
         std::cout << "Creating Material* helsinki_grass_material ...\n";
-        Material* const helsinki_grass_material = this->entity_factory.create_material(helsinki_grass_material_struct);
+        Material* const helsinki_grass_material = hirvi_core.entity_factory.create_material(
+            helsinki_grass_material_struct);
 
         if (helsinki_grass_material == nullptr)
         {
             std::cerr << "Failed to create grass Material.\n";
-            return nullptr;
+            return false;
         }
 
         helsinki_grass_material->set_global_name("helsinki_grass_material");
@@ -470,12 +478,12 @@ namespace hirvi::core
         orange_fur_material_struct.texture_filename = "orange_fur_texture.png";
 
         std::cout << "Creating Material* orange_fur_material ...\n";
-        Material* const orange_fur_material = this->entity_factory.create_material(orange_fur_material_struct);
+        Material* const orange_fur_material = hirvi_core.entity_factory.create_material(orange_fur_material_struct);
 
         if (orange_fur_material == nullptr)
         {
             std::cerr << "Failed to create pink geometric tiles Material.\n";
-            return nullptr;
+            return false;
         }
 
         orange_fur_material->set_global_name("helsinki_orange_fur_material");
@@ -488,12 +496,13 @@ namespace hirvi::core
         helsinki_terrain_species_struct.model_loader_struct.x_step = 4;
         helsinki_terrain_species_struct.model_loader_struct.y_step = 4;
         std::cout << "Creating Species* helsinki_terrain_species ...\n";
-        Species* const helsinki_terrain_species = this->entity_factory.create_species(helsinki_terrain_species_struct);
+        Species* const helsinki_terrain_species = hirvi_core.entity_factory.create_species(
+            helsinki_terrain_species_struct);
 
         if (helsinki_terrain_species == nullptr)
         {
             std::cerr << "Failed to create Species.\n";
-            return nullptr;
+            return false;
         }
 
         helsinki_terrain_species->set_global_name("helsinki_terrain_species");
@@ -502,7 +511,7 @@ namespace hirvi::core
         ObjectStruct helsinki_struct { Request<Scene>(helsinki_scene) };
         helsinki_struct.species_master = Request(helsinki_terrain_species);
         helsinki_struct.cartesian_coordinates = CartesianCoordinatesModule(0.0f, 0.0f, 0.0f);
-        this->entity_factory.create_object(helsinki_struct);
+        hirvi_core.entity_factory.create_object(helsinki_struct);
 
         SpeciesStruct cat_species_struct { Request<Scene>(helsinki_scene), Request(orange_fur_material) };
         cat_species_struct.global_name = "cat_species";
@@ -511,12 +520,12 @@ namespace hirvi::core
         cat_species_struct.model_loader_struct.model_filename = "cat.fbx";
 
         std::cout << "Creating Species* cat_species ...\n";
-        Species* const cat_species = this->entity_factory.create_species(cat_species_struct);
+        Species* const cat_species = hirvi_core.entity_factory.create_species(cat_species_struct);
 
         if (cat_species == nullptr)
         {
             std::cerr << "Failed to create cat Species.\n";
-            return nullptr;
+            return false;
         }
 
         ontology::CatStruct cat1_object_struct {
@@ -549,7 +558,7 @@ namespace hirvi::core
         LocomotionModuleStruct cat1_gallop_struct(12.5f); // 45 km/h.
         LocomotionModuleStruct cat1_climb_struct;
 
-        if (this->entity_factory.create_object_derivative_with_body<
+        if (hirvi_core.entity_factory.create_object_derivative_with_body<
                 ontology::Cat,
                 CatMemoryAllocator,
                 ontology::SphereShape,
@@ -566,7 +575,7 @@ namespace hirvi::core
                 cat1_climb_struct) == nullptr)
         {
             std::cerr << "Failed to create cat1.\n";
-            return nullptr;
+            return false;
         }
 
         ontology::CatStruct cat2_object_struct {
@@ -601,7 +610,7 @@ namespace hirvi::core
         LocomotionModuleStruct cat2_gallop_struct(12.5f); // 45 km/h.
         LocomotionModuleStruct cat2_climb_struct;
 
-        auto* const cat2 = this->entity_factory.create_object_derivative_with_body<
+        auto* const cat2 = hirvi_core.entity_factory.create_object_derivative_with_body<
             ontology::Cat,
             CatMemoryAllocator,
             ontology::SphereShape,
@@ -621,10 +630,10 @@ namespace hirvi::core
         if (cat2 == nullptr)
         {
             std::cerr << "Failed to create cat2.\n";
-            return nullptr;
+            return false;
         }
 
-        Entity* const elk_symbiosis_entity = this->get_universe().get_entity(
+        Entity* const elk_symbiosis_entity = hirvi_core.get_universe().get_entity(
             "elk_symbiosis");
 
         const auto elk_symbiosis = dynamic_cast<Symbiosis*>(elk_symbiosis_entity);
@@ -632,7 +641,7 @@ namespace hirvi::core
         if (elk_symbiosis == nullptr)
         {
             std::cerr << "Failed to create elk_symbiosis.\n";
-            return nullptr;
+            return false;
         }
 
         Symbiosis::create_ability(*elk_symbiosis, "walk");
@@ -670,7 +679,7 @@ namespace hirvi::core
         LocomotionModuleStruct elk_gallop_struct1;
 
         std::cout << "Creating hirvi::Elk* elk1 ...\n";
-        auto* const elk1 = this->entity_factory.create_holobiont_derivative_with_body<
+        auto* const elk1 = hirvi_core.entity_factory.create_holobiont_derivative_with_body<
             ontology::Elk,
             ElkMemoryAllocator,
             ontology::SphereShape,
@@ -688,13 +697,13 @@ namespace hirvi::core
         if (elk1 == nullptr)
         {
             std::cerr << "Failed to create elk1.\n";
-            return nullptr;
+            return false;
         }
 
         elk1->set_global_name("elk1");
         elk1->set_local_name("hirvi1");
 
-        Entity* const police_bear_symbiosis_entity = this->get_universe().get_entity(
+        Entity* const police_bear_symbiosis_entity = hirvi_core.get_universe().get_entity(
             "police_bear_symbiosis");
 
         const auto police_bear_symbiosis = dynamic_cast<Symbiosis*>(police_bear_symbiosis_entity);
@@ -702,7 +711,7 @@ namespace hirvi::core
         if (police_bear_symbiosis == nullptr)
         {
             std::cerr << "Failed to create police_bear_symbiosis.\n";
-            return nullptr;
+            return false;
         }
 
         Symbiosis::create_ability(*police_bear_symbiosis, "walk");
@@ -740,7 +749,7 @@ namespace hirvi::core
         LocomotionModuleStruct police_bear_gallop_struct1;
 
         std::cout << "Creating hirvi::PoliceBear* police_bear1 ...\n";
-        auto* const police_bear1 = this->entity_factory.create_holobiont_derivative_with_body<
+        auto* const police_bear1 = hirvi_core.entity_factory.create_holobiont_derivative_with_body<
             ontology::PoliceBear,
             PoliceBearMemoryAllocator,
             ontology::SphereShape,
@@ -759,13 +768,13 @@ namespace hirvi::core
         if (police_bear1 == nullptr)
         {
             std::cerr << "Failed to create police_bear1.\n";
-            return nullptr;
+            return false;
         }
 
         police_bear1->set_global_name("police_bear1");
         police_bear1->set_local_name("karhu1");
 
-        Entity* const turbo_polizei_png_symbiosis_entity = this->get_universe().get_entity(
+        Entity* const turbo_polizei_png_symbiosis_entity = hirvi_core.get_universe().get_entity(
             "turbo_polizei_png_symbiosis");
 
         const auto turbo_polizei_png_symbiosis = dynamic_cast<Symbiosis*>(turbo_polizei_png_symbiosis_entity);
@@ -773,7 +782,7 @@ namespace hirvi::core
         if (turbo_polizei_png_symbiosis == nullptr)
         {
             std::cerr << "Failed to create turbo_polizei_png_symbiosis.\n";
-            return nullptr;
+            return false;
         }
 
         Symbiosis::create_ability(*turbo_polizei_png_symbiosis, "drive-forward");
@@ -809,7 +818,7 @@ namespace hirvi::core
         LocomotionModuleStruct road_vehicle_struct1;
 
         std::cout << "Creating hirvi::PoliceCar* turbo_polizei_png1 ...\n";
-        auto* const turbo_polizei_png1 = this->entity_factory.create_holobiont_derivative_with_body<
+        auto* const turbo_polizei_png1 = hirvi_core.entity_factory.create_holobiont_derivative_with_body<
             ontology::PoliceCar,
             PoliceCarMemoryAllocator,
             ontology::SphereShape,
@@ -825,7 +834,7 @@ namespace hirvi::core
         if (turbo_polizei_png1 == nullptr)
         {
             std::cerr << "Failed to create turbo_polizei_png1.\n";
-            return nullptr;
+            return false;
         }
 
         turbo_polizei_png1->set_global_name("turbo_polizei_png1");
@@ -858,7 +867,7 @@ namespace hirvi::core
         LocomotionModuleStruct road_vehicle_struct2;
 
         std::cout << "Creating hirvi::PoliceCar* turbo_polizei_png2 ...\n";
-        auto* const turbo_polizei_png2 = this->entity_factory.create_holobiont_derivative_with_body<
+        auto* const turbo_polizei_png2 = hirvi_core.entity_factory.create_holobiont_derivative_with_body<
             ontology::PoliceCar,
             PoliceCarMemoryAllocator,
             ontology::SphereShape,
@@ -874,7 +883,7 @@ namespace hirvi::core
         if (turbo_polizei_png2 == nullptr)
         {
             std::cerr << "Failed to create turbo_polizei_png2.\n";
-            return nullptr;
+            return false;
         }
 
         turbo_polizei_png2->set_global_name("turbo_polizei_png2");
@@ -886,12 +895,12 @@ namespace hirvi::core
         cat_camera_struct.orientation.pitch = -1.00f;
 
         std::cout << "Creating Camera* cat_camera ...\n";
-        Camera* const cat_camera = this->entity_factory.create_camera(cat_camera_struct);
+        Camera* const cat_camera = hirvi_core.entity_factory.create_camera(cat_camera_struct);
 
         if (cat_camera == nullptr)
         {
             std::cerr << "Failed to create cat_camera.\n";
-            return nullptr;
+            return false;
         }
 
         cat_camera->set_global_name("cat_camera");
@@ -902,17 +911,17 @@ namespace hirvi::core
         turbo_polizei_camera_struct.orientation.pitch = -0.05f;
 
         std::cout << "Creating Camera* turbo_polizei_camera ...\n";
-        Camera* const turbo_polizei_camera = this->entity_factory.create_camera(turbo_polizei_camera_struct);
+        Camera* const turbo_polizei_camera = hirvi_core.entity_factory.create_camera(turbo_polizei_camera_struct);
 
         if (turbo_polizei_camera == nullptr)
         {
             std::cerr << "Failed to create turbo_polizei_camera.\n";
-            return nullptr;
+            return false;
         }
 
         turbo_polizei_camera->set_global_name("turbo_polizei_camera");
 
-        return helsinki_scene;
+        return true;
         // Helsinki `Scene` ends here.
     }
 }

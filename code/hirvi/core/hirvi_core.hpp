@@ -108,9 +108,9 @@ namespace hirvi::core
 
         bool create_and_start_simulation(HirviApplicationCallback hirvi_application_callback);
 
-        [[nodiscard]] ontology::HirviScene* create_helsinki_scene() const;
-
         [[nodiscard]] ontology::HirviEcosystem* create_earth_ecosystem() const;
+
+        [[nodiscard]] bool create_scenes();
 
         yli::memory::MemorySystem<data::Datatype> memory_system { data::UNIVERSE };
         yli::ontology::EntityFactory<data::Datatype> entity_factory;

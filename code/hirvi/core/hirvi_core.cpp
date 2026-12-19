@@ -107,17 +107,17 @@ namespace hirvi::core
 
         // Helsinki `Scene` begins here.
 
-        std::cout << "Creating Scene* helsinki_scene ...\n";
-        Scene* const helsinki_scene = this->create_helsinki_scene();
+        std::cout << "Creating scenes ...\n";
 
-        if (helsinki_scene == nullptr)
+        if (const bool success = this->create_scenes(); !success)
         {
+            std::cerr << "ERROR: `HirviCore::create_and_start_simulation`: Failed to create scenes!\n";
             return false;
         }
 
         // Set `helsinki_scene` to be the currently active `Scene`.
         std::cout << "Setting helsinki_scene as the active scene ...\n";
-        this->get_universe().set_active_scene(Request(helsinki_scene));
+        this->get_universe().set_active_scene(Request<Scene>("helsinki_scene"));
 
         // Helsinki `Scene` ends here.
 
