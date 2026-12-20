@@ -27,10 +27,7 @@
 
 // Include standard headers
 #include <cstdint>  // std::int64_t, std::uint64_t
-#include <optional> // std::nullopt, std::optional
 #include <string_view> // std::string_view
-#include <utility>  // std::move
-#include <vector>   // std::vector
 
 using yli::lisp::Scanner;
 using yli::lisp::ErrorLog;
