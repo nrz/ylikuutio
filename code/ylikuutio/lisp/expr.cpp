@@ -28,9 +28,8 @@ namespace yli::lisp
 
     Expr::Expr(const Token& token, const ExprType expr_type)
         : token { token },
-        type    { expr_type }
-    {
-    }
+          type { expr_type }
+    { }
 
     bool Expr::operator==(const Expr& other) const
     {

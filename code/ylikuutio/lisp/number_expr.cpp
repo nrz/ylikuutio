@@ -24,6 +24,5 @@ namespace yli::lisp
 
     NumberExpr::NumberExpr(const Token& token)
         : LiteralExpr(token)
-    {
-    }
+    { }
 }

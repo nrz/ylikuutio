@@ -62,54 +62,55 @@ namespace yli::lisp
             switch (codepoint)
             {
                 case U'"':
-                    {
-                        // End of string.
-                        return Token(TokenType::STRING, std::move(current_string), start_position);
-                    }
+                {
+                    // End of string.
+                    return Token(TokenType::STRING, std::move(current_string), start_position);
+                }
                 case U'\\':
+                {
+                    // Escape. Read next codepoint.
+
+                    if (std::optional<char32_t> maybe_second_codepoint = text_position.scan_codepoint_and_advance(); !
+                        maybe_second_codepoint.has_value())
                     {
-                        // Escape. Read next codepoint.
-
-                        if (std::optional<char32_t> maybe_second_codepoint = text_position.scan_codepoint_and_advance(); !maybe_second_codepoint.has_value())
-                        {
-                            // Scanning failed.
-                            error_log.add_error(text_position, ErrorType::INVALID_UNICODE);
-                            return std::nullopt;
-                        }
-
-                        if (const char32_t second_codepoint = maybe_codepoint.value(); second_codepoint == U'n') [[likely]]
-                        {
-                            // Newline.
-                            current_string.push_back(U'\n');
-                        }
-                        else if (second_codepoint == U'\\')
-                        {
-                            // Backslash.
-                            current_string.push_back(U'\\');
-                        }
-                        else if (second_codepoint == U'"')
-                        {
-                            // Double quote.
-                            current_string.push_back(U'"');
-                        }
-                        else if (second_codepoint == U't')
-                        {
-                            // Tab.
-                            current_string.push_back(U'\t');
-                        }
-                        else
-                        {
-                            // ERROR: Invalid character after `\` escape. Report an error.
-                            error_log.add_error(text_position, ErrorType::INVALID_ESCAPE_SEQUENCE);
-                        }
-
-                        break;
+                        // Scanning failed.
+                        error_log.add_error(text_position, ErrorType::INVALID_UNICODE);
+                        return std::nullopt;
                     }
+
+                    if (const char32_t second_codepoint = maybe_codepoint.value(); second_codepoint == U'n') [[likely]]
+                    {
+                        // Newline.
+                        current_string.push_back(U'\n');
+                    }
+                    else if (second_codepoint == U'\\')
+                    {
+                        // Backslash.
+                        current_string.push_back(U'\\');
+                    }
+                    else if (second_codepoint == U'"')
+                    {
+                        // Double quote.
+                        current_string.push_back(U'"');
+                    }
+                    else if (second_codepoint == U't')
+                    {
+                        // Tab.
+                        current_string.push_back(U'\t');
+                    }
+                    else
+                    {
+                        // ERROR: Invalid character after `\` escape. Report an error.
+                        error_log.add_error(text_position, ErrorType::INVALID_ESCAPE_SEQUENCE);
+                    }
+
+                    break;
+                }
                 default:
-                    {
-                        // This codepoint is a part of the string. Advance to the next codepoint.
-                        current_string.push_back(codepoint);
-                    }
+                {
+                    // This codepoint is a part of the string. Advance to the next codepoint.
+                    current_string.push_back(codepoint);
+                }
             }
         }
 
@@ -117,11 +118,11 @@ namespace yli::lisp
 
         // Invalid codepoint. Report an error with the text position of the opening double parenthesis.
         TextPosition opening_double_quote_position(
-                text_position.get_token_start_it(),
-                text_position.get_it(),
-                text_position.get_offset(),
-                text_position.get_line(),
-                text_position.get_token_start_it() - text_position.get_cbegin() + 1);
+            text_position.get_token_start_it(),
+            text_position.get_it(),
+            text_position.get_offset(),
+            text_position.get_line(),
+            text_position.get_token_start_it() - text_position.get_cbegin() + 1);
         error_log.add_error(opening_double_quote_position, ErrorType::CLOSING_DOUBLE_QUOTE_MISSING);
         return std::nullopt;
     }

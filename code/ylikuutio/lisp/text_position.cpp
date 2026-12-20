@@ -26,27 +26,25 @@ namespace yli::lisp
 {
     TextPosition::TextPosition(std::string_view::const_iterator cbegin, std::string_view::const_iterator cend)
         : token_start_it { cbegin },
-        current_it { cbegin },
-        begin_it { cbegin },
-        end_it { cend }
-    {
-    }
+          current_it { cbegin },
+          begin_it { cbegin },
+          end_it { cend }
+    { }
 
     TextPosition::TextPosition(
-            std::string_view::const_iterator cbegin,
-            std::string_view::const_iterator cend,
-            const std::size_t offset,
-            const std::size_t line,
-            const std::size_t column)
+        std::string_view::const_iterator cbegin,
+        std::string_view::const_iterator cend,
+        const std::size_t offset,
+        const std::size_t line,
+        const std::size_t column)
         : token_start_it { cbegin },
-        current_it { cbegin },
-        begin_it { cbegin },
-        end_it { cend },
-        offset { offset },
-        line   { line },
-        column { column }
-    {
-    }
+          current_it { cbegin },
+          begin_it { cbegin },
+          end_it { cend },
+          offset { offset },
+          line { line },
+          column { column }
+    { }
 
     void TextPosition::advance_to_next_token()
     {

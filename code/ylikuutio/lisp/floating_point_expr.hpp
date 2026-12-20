@@ -26,9 +26,9 @@ namespace yli::lisp
 
     class FloatingPointExpr final : public NumberExpr
     {
-        public:
-            // Terminal expression.
-            explicit FloatingPointExpr(const Token& token);
+    public:
+        // Terminal expression.
+        explicit FloatingPointExpr(const Token& token);
     };
 }
 

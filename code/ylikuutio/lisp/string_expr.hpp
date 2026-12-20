@@ -26,9 +26,9 @@ namespace yli::lisp
 
     class StringExpr final : public LiteralExpr
     {
-        public:
-            // Terminal expression.
-            explicit StringExpr(const Token& token);
+    public:
+        // Terminal expression.
+        explicit StringExpr(const Token& token);
     };
 }
 

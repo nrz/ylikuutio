@@ -24,6 +24,5 @@ namespace yli::lisp
 
     FloatingPointExpr::FloatingPointExpr(const Token& token)
         : NumberExpr(token)
-    {
-    }
+    { }
 }

@@ -24,6 +24,5 @@ namespace yli::lisp
 
     BoolExpr::BoolExpr(const Token& token)
         : LiteralExpr(token)
-    {
-    }
+    { }
 }

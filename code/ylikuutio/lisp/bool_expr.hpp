@@ -26,9 +26,9 @@ namespace yli::lisp
 
     class BoolExpr : public LiteralExpr
     {
-        public:
-            // Terminal expression.
-            explicit BoolExpr(const Token& token);
+    public:
+        // Terminal expression.
+        explicit BoolExpr(const Token& token);
     };
 }
 

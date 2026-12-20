@@ -30,9 +30,9 @@
 namespace yli::lisp
 {
     std::optional<data::AnyValue> legacy_execute(
-            const ontology::Console& console,
-            const std::string& command,
-            const std::vector<std::string>& parameter_vector)
+        const ontology::Console& console,
+        const std::string& command,
+        const std::vector<std::string>& parameter_vector)
     {
         // Call the corresponding `yli::ontology::ConsoleLispFunction`, if there is one.
         // `ConsoleLispFunction` itself takes care of resolving the correct overload
@@ -45,7 +45,7 @@ namespace yli::lisp
         if (console_lisp_function_entity != nullptr && console_lisp_function_entity->get_parent() == &console)
         {
             ontology::ConsoleLispFunction* const console_lisp_function =
-                dynamic_cast<ontology::ConsoleLispFunction*>(console_lisp_function_entity);
+                    dynamic_cast<ontology::ConsoleLispFunction*>(console_lisp_function_entity);
 
             if (console_lisp_function != nullptr)
             {

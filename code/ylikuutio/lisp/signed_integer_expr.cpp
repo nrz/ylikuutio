@@ -24,6 +24,5 @@ namespace yli::lisp
 
     SignedIntegerExpr::SignedIntegerExpr(const Token& token)
         : NumberExpr(token)
-    {
-    }
+    { }
 }

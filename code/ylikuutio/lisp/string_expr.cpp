@@ -24,6 +24,5 @@ namespace yli::lisp
 
     StringExpr::StringExpr(const Token& token)
         : LiteralExpr(token)
-    {
-    }
+    { }
 }

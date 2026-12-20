@@ -32,7 +32,8 @@
 
 namespace yli::lisp
 {
-    std::optional<Token> scan_number_literal(TextPosition& text_position, ErrorLog& error_log, const std::unordered_set<char32_t>& reserved_codepoints)
+    std::optional<Token> scan_number_literal(TextPosition& text_position, ErrorLog& error_log,
+                                             const std::unordered_set<char32_t>& reserved_codepoints)
     {
         const TextPosition start_position = text_position;
 
@@ -61,60 +62,65 @@ namespace yli::lisp
         return convert_string_to_value(start_position, text_position, error_log, reserved_codepoints);
     }
 
-    std::optional<Token> convert_string_to_value(const TextPosition& start_position, const TextPosition& text_position, ErrorLog& error_log, const std::unordered_set<char32_t>& reserved_codepoints)
+    std::optional<Token> convert_string_to_value(const TextPosition& start_position, const TextPosition& text_position,
+                                                 ErrorLog& error_log,
+                                                 const std::unordered_set<char32_t>& reserved_codepoints)
     {
-        if (const bool is_uint64_t_string = yli::string::check_if_unsigned_integer_string(std::string_view(text_position.get_token_start_it(), text_position.get_it()));
-                is_uint64_t_string)
+        if (const bool is_uint64_t_string = yli::string::check_if_unsigned_integer_string(
+                std::string_view(text_position.get_token_start_it(), text_position.get_it()));
+            is_uint64_t_string)
         {
             // OK, so this is a unsigned integer string.
             const std::optional<std::uint64_t> maybe_uint64_t = string::convert_string_to_value<std::uint64_t>(
-                    std::string_view(text_position.get_token_start_it(), text_position.get_it()));
+                std::string_view(text_position.get_token_start_it(), text_position.get_it()));
 
             if (maybe_uint64_t.has_value()) [[likely]]
             {
                 return Token(
-                        TokenType::UNSIGNED_INTEGER,
-                        std::string(text_position.get_token_start_it(), text_position.get_it()),
-                        start_position,
-                        maybe_uint64_t.value());
+                    TokenType::UNSIGNED_INTEGER,
+                    std::string(text_position.get_token_start_it(), text_position.get_it()),
+                    start_position,
+                    maybe_uint64_t.value());
             }
 
             error_log.add_error(start_position, ErrorType::INVALID_UNSIGNED_INTEGER_LITERAL);
             return std::nullopt;
         }
-        else if (const bool is_int64_t_string = string::check_if_signed_integer_string(std::string_view(text_position.get_token_start_it(), text_position.get_it()));
-                is_int64_t_string)
+        else if (const bool is_int64_t_string = string::check_if_signed_integer_string(
+                std::string_view(text_position.get_token_start_it(), text_position.get_it()));
+            is_int64_t_string)
         {
             // OK, so this is a signed integer string.
             const std::optional<std::int64_t> maybe_int64_t = string::convert_string_to_value<std::int64_t>(
-                    std::string_view(text_position.get_token_start_it(), text_position.get_it()));
+                std::string_view(text_position.get_token_start_it(), text_position.get_it()));
 
             if (maybe_int64_t.has_value()) [[likely]]
             {
                 return Token(
-                        TokenType::SIGNED_INTEGER,
-                        std::string(text_position.get_token_start_it(), text_position.get_it()),
-                        start_position,
-                        maybe_int64_t.value());
+                    TokenType::SIGNED_INTEGER,
+                    std::string(text_position.get_token_start_it(), text_position.get_it()),
+                    start_position,
+                    maybe_int64_t.value());
             }
 
             error_log.add_error(start_position, ErrorType::INVALID_SIGNED_INTEGER_LITERAL);
             return std::nullopt;
         }
-        else if (const bool is_double_string = string::check_if_double_string(std::string_view(text_position.get_token_start_it(), text_position.get_it()));
-                is_double_string)
+        else if (const bool is_double_string = string::check_if_double_string(
+                std::string_view(text_position.get_token_start_it(), text_position.get_it()));
+            is_double_string)
         {
             // OK, this is a floating point string that can fit in IEEE-754 double precision variable (`double` in C++).
             const std::optional<double> maybe_double = string::convert_string_to_value<double>(
-                    std::string_view(text_position.get_token_start_it(), text_position.get_it()));
+                std::string_view(text_position.get_token_start_it(), text_position.get_it()));
 
             if (maybe_double.has_value()) [[likely]]
             {
                 return Token(
-                        TokenType::FLOATING_POINT,
-                        std::string(text_position.get_token_start_it(), text_position.get_it()),
-                        start_position,
-                        maybe_double.value());
+                    TokenType::FLOATING_POINT,
+                    std::string(text_position.get_token_start_it(), text_position.get_it()),
+                    start_position,
+                    maybe_double.value());
             }
 
             error_log.add_error(start_position, ErrorType::INVALID_FLOATING_POINT_LITERAL);

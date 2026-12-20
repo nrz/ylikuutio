@@ -26,9 +26,9 @@ namespace yli::lisp
 
     class UnsignedIntegerExpr final : public NumberExpr
     {
-        public:
-            // Terminal expression.
-            explicit UnsignedIntegerExpr(const Token& token);
+    public:
+        // Terminal expression.
+        explicit UnsignedIntegerExpr(const Token& token);
     };
 }
 

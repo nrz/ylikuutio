@@ -29,7 +29,8 @@ namespace yli::lisp
     class TextPosition;
     class ErrorLog;
 
-    std::optional<Token> scan_identifier(TextPosition& text_position, ErrorLog& error_log, const std::unordered_set<char32_t>& reserved_codepoints);
+    std::optional<Token> scan_identifier(TextPosition& text_position, ErrorLog& error_log,
+                                         const std::unordered_set<char32_t>& reserved_codepoints);
 }
 
 #endif

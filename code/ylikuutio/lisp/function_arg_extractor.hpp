@@ -26,13 +26,13 @@
 namespace yli::lisp
 {
     template<typename F>
-        struct FunctionArgExtractor;
+    struct FunctionArgExtractor;
 
     template<typename R, typename... Args>
-        struct FunctionArgExtractor<R(Args...)>
-        {
-            using ArgTuple = std::tuple<typename data::Wrap<Args>::type...>;
-        };
+    struct FunctionArgExtractor<R(Args...)>
+    {
+        using ArgTuple = std::tuple<typename data::Wrap<Args>::type...>;
+    };
 }
 
 #endif

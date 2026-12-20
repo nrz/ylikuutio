@@ -24,6 +24,5 @@ namespace yli::lisp
 
     UnsignedIntegerExpr::UnsignedIntegerExpr(const Token& token)
         : NumberExpr(token)
-    {
-    }
+    { }
 }

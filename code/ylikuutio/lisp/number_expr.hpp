@@ -26,9 +26,9 @@ namespace yli::lisp
 
     class NumberExpr : public LiteralExpr
     {
-        public:
-            // Terminal expression.
-            explicit NumberExpr(const Token& token);
+    public:
+        // Terminal expression.
+        explicit NumberExpr(const Token& token);
     };
 }
 

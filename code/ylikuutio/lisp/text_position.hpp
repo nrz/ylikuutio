@@ -27,45 +27,55 @@ namespace yli::lisp
 {
     class TextPosition
     {
-        public:
-            TextPosition(std::string_view::const_iterator cbegin, std::string_view::const_iterator cend);
+    public:
+        TextPosition(std::string_view::const_iterator cbegin, std::string_view::const_iterator cend);
 
-            TextPosition(
-                    std::string_view::const_iterator cbegin,
-                    std::string_view::const_iterator cend,
-                    std::size_t offset,
-                    std::size_t line,
-                    std::size_t column);
+        TextPosition(
+            std::string_view::const_iterator cbegin,
+            std::string_view::const_iterator cend,
+            std::size_t offset,
+            std::size_t line,
+            std::size_t column);
 
-            void advance_to_next_token();
+        void advance_to_next_token();
 
-            std::optional<char32_t> peek_codepoint() const;
-            std::optional<char32_t> scan_codepoint_and_advance();
+        std::optional<char32_t> peek_codepoint() const;
 
-            void update_line_and_column(char32_t codepoint);
-            void next_line();
-            void next_column();
+        std::optional<char32_t> scan_codepoint_and_advance();
 
-            [[nodiscard]] std::string_view get_filename() const;
+        void update_line_and_column(char32_t codepoint);
 
-            std::string_view::const_iterator next(char32_t codepoint);
-            [[nodiscard]] std::string_view::const_iterator get_token_start_it() const;
-            [[nodiscard]] std::string_view::const_iterator get_it() const;
-            [[nodiscard]] std::string_view::const_iterator get_cbegin() const;
-            [[nodiscard]] std::string_view::const_iterator get_cend() const;
-            [[nodiscard]] std::size_t get_offset() const;
-            [[nodiscard]] std::size_t get_line() const;
-            [[nodiscard]] std::size_t get_column() const;
+        void next_line();
 
-        private:
-            std::string_view filename;
-            std::string_view::const_iterator token_start_it;
-            std::string_view::const_iterator current_it;
-            const std::string_view::const_iterator begin_it;
-            const std::string_view::const_iterator end_it;
-            std::size_t offset { 0 };
-            std::size_t line   { 1 };
-            std::size_t column { 1 };
+        void next_column();
+
+        [[nodiscard]] std::string_view get_filename() const;
+
+        std::string_view::const_iterator next(char32_t codepoint);
+
+        [[nodiscard]] std::string_view::const_iterator get_token_start_it() const;
+
+        [[nodiscard]] std::string_view::const_iterator get_it() const;
+
+        [[nodiscard]] std::string_view::const_iterator get_cbegin() const;
+
+        [[nodiscard]] std::string_view::const_iterator get_cend() const;
+
+        [[nodiscard]] std::size_t get_offset() const;
+
+        [[nodiscard]] std::size_t get_line() const;
+
+        [[nodiscard]] std::size_t get_column() const;
+
+    private:
+        std::string_view filename;
+        std::string_view::const_iterator token_start_it;
+        std::string_view::const_iterator current_it;
+        const std::string_view::const_iterator begin_it;
+        const std::string_view::const_iterator end_it;
+        std::size_t offset { 0 };
+        std::size_t line { 1 };
+        std::size_t column { 1 };
     };
 }
 
