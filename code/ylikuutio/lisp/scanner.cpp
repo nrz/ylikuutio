@@ -36,10 +36,9 @@ namespace yli::lisp
 
     Scanner::Scanner(std::string_view input_string)
         : string { input_string },
-        text_position { this->string.cbegin(), this->string.cend() },
-        is_success { this->scan_tokens() }
-    {
-    }
+          text_position { this->string.cbegin(), this->string.cend() },
+          is_success { this->scan_tokens() }
+    { }
 
     const TokenList& Scanner::get_token_list() const
     {
@@ -103,80 +102,120 @@ namespace yli::lisp
             switch (codepoint)
             {
                 case U'(':
-                    {
-                        // Left parenthesis is a token on its own, used for grouping.
-                        return Token(TokenType::LEFT_PARENTHESIS, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Left parenthesis is a token on its own, used for grouping.
+                    return Token(TokenType::LEFT_PARENTHESIS,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U')':
-                    {
-                        // Right parenthesis is a token on its own, used for grouping.
-                        return Token(TokenType::RIGHT_PARENTHESIS, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Right parenthesis is a token on its own, used for grouping.
+                    return Token(TokenType::RIGHT_PARENTHESIS,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U'[':
-                    {
-                        // Left square bracket is a token on its own, used for horizontal concatenation.
-                        return Token(TokenType::LEFT_SQUARE_BRACKET, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Left square bracket is a token on its own, used for horizontal concatenation.
+                    return Token(TokenType::LEFT_SQUARE_BRACKET,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U']':
-                    {
-                        // Right square bracket is a token on its own, used for horizontal concatenation.
-                        return Token(TokenType::RIGHT_SQUARE_BRACKET, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Right square bracket is a token on its own, used for horizontal concatenation.
+                    return Token(TokenType::RIGHT_SQUARE_BRACKET,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U'{':
-                    {
-                        // Left curly brace is a token on its own, used for vertical concatenation.
-                        return Token(TokenType::LEFT_CURLY_BRACE, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Left curly brace is a token on its own, used for vertical concatenation.
+                    return Token(TokenType::LEFT_CURLY_BRACE,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U'}':
-                    {
-                        // Left curly brace is a token on its own, used for vertical concatenation.
-                        return Token(TokenType::RIGHT_CURLY_BRACE, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Left curly brace is a token on its own, used for vertical concatenation.
+                    return Token(TokenType::RIGHT_CURLY_BRACE,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U'\'':
-                    {
-                        // Quote is a token on its own, used for quoting.
-                        return Token(TokenType::QUOTE, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Quote is a token on its own, used for quoting.
+                    return Token(TokenType::QUOTE,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U'.':
-                    {
-                        // Dot is a token on its own, used for member access.
-                        return Token(TokenType::DOT, std::string(this->text_position.get_token_start_it(), this->text_position.next(codepoint)), start_position);
-                    }
+                {
+                    // Dot is a token on its own, used for member access.
+                    return Token(TokenType::DOT,
+                                 std::string(this->text_position.get_token_start_it(),
+                                             this->text_position.next(codepoint)), start_position);
+                }
                 case U';':
+                {
+                    // Beginning of a comment. Scan until newline.
+                    while (this->text_position.get_it() != this->string.cend())
                     {
-                        // Beginning of a comment. Scan until newline.
-                        while (this->text_position.get_it() != this->string.cend())
+                        std::optional<char32_t> maybe_codepoint = this->text_position.scan_codepoint_and_advance();
+
+                        if (!maybe_codepoint.has_value()) [[unlikely]]
                         {
-                            std::optional<char32_t> maybe_codepoint = this->text_position.scan_codepoint_and_advance();
-
-                            if (!maybe_codepoint.has_value()) [[unlikely]]
-                            {
-                                this->add_error(ErrorType::INVALID_UNICODE);
-                                break;
-                            }
-
-                            if (maybe_codepoint.value() == U'\n')
-                            {
-                                break;
-                            }
+                            this->add_error(ErrorType::INVALID_UNICODE);
+                            break;
                         }
 
-                        break;
+                        if (maybe_codepoint.value() == U'\n')
+                        {
+                            break;
+                        }
                     }
+
+                    break;
+                }
                 case U' ':
                 case U',':
                 case U'\n':
                 case U'\r':
                 case U'\t':
+                {
+                    // Ignore whitespace.
+                    // Comma `,` counts as whitespace, too.
+                    this->text_position.next(codepoint);
+                    return std::nullopt;
+                }
+                case U'"':
+                {
+                    std::optional<Token> maybe_token = yli::lisp::scan_string_literal(
+                        this->text_position, this->error_log);
+
+                    if (maybe_token.has_value()) [[likely]]
                     {
-                        // Ignore whitespace.
-                        // Comma `,` counts as whitespace, too.
+                        Token token = maybe_token.value();
+                        return Token(std::move(token));
+                    }
+
+                    return std::nullopt;
+                }
+                default:
+                {
+                    if (codepoint < 0x20) [[unlikely]]
+                    {
+                        // Codepoints below 0x20 (32) except the ones already processed are invalid in YliLisp.
+                        this->add_error(ErrorType::INVALID_CODEPOINT);
                         this->text_position.next(codepoint);
                         return std::nullopt;
                     }
-                case U'"':
+                    else if (this->get_is_digit_or_dot_or_minus())
                     {
-                        std::optional<Token> maybe_token = yli::lisp::scan_string_literal(this->text_position, this->error_log);
+                        // Number literal.
+                        std::optional<Token> maybe_token = yli::lisp::scan_number_literal(
+                            this->text_position, this->error_log, this->reserved_codepoints);
 
                         if (maybe_token.has_value()) [[likely]]
                         {
@@ -186,44 +225,23 @@ namespace yli::lisp
 
                         return std::nullopt;
                     }
-                default:
+                    else [[likely]]
                     {
-                        if (codepoint < 0x20) [[unlikely]]
+                        // Identifier.
+                        std::optional<Token> maybe_token = yli::lisp::scan_identifier(
+                            this->text_position, this->error_log, this->reserved_codepoints);
+
+                        if (maybe_token.has_value()) [[likely]]
                         {
-                            // Codepoints below 0x20 (32) except the ones already processed are invalid in YliLisp.
-                            this->add_error(ErrorType::INVALID_CODEPOINT);
-                            this->text_position.next(codepoint);
-                            return std::nullopt;
-                        }
-                        else if (this->get_is_digit_or_dot_or_minus())
-                        {
-                            // Number literal.
-                            std::optional<Token> maybe_token = yli::lisp::scan_number_literal(this->text_position, this->error_log, this->reserved_codepoints);
-
-                            if (maybe_token.has_value()) [[likely]]
-                            {
-                                Token token = maybe_token.value();
-                                return Token(std::move(token));
-                            }
-
-                            return std::nullopt;
-                        }
-                        else [[likely]]
-                        {
-                            // Identifier.
-                            std::optional<Token> maybe_token = yli::lisp::scan_identifier(this->text_position, this->error_log, this->reserved_codepoints);
-
-                            if (maybe_token.has_value()) [[likely]]
-                            {
-                                Token token = maybe_token.value();
-                                return Token(std::move(token));
-                            }
-
-                            return std::nullopt;
+                            Token token = maybe_token.value();
+                            return Token(std::move(token));
                         }
 
-                        break;
+                        return std::nullopt;
                     }
+
+                    break;
+                }
             }
         }
 
@@ -237,11 +255,12 @@ namespace yli::lisp
 
     bool Scanner::get_is_digit_or_dot_or_minus() const
     {
-        std::optional<char32_t> maybe_codepoint = yli::string::peek_codepoint(this->text_position.get_it(), this->string.cend());
+        std::optional<char32_t> maybe_codepoint = yli::string::peek_codepoint(
+            this->text_position.get_it(), this->string.cend());
 
         return maybe_codepoint.has_value() && (
-                (maybe_codepoint.value() >= U'0' && maybe_codepoint.value() <= U'9') ||
-                (maybe_codepoint.value() == U'.') ||
-                (maybe_codepoint.value() == U'-'));
+                   (maybe_codepoint.value() >= U'0' && maybe_codepoint.value() <= U'9') ||
+                   (maybe_codepoint.value() == U'.') ||
+                   (maybe_codepoint.value() == U'-'));
     }
 }

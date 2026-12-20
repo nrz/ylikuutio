@@ -33,32 +33,36 @@ namespace yli::lisp
 {
     class Scanner
     {
-        public:
-            explicit Scanner(std::string_view input_string);
+    public:
+        explicit Scanner(std::string_view input_string);
 
-            const TokenList& get_token_list() const;
-            const ErrorLog& get_error_log() const;
-            const TextPosition& get_text_position() const;
+        const TokenList& get_token_list() const;
 
-            bool get_is_success() const;
+        const ErrorLog& get_error_log() const;
 
-        private:
-            bool scan_tokens();
+        const TextPosition& get_text_position() const;
 
-            std::optional<Token> scan_token();
+        bool get_is_success() const;
 
-            void add_error(ErrorType error_type);
+    private:
+        bool scan_tokens();
 
-            bool get_is_digit_or_dot_or_minus() const;
+        std::optional<Token> scan_token();
 
-            const std::unordered_set<char32_t> reserved_codepoints { U'(', U')', U'\'', U';', U' ', U'\r', U'\t', U'\n', U'"' };
+        void add_error(ErrorType error_type);
 
-            std::string_view string;
-            ErrorLog error_log;
-            TokenList token_list;
-            TextPosition text_position;
+        bool get_is_digit_or_dot_or_minus() const;
 
-            const bool is_success;
+        const std::unordered_set<char32_t> reserved_codepoints {
+            U'(', U')', U'\'', U';', U' ', U'\r', U'\t', U'\n', U'"'
+        };
+
+        std::string_view string;
+        ErrorLog error_log;
+        TokenList token_list;
+        TextPosition text_position;
+
+        const bool is_success;
     };
 }
 
