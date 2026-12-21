@@ -142,7 +142,7 @@ namespace hirvi::core
         my_font_2d->set_global_name("my_font_2d");
 
         Console::bind_to_new_font_2d(*my_console, *my_font_2d);
-        my_console->print_text("Welcome! Please write \"help\" for more");
+        my_console->print_text("Welcome! Please write \"help!\" for more");
         my_console->print_text("information.");
 
         /*********************************************************************

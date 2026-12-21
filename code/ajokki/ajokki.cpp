@@ -348,12 +348,12 @@ namespace ajokki
         my_font_2d->set_global_name("my_font_2d");
 
         Console::bind_to_new_font_2d(*my_console, *my_font_2d);
-        my_console->print_text("Welcome! Please write \"help\" for more");
+        my_console->print_text("Welcome! Please write \"help!\" for more");
         my_console->print_text("information.");
 
         Console::bind_to_new_font_2d(*mini_console, *my_font_2d);
         mini_console->print_text("Welcome to mini_console!");
-        mini_console->print_text("Please write \"miniactivate my_console\"");
+        mini_console->print_text("Please write \"miniactivate! my_console\"");
         mini_console->print_text("to get back to \"my_console\".");
 
         /*********************************************************************
@@ -530,15 +530,15 @@ namespace ajokki
         yli::snippets::create_all_console_lisp_function_builtin_overloads(this->core.entity_factory, *my_console);
 
         // Ajokki-specific callbacks.
-        this->core.entity_factory.create_console_lisp_function_overload("version", Request<Console>("my_console"),
+        this->core.entity_factory.create_console_lisp_function_overload("version!", Request<yli::ontology::Console>("my_console"),
                                                                         &ajokki::version);
 
         // mini-console callbacks.
         this->core.entity_factory.create_console_lisp_function_overload(
-            "miniactivate", Request<Console>("mini_console"), &Universe::activate_entity);
-        this->core.entity_factory.create_console_lisp_function_overload("miniinfo", Request<Console>("mini_console"),
+            "miniactivate!", Request<yli::ontology::Console>("mini_console"), &Universe::activate_entity);
+        this->core.entity_factory.create_console_lisp_function_overload("miniinfo!", Request<yli::ontology::Console>("mini_console"),
                                                                         &Universe::info0);
-        this->core.entity_factory.create_console_lisp_function_overload("miniinfo", Request<Console>("mini_console"),
+        this->core.entity_factory.create_console_lisp_function_overload("miniinfo!", Request<yli::ontology::Console>("mini_console"),
                                                                         &Universe::info1);
 
         if (this->core.audio_system != nullptr)
