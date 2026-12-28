@@ -501,6 +501,12 @@ namespace yli::ontology
     {
         return &this->parent_of_scenes;
     }
+
+    template<>
+    inline GenericParentModule* Universe::get_generic_parent_module<Console>()
+    {
+        return &this->parent_of_consoles;
+    }
 }
 
 #endif

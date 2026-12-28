@@ -20,6 +20,11 @@
 
 #include "expr.hpp"
 
+namespace yli::ontology
+{
+    class LispContext;
+}
+
 namespace yli::lisp
 {
     class ExprVisitor;
@@ -27,9 +32,9 @@ namespace yli::lisp
     class DefunExpr final : public Expr
     {
     public:
-        void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
 
-        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
     };
 }
 

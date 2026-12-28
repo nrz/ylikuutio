@@ -65,9 +65,11 @@ namespace hirvi::data
         LISP_CONTEXT        = 111, // LCTX
         LISP_FUNCTION                  = 112, // LFUN
         GENERIC_LISP_FUNCTION_OVERLOAD = 113, // GLFO
-        CAPABILITY                     = 114, // CAPB
-        MESH_PROVIDER       = 116, // MPRO
-        ABSTRACT_MOVABLE    = 117, // AMOV
+        LISP_SPECIAL_FORM                  = 114, // LFUN
+        GENERIC_LISP_SPECIAL_FORM_OVERLOAD = 115, // GLFO
+        CAPABILITY                     = 116, // CAPB
+        MESH_PROVIDER       = 117, // MPRO
+        ABSTRACT_MOVABLE    = 118, // AMOV
         // `yli::ontology` datatypes, 'universe' path.
         UNIVERSE            = 119, // UNIV
         // `yli::ontology` datatypes, 'variable' path.
@@ -89,27 +91,30 @@ namespace hirvi::data
         MOVABLE_CONTROLLER_LISP_FUNCTION                  = 162, // MCLF
         GENERIC_MOVABLE_CONTROLLER_LISP_FUNCTION_OVERLOAD = 163, // GMCL
         MOVABLE_CONTROLLER_LISP_FUNCTION_OVERLOAD         = 164, // MCFO
-        WAYPOINT                             = 165, // WAYP
+        MOVABLE_CONTROLLER_LISP_SPECIAL_FORM                  = 165, // MCLF
+        GENERIC_MOVABLE_CONTROLLER_LISP_SPECIAL_FORM_OVERLOAD = 166, // GMCL
+        MOVABLE_CONTROLLER_LISP_SPECIAL_FORM_OVERLOAD         = 167, // MCFO
+        WAYPOINT                             = 168, // WAYP
         // `yli::ontology` datatypes, 'camera' path.
-        CAMERA                = 166, // CAMR
-        CAMERA_WIDGET         = 167, // CAMW
+        CAMERA                = 169, // CAMR
+        CAMERA_WIDGET         = 170, // CAMW
         // `yli::ontology` datatypes, 'simple' path.
-        PIPELINE              = 170, // PIPE
-        MATERIAL              = 171, // MATE
-        SPECIES               = 172, // SPEC
-        OBJECT                = 173, // OBJE
+        PIPELINE              = 171, // PIPE
+        MATERIAL              = 172, // MATE
+        SPECIES               = 173, // SPEC
+        OBJECT                = 174, // OBJE
         // `yli::ontology` datatypes, 'heightmap' path.
-        HEIGHTMAP             = 174, // HMAP
-        HEIGHTMAP_SECTOR      = 175, // HSEC
+        HEIGHTMAP             = 175, // HMAP
+        HEIGHTMAP_SECTOR      = 176, // HSEC
         // `yli::ontology` datatypes, 'citymodel' path.
-        CITYMODEL             = 176, // CMOD
-        CITYMODEL_SECTOR      = 177, // CSEC
-        CITYMODEL_MATERIAL    = 178, // CMAT
-        CITYMODEL_MESH        = 189, // CMSH
+        CITYMODEL             = 177, // CMOD
+        CITYMODEL_SECTOR      = 178, // CSEC
+        CITYMODEL_MATERIAL    = 179, // CMAT
+        CITYMODEL_MESH        = 180, // CMSH
         // `yli::ontology` datatypes, 'symbiont' path.
-        SYMBIOSIS             = 180, // SYMB
-        SYMBIONT_MATERIAL     = 181, // SYMM
-        SYMBIONT_SPECIES      = 182, // SYMS
+        SYMBIOSIS             = 181, // SYMB
+        SYMBIONT_MATERIAL     = 182, // SYMM
+        SYMBIONT_SPECIES      = 183, // SYMS
         // `yli::ontology` datatypes, 'ability' path.
         ABILITY               = 185, // ABIL
         // `yli::ontology` datatypes, 'holobiont' path.
@@ -145,6 +150,9 @@ namespace hirvi::data
         CONSOLE_LISP_FUNCTION                  = 265, // CLFU
         GENERIC_CONSOLE_LISP_FUNCTION_OVERLOAD = 266, // GCLF
         CONSOLE_LISP_FUNCTION_OVERLOAD         = 267, // CLFO
+        CONSOLE_LISP_SPECIAL_FORM                  = 268, // CLFU
+        GENERIC_CONSOLE_LISP_SPECIAL_FORM_OVERLOAD = 269, // GCLF
+        CONSOLE_LISP_SPECIAL_FORM_OVERLOAD         = 270, // CLFO
         // `yli::ontology` datatypes, 'compute' path.
         COMPUTE_TASK                = 280, // CTSK
         // Custom datatypes of Hirvi.

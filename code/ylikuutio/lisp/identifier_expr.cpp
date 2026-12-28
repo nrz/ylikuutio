@@ -21,6 +21,11 @@
 #include "expr_visitor.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
 
+namespace yli::ontology
+{
+    class LispContext;
+}
+
 namespace yli::lisp
 {
     class Token;
@@ -29,13 +34,13 @@ namespace yli::lisp
         : Expr(token, ExprType::IDENTIFIER)
     { }
 
-    void IdentifierExpr::accept_and_return_void(ExprVisitor& visitor)
+    void IdentifierExpr::accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const
     {
-        visitor.visit_identifier_expr_and_return_void(*this);
+        visitor.visit_identifier_expr_and_return_void(*this, lisp_context);
     }
 
-    data::AnyValue IdentifierExpr::accept_and_return_value(ExprVisitor& visitor)
+    data::AnyValue IdentifierExpr::accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const
     {
-        return visitor.visit_identifier_expr_and_return_value(*this);
+        return visitor.visit_identifier_expr_and_return_value(*this, lisp_context);
     }
 }

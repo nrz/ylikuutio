@@ -18,34 +18,62 @@
 #ifndef YLIKUUTIO_LISP_ERROR_TYPE_HPP_INCLUDED
 #define YLIKUUTIO_LISP_ERROR_TYPE_HPP_INCLUDED
 
+// Include standard headers
+#include <cstdint> // std::uint8_t
+#include <string>  // std::string
+
 namespace yli::lisp
 {
-    enum class ErrorType
+    class ErrorType
     {
-        // Scanner errors.
-        CLOSING_DOUBLE_QUOTE_MISSING,
-        INVALID_UNICODE,
-        INVALID_CODEPOINT,
-        INVALID_ESCAPE_SEQUENCE,
-        INVALID_UNSIGNED_INTEGER_LITERAL,
-        INVALID_SIGNED_INTEGER_LITERAL,
-        INVALID_FLOATING_POINT_LITERAL,
-        INVALID_NUMBER_LITERAL,
-        // Parser errors.
-        FUNCTION_CALL_EXPECTED,
-        MATCHING_LEFT_PARENTHESIS_MISSING,
-        MATCHING_RIGHT_PARENTHESIS_MISSING,
-        MATCHING_LEFT_SQUARE_BRACKET_MISSING,
-        MATCHING_RIGHT_SQUARE_BRACKET_MISSING,
-        MATCHING_LEFT_CURLY_BRACE_MISSING,
-        MATCHING_RIGHT_CURLY_BRACE_MISSING,
-        LEFT_PARENTHESIS_WITH_RIGHT_SQUARE_BRACKET,
-        LEFT_PARENTHESIS_WITH_RIGHT_CURLY_BRACE,
-        LEFT_SQUARE_BRACKET_WITH_RIGHT_PARENTHESIS,
-        LEFT_SQUARE_BRACKET_WITH_RIGHT_CURLY_BRACE,
-        LEFT_CURLY_BRACE_WITH_RIGHT_PARENTHESIS,
-        LEFT_CURLY_BRACE_WITH_RIGHT_SQUARE_BRACKET,
-        EMPTY_PARENTHESIS_BLOCK
+    public:
+        enum Value : std::uint8_t
+        {
+            // Scanner errors.
+            CLOSING_DOUBLE_QUOTE_MISSING,
+            INVALID_UNICODE,
+            INVALID_CODEPOINT,
+            INVALID_ESCAPE_SEQUENCE,
+            INVALID_UNSIGNED_INTEGER_LITERAL,
+            INVALID_SIGNED_INTEGER_LITERAL,
+            INVALID_FLOATING_POINT_LITERAL,
+            INVALID_NUMBER_LITERAL,
+            // Parser errors.
+            UNKNOWN_CALLABLE_TYPE,
+            CALLABLE_EXPECTED,
+            MATCHING_LEFT_PARENTHESIS_MISSING,
+            MATCHING_RIGHT_PARENTHESIS_MISSING,
+            MATCHING_LEFT_SQUARE_BRACKET_MISSING,
+            MATCHING_RIGHT_SQUARE_BRACKET_MISSING,
+            MATCHING_LEFT_CURLY_BRACE_MISSING,
+            MATCHING_RIGHT_CURLY_BRACE_MISSING,
+            LEFT_PARENTHESIS_WITH_RIGHT_SQUARE_BRACKET,
+            LEFT_PARENTHESIS_WITH_RIGHT_CURLY_BRACE,
+            LEFT_SQUARE_BRACKET_WITH_RIGHT_PARENTHESIS,
+            LEFT_SQUARE_BRACKET_WITH_RIGHT_CURLY_BRACE,
+            LEFT_CURLY_BRACE_WITH_RIGHT_PARENTHESIS,
+            LEFT_CURLY_BRACE_WITH_RIGHT_SQUARE_BRACKET,
+            EMPTY_PARENTHESIS_BLOCK,
+            // Runtime errors.
+            BINDING_FAILED,
+            RUNTIME_ERROR
+        };
+
+        ErrorType() = default;
+
+        explicit ErrorType(Value error_type);
+
+        [[nodiscard]] Value get_value() const;
+
+        [[nodiscard]] std::string get_type_string();
+
+        bool operator==(const ErrorType& other) const;
+
+        bool operator!=(const ErrorType& other) const;
+
+    private:
+        Value value;
     };
 }
+
 #endif

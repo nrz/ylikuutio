@@ -323,7 +323,7 @@ namespace yli::ontology
             return;
         }
 
-        if (!std::regex_match(global_name, std::regex("[a-zA-Z][a-zA-Z0-9_!-]*")))
+        if (!std::regex_match(global_name, std::regex("[a-zA-Z_!*/+-][a-zA-Z0-9_!*/+-]*")))
         {
             return;
         }
@@ -357,7 +357,7 @@ namespace yli::ontology
             return;
         }
 
-        if (!std::regex_match(local_name, std::regex("[a-zA-Z][a-zA-Z0-9_!-]*")))
+        if (!std::regex_match(local_name, std::regex("[a-zA-Z_!*/+-][a-zA-Z0-9_!*/+-]*")))
         {
             return;
         }

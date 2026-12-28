@@ -51,7 +51,7 @@
 #include <cstdint>    // std::int8_t, std::int16_t, std::int32_t, std::int64_t, std::uint8_t, std::uint16_t, std::uint32_t, std::uint64_t
 #include <functional> // std::reference_wrapper
 #include <ios>        // std::boolalpha, std::dec, std::fixed, std::hex
-#include <optional>   // std::optional
+#include <optional>   // std::nullopt, std::optional
 #include <sstream>    // std::stringstream
 #include <string>     // std::string
 #include <stdexcept>  // std::runtime_error
@@ -101,97 +101,85 @@ namespace yli::data
             return std::get<std::uint64_t>(this->data) == std::get<std::uint64_t>(rhs.data);
         }
         // Strings.
-        if (std::holds_alternative<std::reference_wrapper<std::string>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::string>>(rhs.data))
+        if (std::holds_alternative<std::string>(this->data) &&
+            std::holds_alternative<std::string>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::string>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::string>>(rhs.data).get();
-        }
-        if (std::holds_alternative<std::reference_wrapper<const std::string>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<const std::string>>(rhs.data))
-        {
-            return std::get<std::reference_wrapper<const std::string>>(this->data).get() ==
-                   std::get<std::reference_wrapper<const std::string>>(rhs.data).get();
+            return std::get<std::string>(this->data) ==
+                   std::get<std::string>(rhs.data);
         }
         // Variable-size vectors.
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int8_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::int8_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::int8_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::int8_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::int8_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::int8_t>>>(rhs.data).get();
+            return std::get<std::vector<std::int8_t>>(this->data) ==
+                   std::get<std::vector<std::int8_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint8_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::uint8_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::uint8_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::uint8_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::uint8_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::uint8_t>>>(rhs.data).get();
+            return std::get<std::vector<std::uint8_t>>(this->data) ==
+                   std::get<std::vector<std::uint8_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int16_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::int16_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::int16_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::int16_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::int16_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::int16_t>>>(rhs.data).get();
+            return std::get<std::vector<std::int16_t>>(this->data) ==
+                   std::get<std::vector<std::int16_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint16_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::uint16_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::uint16_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::uint16_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::uint16_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::uint16_t>>>(rhs.data).get();
+            return std::get<std::vector<std::uint16_t>>(this->data) ==
+                   std::get<std::vector<std::uint16_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int32_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::int32_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::int32_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::int32_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::int32_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::int32_t>>>(rhs.data).get();
+            return std::get<std::vector<std::int32_t>>(this->data) ==
+                   std::get<std::vector<std::int32_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint32_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::uint32_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::uint32_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::uint32_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::uint32_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::uint32_t>>>(rhs.data).get();
+            return std::get<std::vector<std::uint32_t>>(this->data) ==
+                   std::get<std::vector<std::uint32_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int64_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::int64_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::int64_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::int64_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::int64_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::int64_t>>>(rhs.data).get();
+            return std::get<std::vector<std::int64_t>>(this->data) ==
+                   std::get<std::vector<std::int64_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint64_t>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<std::uint64_t>>>(rhs.data))
+        if (std::holds_alternative<std::vector<std::uint64_t>>(this->data) &&
+            std::holds_alternative<std::vector<std::uint64_t>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<std::uint64_t>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<std::uint64_t>>>(rhs.data).get();
+            return std::get<std::vector<std::uint64_t>>(this->data) ==
+                   std::get<std::vector<std::uint64_t>>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<float>>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<std::vector<float>>>(rhs.data))
+        if (std::holds_alternative<std::vector<float>>(this->data) &&
+            std::holds_alternative<std::vector<float>>(rhs.data))
         {
-            return std::get<std::reference_wrapper<std::vector<float>>>(this->data).get() ==
-                   std::get<std::reference_wrapper<std::vector<float>>>(rhs.data).get();
+            return std::get<std::vector<float>>(this->data) ==
+                   std::get<std::vector<float>>(rhs.data);
+        }
+        if (std::holds_alternative<std::vector<double>>(this->data) &&
+            std::holds_alternative<std::vector<double>>(rhs.data))
+        {
+            return std::get<std::vector<double>>(this->data) ==
+                   std::get<std::vector<double>>(rhs.data);
         }
         // Fixed-size vectors.
-        if (std::holds_alternative<std::reference_wrapper<glm::vec3>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<glm::vec3>>(rhs.data))
+        if (std::holds_alternative<glm::vec3>(this->data) &&
+            std::holds_alternative<glm::vec3>(rhs.data))
         {
-            return std::get<std::reference_wrapper<glm::vec3>>(this->data).get() ==
-                   std::get<std::reference_wrapper<glm::vec3>>(rhs.data).get();
+            return std::get<glm::vec3>(this->data) ==
+                   std::get<glm::vec3>(rhs.data);
         }
-        if (std::holds_alternative<std::reference_wrapper<const glm::vec3>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<const glm::vec3>>(rhs.data))
+        if (std::holds_alternative<glm::vec4>(this->data) &&
+            std::holds_alternative<glm::vec4>(rhs.data))
         {
-            return std::get<std::reference_wrapper<const glm::vec3>>(this->data).get() ==
-                   std::get<std::reference_wrapper<const glm::vec3>>(rhs.data).get();
-        }
-        if (std::holds_alternative<std::reference_wrapper<glm::vec4>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<glm::vec4>>(rhs.data))
-        {
-            return std::get<std::reference_wrapper<glm::vec4>>(this->data).get() ==
-                   std::get<std::reference_wrapper<glm::vec4>>(rhs.data).get();
-        }
-        if (std::holds_alternative<std::reference_wrapper<const glm::vec4>>(this->data) &&
-            std::holds_alternative<std::reference_wrapper<const glm::vec4>>(rhs.data))
-        {
-            return std::get<std::reference_wrapper<const glm::vec4>>(this->data).get() ==
-                   std::get<std::reference_wrapper<const glm::vec4>>(rhs.data).get();
+            return std::get<glm::vec4>(this->data) ==
+                   std::get<glm::vec4>(rhs.data);
         }
         // Ontology.
         if (std::holds_alternative<std::reference_wrapper<ontology::Entity>>(this->data) &&
@@ -308,6 +296,10 @@ namespace yli::data
 
     std::string AnyValue::get_datatype() const noexcept
     {
+        if (std::holds_alternative<std::monostate>(this->data))
+        {
+            return "type uninitialized";
+        }
         // Fundamental types.
         if (std::holds_alternative<bool>(this->data))
         {
@@ -342,67 +334,59 @@ namespace yli::data
             return "std::uint64_t";
         }
         // Strings.
-        if (std::holds_alternative<std::reference_wrapper<std::string>>(this->data))
+        if (std::holds_alternative<std::string>(this->data))
         {
-            return "std::string&";
-        }
-        if (std::holds_alternative<std::reference_wrapper<const std::string>>(this->data))
-        {
-            return "const std::string&";
+            return "std::string";
         }
         // Variable-size vectors.
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int8_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::int8_t>>(this->data))
         {
-            return "std::vector<std::int8_t>&";
+            return "std::vector<std::int8_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint8_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::uint8_t>>(this->data))
         {
-            return "std::vector<std::uint8_t>&";
+            return "std::vector<std::uint8_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int16_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::int16_t>>(this->data))
         {
-            return "std::vector<std::int16_t>&";
+            return "std::vector<std::int16_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint16_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::uint16_t>>(this->data))
         {
-            return "std::vector<std::uint16_t>&";
+            return "std::vector<std::uint16_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int32_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::int32_t>>(this->data))
         {
-            return "std::vector<std::int32_t>&";
+            return "std::vector<std::int32_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint32_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::uint32_t>>(this->data))
         {
-            return "std::vector<std::uint32_t>&";
+            return "std::vector<std::uint32_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::int64_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::int64_t>>(this->data))
         {
-            return "std::vector<std::int64_t>&";
+            return "std::vector<std::int64_t>";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint64_t>>>(this->data))
+        if (std::holds_alternative<std::vector<std::uint64_t>>(this->data))
         {
             return "std::vector<std::uint64_t>&";
         }
-        if (std::holds_alternative<std::reference_wrapper<std::vector<float>>>(this->data))
+        if (std::holds_alternative<std::vector<float>>(this->data))
         {
-            return "std::vector<float>&";
+            return "std::vector<float>";
+        }
+        if (std::holds_alternative<std::vector<double>>(this->data))
+        {
+            return "std::vector<double>";
         }
         // Fixed-size vectors.
-        if (std::holds_alternative<std::reference_wrapper<glm::vec3>>(this->data))
+        if (std::holds_alternative<glm::vec3>(this->data))
         {
-            return "glm::vec3&";
+            return "glm::vec3";
         }
-        if (std::holds_alternative<std::reference_wrapper<const glm::vec3>>(this->data))
+        if (std::holds_alternative<glm::vec4>(this->data))
         {
-            return "const glm::vec3&";
-        }
-        if (std::holds_alternative<std::reference_wrapper<glm::vec4>>(this->data))
-        {
-            return "glm::vec4&";
-        }
-        if (std::holds_alternative<std::reference_wrapper<const glm::vec4>>(this->data))
-        {
-            return "const glm::vec4&";
+            return "glm::vec4";
         }
         // Ontology.
         if (std::holds_alternative<std::reference_wrapper<ontology::Entity>>(this->data))
@@ -483,6 +467,11 @@ namespace yli::data
 
     std::string AnyValue::get_string() const
     {
+        if (std::holds_alternative<std::monostate>(this->data))
+        {
+            return "value uninitialized";
+        }
+
         std::stringstream any_value_stringstream;
         any_value_stringstream.precision(6); // 6 decimals in floating point output.
 
@@ -524,83 +513,64 @@ namespace yli::data
             any_value_stringstream << std::get<std::uint64_t>(this->data);
         }
         // Strings.
-        else if (std::holds_alternative<std::reference_wrapper<std::string>>(this->data))
+        else if (std::holds_alternative<std::string>(this->data))
         {
-            any_value_stringstream << std::get<std::reference_wrapper<std::string>>(this->data).get();
-        }
-        else if (std::holds_alternative<std::reference_wrapper<const std::string>>(this->data))
-        {
-            any_value_stringstream << std::get<std::reference_wrapper<const std::string>>(this->data).get();
+            any_value_stringstream << std::get<std::string>(this->data);
         }
         // Variable-size vectors.
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::int8_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::int8_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::int8_t>&";
+            any_value_stringstream << "std::vector<std::int8_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint8_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::uint8_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::uint8_t>&";
+            any_value_stringstream << "std::vector<std::uint8_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::int16_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::int16_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::int16_t>&";
+            any_value_stringstream << "std::vector<std::int16_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint16_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::uint16_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::uint16_t>&";
+            any_value_stringstream << "std::vector<std::uint16_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::int32_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::int32_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::int32_t>&";
+            any_value_stringstream << "std::vector<std::int32_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint32_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::uint32_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::uint32_t>&";
+            any_value_stringstream << "std::vector<std::uint32_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::int64_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::int64_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::int64_t>&";
+            any_value_stringstream << "std::vector<std::int64_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<std::uint64_t>>>(this->data))
+        else if (std::holds_alternative<std::vector<std::uint64_t>>(this->data))
         {
-            any_value_stringstream << "std::vector<std::uint64_t>&";
+            any_value_stringstream << "std::vector<std::uint64_t>";
         }
-        else if (std::holds_alternative<std::reference_wrapper<std::vector<float>>>(this->data))
+        else if (std::holds_alternative<std::vector<float>>(this->data))
         {
-            any_value_stringstream << "std::vector<float>&";
+            any_value_stringstream << "std::vector<float>";
+        }
+        else if (std::holds_alternative<std::vector<double>>(this->data))
+        {
+            any_value_stringstream << "std::vector<double>";
         }
         // Fixed-size vectors.
-        else if (std::holds_alternative<std::reference_wrapper<glm::vec3>>(this->data))
+        else if (std::holds_alternative<glm::vec3>(this->data))
         {
-            const glm::vec3& cartesian_coordinates = std::get<std::reference_wrapper<glm::vec3>>(this->data);
+            const auto& cartesian_coordinates = std::get<glm::vec3>(this->data);
 
             any_value_stringstream << std::fixed << "{ " << cartesian_coordinates.x
                     << ", " << cartesian_coordinates.y
                     << ", " << cartesian_coordinates.z
                     << " }";
         }
-        else if (std::holds_alternative<std::reference_wrapper<const glm::vec3>>(this->data))
+        else if (std::holds_alternative<glm::vec4>(this->data))
         {
-            const glm::vec3& cartesian_coordinates = std::get<std::reference_wrapper<const glm::vec3>>(this->data);
-
-            any_value_stringstream << std::fixed << "{ " << cartesian_coordinates.x
-                    << ", " << cartesian_coordinates.y
-                    << ", " << cartesian_coordinates.z
-                    << " }";
-        }
-        else if (std::holds_alternative<std::reference_wrapper<glm::vec4>>(this->data))
-        {
-            const glm::vec4& cartesian_coordinates = std::get<std::reference_wrapper<glm::vec4>>(this->data);
-
-            any_value_stringstream << std::fixed << "{ " << cartesian_coordinates.x
-                    << ", " << cartesian_coordinates.y
-                    << ", " << cartesian_coordinates.z
-                    << ", " << cartesian_coordinates.w
-                    << " }";
-        }
-        else if (std::holds_alternative<std::reference_wrapper<const glm::vec4>>(this->data))
-        {
-            const glm::vec4& cartesian_coordinates = std::get<std::reference_wrapper<const glm::vec4>>(this->data);
+            const auto& cartesian_coordinates = std::get<glm::vec4>(this->data);
 
             any_value_stringstream << std::fixed << "{ " << cartesian_coordinates.x
                     << ", " << cartesian_coordinates.y
@@ -709,17 +679,13 @@ namespace yli::data
 
     const std::string& AnyValue::get_const_std_string_ref() const
     {
-        if (std::holds_alternative<std::reference_wrapper<std::string>>(this->data))
+        if (std::holds_alternative<std::string>(this->data))
         {
-            return std::get<std::reference_wrapper<std::string>>(this->data);
-        }
-        if (std::holds_alternative<std::reference_wrapper<const std::string>>(this->data))
-        {
-            return std::get<std::reference_wrapper<const std::string>>(this->data);
+            return std::get<std::string>(this->data);
         }
 
         throw std::runtime_error(
-            "Requested `const std::string&` for `AnyValue` that didn't hold `std::string` or `const std::string` reference!");
+            "Requested `const std::string&` for `AnyValue` that didn't hold `std::string` reference!");
     }
 
     ontology::Entity& AnyValue::get_entity_ref() const
@@ -738,7 +704,8 @@ namespace yli::data
         }
         if (std::holds_alternative<std::reference_wrapper<const ontology::AbstractMovable>>(this->data))
         {
-            throw std::runtime_error("Requested `Entity&` for `AnyValue` that holds `const AbstractMovable` reference!");
+            throw std::runtime_error(
+                "Requested `Entity&` for `AnyValue` that holds `const AbstractMovable` reference!");
         }
         if (std::holds_alternative<std::reference_wrapper<ontology::Ecosystem>>(this->data))
         {
@@ -846,7 +813,8 @@ namespace yli::data
         }
         if (std::holds_alternative<std::reference_wrapper<const ontology::AbstractMovable>>(this->data))
         {
-            throw std::runtime_error("Requested `AbstractMovable&` for `AnyValue` that holds `const AbstractMovable` reference!");
+            throw std::runtime_error(
+                "Requested `AbstractMovable&` for `AnyValue` that holds `const AbstractMovable` reference!");
         }
         if (std::holds_alternative<std::reference_wrapper<ontology::Object>>(this->data))
         {
@@ -857,7 +825,8 @@ namespace yli::data
             return std::get<std::reference_wrapper<ontology::Holobiont>>(this->data);
         }
 
-        throw std::runtime_error("Requested `AbstractMovable&` for `AnyValue` that didn't hold `AbstractMovable` reference!");
+        throw std::runtime_error(
+            "Requested `AbstractMovable&` for `AnyValue` that didn't hold `AbstractMovable` reference!");
     }
 
     const ontology::AbstractMovable& AnyValue::get_const_movable_ref() const
@@ -870,7 +839,7 @@ namespace yli::data
         return this->get_movable_ref();
     }
 
-    bool AnyValue::set_new_value(const std::string& value_string)
+    std::optional<AnyValue> AnyValue::set_new_value(const std::string& value_string)
     {
         std::stringstream value_stringstream;
 
@@ -879,113 +848,113 @@ namespace yli::data
             if (value_string == "true") // Ylikuutio is case sensitive!
             {
                 this->data = true;
-                return true;
+                return AnyValue { true };
             }
             if (value_string == "false") // Ylikuutio is case sensitive!
             {
                 this->data = false;
-                return true;
+                return AnyValue { false };
             }
-            return false;
+            return std::nullopt;
         }
         if (std::holds_alternative<char>(this->data))
         {
             if (value_string.size() == 1)
             {
                 this->data = value_string[0];
-                return true;
+                return AnyValue { value_string[0] };
             }
-            return false;
+            return std::nullopt;
         }
         if (std::holds_alternative<float>(this->data))
         {
             if (!yli::string::check_if_float_string<char>(value_string))
             {
-                return false;
+                return std::nullopt;
             }
 
             float float_value;
             value_stringstream << value_string;
             value_stringstream >> float_value;
             this->data = float_value;
-            return true;
+            return AnyValue { float_value };
         }
         if (std::holds_alternative<double>(this->data))
         {
             if (!yli::string::check_if_double_string<char>(value_string))
             {
-                return false;
+                return std::nullopt;
             }
 
             double double_value;
             value_stringstream << value_string;
             value_stringstream >> double_value;
             this->data = double_value;
-            return true;
+            return AnyValue { double_value };
         }
         if (std::holds_alternative<std::int32_t>(this->data))
         {
             if (!yli::string::check_if_signed_integer_string<char>(value_string))
             {
-                return false;
+                return std::nullopt;
             }
 
             std::int32_t int32_t_value;
             value_stringstream << value_string;
             value_stringstream >> int32_t_value;
             this->data = int32_t_value;
-            return true;
+            return AnyValue { int32_t_value };
         }
         if (std::holds_alternative<std::uint32_t>(this->data))
         {
             if (!yli::string::check_if_unsigned_integer_string<char>(value_string))
             {
-                return false;
+                return std::nullopt;
             }
 
             std::uint32_t uint32_t_value;
             value_stringstream << value_string;
             value_stringstream >> uint32_t_value;
             this->data = uint32_t_value;
-            return true;
+            return AnyValue { uint32_t_value };
         }
         if (std::holds_alternative<std::int64_t>(this->data))
         {
             if (!yli::string::check_if_signed_integer_string<char>(value_string))
             {
-                return false;
+                return std::nullopt;
             }
 
             std::int64_t int64_t_value;
             value_stringstream << value_string;
             value_stringstream >> int64_t_value;
             this->data = int64_t_value;
-            return true;
+            return AnyValue { int64_t_value };
         }
         if (std::holds_alternative<std::uint64_t>(this->data))
         {
             if (!yli::string::check_if_unsigned_integer_string<char>(value_string))
             {
-                return false;
+                return std::nullopt;
             }
 
             std::uint64_t uint64_t_value;
             value_stringstream << value_string;
             value_stringstream >> uint64_t_value;
             this->data = uint64_t_value;
-            return true;
+            return AnyValue { uint64_t_value };
         }
 
-        return false;
+        return std::nullopt;
     }
 
-    AnyValue::AnyValue(const std::optional<AnyValue> original)
+    AnyValue::AnyValue(const std::optional<AnyValue>& original)
     {
         // constructor for optional `AnyValue`.
 
-        if (original)
+        if (original.has_value())
         {
-            this->data = (*original).data;
+            this->data = original->data;
         }
     }
 
@@ -1002,23 +971,21 @@ namespace yli::data
             std::int64_t,
             std::uint64_t,
             // Strings.
-            std::reference_wrapper<std::string>,
-            std::reference_wrapper<const std::string>,
+            std::string,
             // Variable-size vectors.
-            std::reference_wrapper<std::vector<std::int8_t>>,
-            std::reference_wrapper<std::vector<std::uint8_t>>,
-            std::reference_wrapper<std::vector<std::int16_t>>,
-            std::reference_wrapper<std::vector<std::uint16_t>>,
-            std::reference_wrapper<std::vector<std::int32_t>>,
-            std::reference_wrapper<std::vector<std::uint32_t>>,
-            std::reference_wrapper<std::vector<std::int64_t>>,
-            std::reference_wrapper<std::vector<std::uint64_t>>,
-            std::reference_wrapper<std::vector<float>>,
+            std::vector<std::int8_t>,
+            std::vector<std::uint8_t>,
+            std::vector<std::int16_t>,
+            std::vector<std::uint16_t>,
+            std::vector<std::int32_t>,
+            std::vector<std::uint32_t>,
+            std::vector<std::int64_t>,
+            std::vector<std::uint64_t>,
+            std::vector<float>,
+            std::vector<double>,
             // Fixed-size vectors.
-            std::reference_wrapper<glm::vec3>,
-            std::reference_wrapper<const glm::vec3>,
-            std::reference_wrapper<glm::vec4>,
-            std::reference_wrapper<const glm::vec4>,
+            glm::vec3,
+            glm::vec4,
             // Ontology.
             std::reference_wrapper<ontology::Entity>,
             std::reference_wrapper<ontology::AbstractMovable>,
@@ -1087,57 +1054,61 @@ namespace yli::data
     // Variable-size vectors.
 
     AnyValue::AnyValue(std::vector<std::int8_t>& std_vector_int8_t_ref)
-        : data(std::reference_wrapper(std_vector_int8_t_ref))
+        : data(std_vector_int8_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::uint8_t>& std_vector_uint8_t_ref)
-        : data(std::reference_wrapper(std_vector_uint8_t_ref))
+        : data(std_vector_uint8_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::int16_t>& std_vector_int16_t_ref)
-        : data(std::reference_wrapper(std_vector_int16_t_ref))
+        : data(std_vector_int16_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::uint16_t>& std_vector_uint16_t_ref)
-        : data(std::reference_wrapper(std_vector_uint16_t_ref))
+        : data(std_vector_uint16_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::int32_t>& std_vector_int32_t_ref)
-        : data(std::reference_wrapper(std_vector_int32_t_ref))
+        : data(std_vector_int32_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::uint32_t>& std_vector_uint32_t_ref)
-        : data(std::reference_wrapper(std_vector_uint32_t_ref))
+        : data(std_vector_uint32_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::int64_t>& std_vector_int64_t_ref)
-        : data(std::reference_wrapper(std_vector_int64_t_ref))
+        : data(std_vector_int64_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<std::uint64_t>& std_vector_uint64_t_ref)
-        : data(std::reference_wrapper(std_vector_uint64_t_ref))
+        : data(std_vector_uint64_t_ref)
     { }
 
     AnyValue::AnyValue(std::vector<float>& std_vector_float_ref)
-        : data(std::reference_wrapper(std_vector_float_ref))
+        : data(std_vector_float_ref)
+    { }
+
+    AnyValue::AnyValue(std::vector<double>& std_vector_double_ref)
+        : data(std_vector_double_ref)
     { }
 
     // Fixed-size vectors.
 
     AnyValue::AnyValue(glm::vec3& glm_vec3_ref)
-        : data(std::reference_wrapper(glm_vec3_ref))
+        : data(glm_vec3_ref)
     { }
 
     AnyValue::AnyValue(const glm::vec3& const_glm_vec3_ref)
-        : data(std::reference_wrapper(const_glm_vec3_ref))
+        : data(const_glm_vec3_ref)
     { }
 
     AnyValue::AnyValue(glm::vec4& glm_vec4_ref)
-        : data(std::reference_wrapper(glm_vec4_ref))
+        : data(glm_vec4_ref)
     { }
 
     AnyValue::AnyValue(const glm::vec4& const_glm_vec4_ref)
-        : data(std::reference_wrapper(const_glm_vec4_ref))
+        : data(const_glm_vec4_ref)
     { }
 
     // Ontology.

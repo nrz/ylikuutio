@@ -17,6 +17,7 @@
 
 #include "identifier.hpp"
 #include "text_position.hpp"
+#include "error.hpp"
 #include "error_log.hpp"
 #include "error_type.hpp"
 #include "token.hpp"
@@ -40,7 +41,7 @@ namespace yli::lisp
 
             if (!maybe_codepoint.has_value()) [[unlikely]]
             {
-                error_log.add_error(text_position, ErrorType::INVALID_UNICODE);
+                error_log.add_error(Error { text_position, ErrorType { ErrorType::Value::INVALID_UNICODE } });
                 return std::nullopt;
             }
 

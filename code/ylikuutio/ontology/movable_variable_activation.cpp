@@ -29,7 +29,6 @@
 #endif
 
 // Include standard headers
-#include <functional> // std::reference_wrapper
 #include <iostream>   // std::cerr
 #include <numbers>    // std::numbers::pi
 #include <optional>   // std::optional
@@ -46,16 +45,10 @@ namespace yli::ontology
     {
         if (auto* const movable = dynamic_cast<AbstractMovable*>(&entity); movable != nullptr)
         {
-            if (const data::AnyValue& cartesian_coordinates_any_value = variable.variable_value; std::holds_alternative<std::reference_wrapper<glm::vec3>>(cartesian_coordinates_any_value.data))
+            if (const data::AnyValue& cartesian_coordinates_any_value = variable.variable_value; std::holds_alternative<glm::vec3>(cartesian_coordinates_any_value.data))
             {
                 const glm::vec3& cartesian_coordinates =
-                    std::get<std::reference_wrapper<glm::vec3>>(cartesian_coordinates_any_value.data);
-                movable->location.xyz = cartesian_coordinates;
-            }
-            else if (std::holds_alternative<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_any_value.data))
-            {
-                const glm::vec3& cartesian_coordinates =
-                    std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_any_value.data);
+                    std::get<glm::vec3>(cartesian_coordinates_any_value.data);
                 movable->location.xyz = cartesian_coordinates;
             }
             else
@@ -73,16 +66,10 @@ namespace yli::ontology
             throw std::runtime_error("ERROR: `activate_cartesian_coordinates`: `universe` is `nullptr`!");
         }
 
-        if (const data::AnyValue& cartesian_coordinates_any_value = variable.variable_value; std::holds_alternative<std::reference_wrapper<glm::vec3>>(cartesian_coordinates_any_value.data))
+        if (const data::AnyValue& cartesian_coordinates_any_value = variable.variable_value; std::holds_alternative<glm::vec3>(cartesian_coordinates_any_value.data))
         {
             const glm::vec3 cartesian_coordinates =
-                std::get<std::reference_wrapper<glm::vec3>>(cartesian_coordinates_any_value.data);
-            universe->set_xyz(cartesian_coordinates);
-        }
-        else if (std::holds_alternative<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_any_value.data))
-        {
-            const glm::vec3 cartesian_coordinates =
-                std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_any_value.data);
+                std::get<glm::vec3>(cartesian_coordinates_any_value.data);
             universe->set_xyz(cartesian_coordinates);
         }
         else

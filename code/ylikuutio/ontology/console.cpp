@@ -19,6 +19,8 @@
 #include "universe.hpp"
 #include "font_2d.hpp"
 #include "lisp_context.hpp"
+#include "console_lisp_function.hpp"
+#include "console_lisp_special_form.hpp"
 #include "registry.hpp"
 #include "horizontal_alignment.hpp"
 #include "vertical_alignment.hpp"
@@ -28,11 +30,15 @@
 #include "code/ylikuutio/console/text_input_type.hpp"
 #include "code/ylikuutio/console/text_input.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
+#include "code/ylikuutio/lisp/token.hpp"
+#include "code/ylikuutio/lisp/function_call_expr.hpp"
+#include "code/ylikuutio/lisp/set_special_form_expr.hpp"
 #include "code/ylikuutio/sdl/ylikuutio_sdl.hpp"
 
 // Include standard headers
 #include <cstddef>   // std::size_t
 #include <iostream>  // std::cerr
+#include <memory>    // std::unique_ptr
 #include <optional>  // std::optional
 #include <string>    // std::string
 #include <string_view> // std::string_view
@@ -42,6 +48,11 @@
 namespace yli::core
 {
     class Application;
+}
+
+namespace yli::lisp
+{
+    class CallableExpr;
 }
 
 namespace yli::memory
@@ -101,6 +112,10 @@ namespace yli::ontology
               *this,
               this->registry,
               "console_lisp_functions"),
+          parent_of_console_lisp_special_forms(
+              *this,
+              this->registry,
+              "console_lisp_special_forms"),
           apprentice_of_font_2d(font_2d_master_module, this),
           master_of_input_modes(*this, &this->registry, "input_modes"),
           console_left_x { console_struct.left_x },
@@ -113,7 +128,7 @@ namespace yli::ontology
           temp_input { TextInputType::TEMP_INPUT },
           scrollback_buffer { this->n_columns, this->n_rows },
           console_logic_module {
-              this->new_input, this->temp_input, this->command_history, this->scrollback_buffer, this->n_columns,
+              *this, this->new_input, this->temp_input, this->command_history, this->scrollback_buffer, this->n_columns,
               this->n_rows
           },
           completion_module { *this }
@@ -135,6 +150,76 @@ namespace yli::ontology
     void Console::set_input_mode(InputMode* const input_mode)
     {
         this->master_of_input_modes.set_current_input_mode(input_mode);
+    }
+
+    bool Console::has_callable_expr(const lisp::Token& token) const
+    {
+        const auto lexeme { std::string { token.get_lexeme() } };
+
+        Entity* entity = this->universe.registry.get_entity(lexeme);
+
+        if (entity == nullptr) [[unlikely]]
+        {
+            // No such `Callable`.
+            return false;
+        }
+
+        if (entity->get_parent() != this)
+        {
+            return false;
+        }
+
+        // `Callable` might exist, find out its type.
+
+        if (const auto* const console_lisp_function = dynamic_cast<ConsoleLispFunction*>(entity);
+            console_lisp_function != nullptr) [[likely]]
+        {
+            return true;
+        }
+        if (const auto* const console_lisp_special_form = dynamic_cast<ConsoleLispSpecialForm*>(entity);
+            console_lisp_special_form != nullptr) [[likely]]
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    std::unique_ptr<lisp::CallableExpr> Console::get_callable_expr(const lisp::Token& token)
+    {
+        const auto lexeme { std::string { token.get_lexeme() } };
+
+        Entity* entity = this->universe.registry.get_entity(lexeme);
+
+        if (entity == nullptr) [[unlikely]]
+        {
+            // No such `Callable`.
+            return nullptr;
+        }
+
+        if (entity->get_parent() != this)
+        {
+            return nullptr;
+        }
+
+        // `Callable` might exist, find out its type.
+
+        lisp::Token callable_call = token;
+
+        if (const auto* const console_lisp_function = dynamic_cast<ConsoleLispFunction*>(entity);
+            console_lisp_function != nullptr) [[likely]]
+        {
+            callable_call.set_type(lisp::TokenType::FUNCTION_CALL);
+            return std::make_unique<lisp::FunctionCallExpr>(callable_call);
+        }
+        if (const auto* const console_lisp_special_form = dynamic_cast<ConsoleLispSpecialForm*>(entity);
+            console_lisp_special_form != nullptr) [[likely]]
+        {
+            callable_call.set_type(lisp::TokenType::SET_SPECIAL_FORM_CALL);
+            return std::make_unique<lisp::SetSpecialFormExpr>(callable_call);
+        }
+
+        return nullptr;
     }
 
     void Console::print_text(const std::string_view text)
@@ -242,13 +327,15 @@ namespace yli::ontology
     std::size_t Console::get_number_of_children() const
     {
         return this->parent_of_console_callback_engines.get_number_of_children() +
-               this->parent_of_console_lisp_functions.get_number_of_children();
+               this->parent_of_console_lisp_functions.get_number_of_children() +
+               this->parent_of_console_lisp_special_forms.get_number_of_children();
     }
 
     std::size_t Console::get_number_of_descendants() const
     {
         return ontology::get_number_of_descendants(this->parent_of_console_callback_engines.child_pointer_vector) +
-               ontology::get_number_of_descendants(this->parent_of_console_lisp_functions.child_pointer_vector);
+               ontology::get_number_of_descendants(this->parent_of_console_lisp_functions.child_pointer_vector) +
+               ontology::get_number_of_descendants(this->parent_of_console_lisp_special_forms.child_pointer_vector);
     }
 
     bool Console::enter_console()

@@ -35,6 +35,7 @@ namespace yli::data
 namespace yli::ontology
 {
         class GenericParentModule;
+        class LispContext;
         class Universe;
         class CallbackEngine;
         class CallbackObject;
@@ -45,6 +46,7 @@ namespace yli::ontology
 
 namespace yli::console
 {
+        class Console;
         class TextInput;
         class TextInputHistory;
         class ScrollbackBuffer;
@@ -53,6 +55,7 @@ namespace yli::console
         {
         public:
                 ConsoleLogicModule(
+                        ontology::LispContext& context,
                         TextInput& new_input,
                         TextInput& temp_input,
                         TextInputHistory& text_input_history,
@@ -303,6 +306,7 @@ namespace yli::console
                 std::optional<ConsoleState> switch_to_state(ConsoleState new_state);
 
                 ConsoleState state { INACTIVE_IN_NEW_INPUT };
+                ontology::LispContext& context;
                 TextInput& new_input;
                 TextInput& temp_input;
                 TextInputHistory& text_input_history;

@@ -21,11 +21,19 @@
 
 // Include standard headers
 #include <cstddef>     // std::size_t
+#include <format>      // std::make_format_args, std::vformat
+#include <string>      // std::string
 #include <string_view> // std::string_view
 
 namespace yli::lisp
 {
-    Error::Error(const TextPosition& text_position, ErrorType error_type)
+    Error::Error(const ErrorType error_type)
+        : line { 0 },
+          column { 0 },
+          type { error_type }
+    { }
+
+    Error::Error(const TextPosition& text_position, const ErrorType error_type)
         : filename { text_position.get_filename() },
           line { text_position.get_line() },
           column { text_position.get_column() },
@@ -50,5 +58,19 @@ namespace yli::lisp
     ErrorType Error::get_type() const
     {
         return this->type;
+    }
+
+    std::string Error::get_type_string() const
+    {
+        return this->get_type().get_type_string();
+    }
+
+    std::string Error::get_message() const
+    {
+        const std::string type_string { this->get_type_string() };
+        const auto message_format {
+            std::make_format_args(this->filename, this->line, this->column, type_string)
+        };
+        return std::vformat("{}:{}:{}:{}", message_format);
     }
 }

@@ -21,6 +21,7 @@
 #include "code/ylikuutio/memory/memory_allocator.hpp"
 #include "code/ylikuutio/ontology/console.hpp"
 #include "code/ylikuutio/ontology/console_struct.hpp"
+#include "code/ylikuutio/snippets/special_form_callback_snippets.hpp"
 
 namespace yli::ontology
 {
@@ -64,6 +65,6 @@ TEST(memory_allocator_must_allocate_appropriately, default_memory_allocator_cons
                 application,
                 application.get_universe(),
                 &my_console->parent_of_console_lisp_functions,
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
     ASSERT_NE(console_lisp_function_overload, nullptr);
 }

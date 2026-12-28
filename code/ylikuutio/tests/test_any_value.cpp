@@ -861,22 +861,11 @@ TEST(any_value_must_be_initialized_appropriately, compute_task)
 TEST(any_value_must_be_initialized_appropriately, std_string)
 {
     std::string foo_string = "foo";
-    auto std_string_ref_any_value = yli::data::AnyValue(foo_string);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<std::string>>(std_string_ref_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::string>>(std_string_ref_any_value.data).get(), foo_string);
-    ASSERT_EQ(std::strcmp(std_string_ref_any_value.get_datatype().c_str(), "std::string&"), 0);
-    ASSERT_EQ(std::strcmp(std_string_ref_any_value.get_string().c_str(), "foo"), 0);
-}
-
-TEST(any_value_must_be_initialized_appropriately, const_std_string)
-{
-    const std::string foo_string = "foo";
-    auto const_std_string_ref_any_value = yli::data::AnyValue(foo_string);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<const std::string>>(const_std_string_ref_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<const std::string>>(const_std_string_ref_any_value.data).get(),
-              foo_string);
-    ASSERT_EQ(std::strcmp(const_std_string_ref_any_value.get_datatype().c_str(), "const std::string&"), 0);
-    ASSERT_EQ(std::strcmp(const_std_string_ref_any_value.get_string().c_str(), "foo"), 0);
+    auto std_string_any_value = yli::data::AnyValue(foo_string);
+    ASSERT_TRUE(std::holds_alternative<std::string>(std_string_any_value.data));
+    ASSERT_EQ(std::get<std::string>(std_string_any_value.data), foo_string);
+    ASSERT_EQ(std::strcmp(std_string_any_value.get_datatype().c_str(), "std::string"), 0);
+    ASSERT_EQ(std::strcmp(std_string_any_value.get_string().c_str(), "foo"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_int8_t)
@@ -884,10 +873,10 @@ TEST(any_value_must_be_initialized_appropriately, std_vector_int8_t)
     std::vector<std::int8_t> std_vector_int8_t;
     const auto std_vector_int8_t_any_value = yli::data::AnyValue(std_vector_int8_t);
     ASSERT_TRUE(
-        std::holds_alternative<std::reference_wrapper<std::vector<std::int8_t>>>(std_vector_int8_t_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<std::int8_t>>>(std_vector_int8_t_any_value.data).get(),
+        std::holds_alternative<std::vector<std::int8_t>>(std_vector_int8_t_any_value.data));
+    ASSERT_EQ(std::get<std::vector<std::int8_t>>(std_vector_int8_t_any_value.data),
               std_vector_int8_t);
-    ASSERT_EQ(std::strcmp(std_vector_int8_t_any_value.get_datatype().c_str(), "std::vector<std::int8_t>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_int8_t_any_value.get_datatype().c_str(), "std::vector<std::int8_t>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_uint8_t)
@@ -895,10 +884,10 @@ TEST(any_value_must_be_initialized_appropriately, std_vector_uint8_t)
     std::vector<std::uint8_t> std_vector_uint8_t;
     const auto std_vector_uint8_t_any_value = yli::data::AnyValue(std_vector_uint8_t);
     ASSERT_TRUE(
-        std::holds_alternative<std::reference_wrapper<std::vector<std::uint8_t>>>(std_vector_uint8_t_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<std::uint8_t>>>(std_vector_uint8_t_any_value.data).get(),
+        std::holds_alternative<std::vector<std::uint8_t>>(std_vector_uint8_t_any_value.data));
+    ASSERT_EQ(std::get<std::vector<std::uint8_t>>(std_vector_uint8_t_any_value.data),
               std_vector_uint8_t);
-    ASSERT_EQ(std::strcmp(std_vector_uint8_t_any_value.get_datatype().c_str(), "std::vector<std::uint8_t>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_uint8_t_any_value.get_datatype().c_str(), "std::vector<std::uint8_t>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_int16_t)
@@ -906,10 +895,10 @@ TEST(any_value_must_be_initialized_appropriately, std_vector_int16_t)
     std::vector<std::int16_t> std_vector_int16_t;
     const auto std_vector_int16_t_any_value = yli::data::AnyValue(std_vector_int16_t);
     ASSERT_TRUE(
-        std::holds_alternative<std::reference_wrapper<std::vector<std::int16_t>>>(std_vector_int16_t_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<std::int16_t>>>(std_vector_int16_t_any_value.data).get(),
+        std::holds_alternative<std::vector<std::int16_t>>(std_vector_int16_t_any_value.data));
+    ASSERT_EQ(std::get<std::vector<std::int16_t>>(std_vector_int16_t_any_value.data),
               std_vector_int16_t);
-    ASSERT_EQ(std::strcmp(std_vector_int16_t_any_value.get_datatype().c_str(), "std::vector<std::int16_t>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_int16_t_any_value.get_datatype().c_str(), "std::vector<std::int16_t>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_uint16_t)
@@ -917,10 +906,10 @@ TEST(any_value_must_be_initialized_appropriately, std_vector_uint16_t)
     std::vector<std::uint16_t> std_vector_uint16_t;
     const auto std_vector_uint16_t_any_value = yli::data::AnyValue(std_vector_uint16_t);
     ASSERT_TRUE(
-        std::holds_alternative<std::reference_wrapper<std::vector<std::uint16_t>>>(std_vector_uint16_t_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<std::uint16_t>>>(std_vector_uint16_t_any_value.data).get(),
+        std::holds_alternative<std::vector<std::uint16_t>>(std_vector_uint16_t_any_value.data));
+    ASSERT_EQ(std::get<std::vector<std::uint16_t>>(std_vector_uint16_t_any_value.data),
               std_vector_uint16_t);
-    ASSERT_EQ(std::strcmp(std_vector_uint16_t_any_value.get_datatype().c_str(), "std::vector<std::uint16_t>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_uint16_t_any_value.get_datatype().c_str(), "std::vector<std::uint16_t>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_int32_t)
@@ -928,10 +917,10 @@ TEST(any_value_must_be_initialized_appropriately, std_vector_int32_t)
     std::vector<std::int32_t> std_vector_int32_t;
     const auto std_vector_int32_t_any_value = yli::data::AnyValue(std_vector_int32_t);
     ASSERT_TRUE(
-        std::holds_alternative<std::reference_wrapper<std::vector<std::int32_t>>>(std_vector_int32_t_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<std::int32_t>>>(std_vector_int32_t_any_value.data).get(),
+        std::holds_alternative<std::vector<std::int32_t>>(std_vector_int32_t_any_value.data));
+    ASSERT_EQ(std::get<std::vector<std::int32_t>>(std_vector_int32_t_any_value.data),
               std_vector_int32_t);
-    ASSERT_EQ(std::strcmp(std_vector_int32_t_any_value.get_datatype().c_str(), "std::vector<std::int32_t>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_int32_t_any_value.get_datatype().c_str(), "std::vector<std::int32_t>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_uint32_t)
@@ -939,39 +928,39 @@ TEST(any_value_must_be_initialized_appropriately, std_vector_uint32_t)
     std::vector<std::uint32_t> std_vector_uint32_t;
     const auto std_vector_uint32_t_any_value = yli::data::AnyValue(std_vector_uint32_t);
     ASSERT_TRUE(
-        std::holds_alternative<std::reference_wrapper<std::vector<std::uint32_t>>>(std_vector_uint32_t_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<std::uint32_t>>>(std_vector_uint32_t_any_value.data).get(),
+        std::holds_alternative<std::vector<std::uint32_t>>(std_vector_uint32_t_any_value.data));
+    ASSERT_EQ(std::get<std::vector<std::uint32_t>>(std_vector_uint32_t_any_value.data),
               std_vector_uint32_t);
-    ASSERT_EQ(std::strcmp(std_vector_uint32_t_any_value.get_datatype().c_str(), "std::vector<std::uint32_t>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_uint32_t_any_value.get_datatype().c_str(), "std::vector<std::uint32_t>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, std_vector_float)
 {
     std::vector<float> std_vector_float;
     const auto std_vector_float_any_value = yli::data::AnyValue(std_vector_float);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<std::vector<float>>>(std_vector_float_any_value.data));
-    ASSERT_EQ(std::get<std::reference_wrapper<std::vector<float>>>(std_vector_float_any_value.data).get(),
+    ASSERT_TRUE(std::holds_alternative<std::vector<float>>(std_vector_float_any_value.data));
+    ASSERT_EQ(std::get<std::vector<float>>(std_vector_float_any_value.data),
               std_vector_float);
-    ASSERT_EQ(std::strcmp(std_vector_float_any_value.get_datatype().c_str(), "std::vector<float>&"), 0);
+    ASSERT_EQ(std::strcmp(std_vector_float_any_value.get_datatype().c_str(), "std::vector<float>"), 0);
+}
+
+TEST(any_value_must_be_initialized_appropriately, std_vector_double)
+{
+    std::vector<double> std_vector_double;
+    const auto std_vector_double_any_value = yli::data::AnyValue(std_vector_double);
+    ASSERT_TRUE(std::holds_alternative<std::vector<double>>(std_vector_double_any_value.data));
+    ASSERT_EQ(std::get<std::vector<double>>(std_vector_double_any_value.data),
+              std_vector_double);
+    ASSERT_EQ(std::strcmp(std_vector_double_any_value.get_datatype().c_str(), "std::vector<double>"), 0);
 }
 
 TEST(any_value_must_be_initialized_appropriately, glm_vec3)
 {
     glm::vec3 glm_vec3(1.0f, 2.0f, 3.0f);
     const auto glm_vec3_any_value = yli::data::AnyValue(glm_vec3);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<glm::vec3>>(glm_vec3_any_value.data));
-    ASSERT_EQ(&std::get<std::reference_wrapper<glm::vec3>>(glm_vec3_any_value.data).get(), &glm_vec3);
-    ASSERT_EQ(std::strcmp(glm_vec3_any_value.get_datatype().c_str(), "glm::vec3&"), 0);
-    // TODO: add assertions for `AnyValue::get_string` for `glm::vec3*`!
-}
-
-TEST(any_value_must_be_initialized_appropriately, const_glm_vec3)
-{
-    const glm::vec3 const_glm_vec3(1.0f, 2.0f, 3.0f);
-    const auto const_glm_vec3_any_value = yli::data::AnyValue(const_glm_vec3);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<const glm::vec3>>(const_glm_vec3_any_value.data));
-    ASSERT_EQ(&std::get<std::reference_wrapper<const glm::vec3>>(const_glm_vec3_any_value.data).get(), &const_glm_vec3);
-    ASSERT_EQ(std::strcmp(const_glm_vec3_any_value.get_datatype().c_str(), "const glm::vec3&"), 0);
+    ASSERT_TRUE(std::holds_alternative<glm::vec3>(glm_vec3_any_value.data));
+    ASSERT_EQ(std::get<glm::vec3>(glm_vec3_any_value.data), glm_vec3);
+    ASSERT_EQ(std::strcmp(glm_vec3_any_value.get_datatype().c_str(), "glm::vec3"), 0);
     // TODO: add assertions for `AnyValue::get_string` for `glm::vec3*`!
 }
 
@@ -979,19 +968,9 @@ TEST(any_value_must_be_initialized_appropriately, glm_vec4)
 {
     glm::vec4 glm_vec4(1.0f, 2.0f, 3.0f, 4.0f);
     const auto glm_vec4_any_value = yli::data::AnyValue(glm_vec4);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<glm::vec4>>(glm_vec4_any_value.data));
-    ASSERT_EQ(&std::get<std::reference_wrapper<glm::vec4>>(glm_vec4_any_value.data).get(), &glm_vec4);
-    ASSERT_EQ(std::strcmp(glm_vec4_any_value.get_datatype().c_str(), "glm::vec4&"), 0);
-    // TODO: add assertions for `AnyValue::get_string` for `glm::vec4*`!
-}
-
-TEST(any_value_must_be_initialized_appropriately, const_glm_vec4)
-{
-    const glm::vec4 const_glm_vec4(1.0f, 2.0f, 3.0f, 4.0f);
-    const auto const_glm_vec4_any_value = yli::data::AnyValue(const_glm_vec4);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<const glm::vec4>>(const_glm_vec4_any_value.data));
-    ASSERT_EQ(&std::get<std::reference_wrapper<const glm::vec4>>(const_glm_vec4_any_value.data).get(), &const_glm_vec4);
-    ASSERT_EQ(std::strcmp(const_glm_vec4_any_value.get_datatype().c_str(), "const glm::vec4&"), 0);
+    ASSERT_TRUE(std::holds_alternative<glm::vec4>(glm_vec4_any_value.data));
+    ASSERT_EQ(std::get<glm::vec4>(glm_vec4_any_value.data), glm_vec4);
+    ASSERT_EQ(std::strcmp(glm_vec4_any_value.get_datatype().c_str(), "glm::vec4"), 0);
     // TODO: add assertions for `AnyValue::get_string` for `glm::vec4*`!
 }
 

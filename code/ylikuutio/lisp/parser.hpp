@@ -27,6 +27,11 @@
 // Include standard headers
 #include <memory> // std::unique_ptr
 
+namespace yli::ontology
+{
+    class LispContext;
+}
+
 namespace yli::lisp
 {
     class Expr;
@@ -54,7 +59,7 @@ namespace yli::lisp
         // + quux
 
     public:
-        explicit Parser(const TokenList& token_list);
+        explicit Parser(ontology::LispContext& context, const TokenList& token_list);
 
         [[nodiscard]] const SyntaxTreeList& get_syntax_tree_list() const;
 
@@ -70,6 +75,7 @@ namespace yli::lisp
 
         void add_error(ErrorType error_type, const TextPosition& text_position);
 
+        ontology::LispContext& context;
         const TokenList& token_list;
         SyntaxTreeList syntax_tree_list;
         ErrorLog error_log;

@@ -24,7 +24,9 @@ namespace yli::lisp
     {
         IDENTIFIER,
         LITERAL,
+        CALLABLE,
         FUNCTION_CALL,
+        SET_SPECIAL_FORM,
         DEFUN,
         LAMBDA,
         QUOTE,

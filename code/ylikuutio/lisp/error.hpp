@@ -31,6 +31,8 @@ namespace yli::lisp
     class Error
     {
     public:
+        explicit Error(ErrorType error_type);
+
         Error(const TextPosition& text_position, ErrorType error_type);
 
         [[nodiscard]] std::string_view get_filename() const;
@@ -40,6 +42,10 @@ namespace yli::lisp
         [[nodiscard]] std::size_t get_column() const;
 
         [[nodiscard]] ErrorType get_type() const;
+
+        [[nodiscard]] std::string get_type_string() const;
+
+        [[nodiscard]] std::string get_message() const;
 
     private:
         std::string_view filename;

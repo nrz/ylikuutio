@@ -119,7 +119,7 @@ namespace yli::ontology
         return this->read_callback(*entity_parent);
     }
 
-    void Variable::set(const data::AnyValue& new_value)
+    std::optional<data::AnyValue> Variable::set(const data::AnyValue& new_value)
     {
         Entity* const entity_parent = this->get_parent();
 
@@ -134,9 +134,11 @@ namespace yli::ontology
         {
             this->activate_callback(*entity_parent, *this);
         }
+
+        return new_value;
     }
 
-    void Variable::set(const std::string& new_value)
+    std::optional<data::AnyValue> Variable::set(const std::string& new_value)
     {
         Entity* const entity_parent = this->get_parent();
 
@@ -145,47 +147,17 @@ namespace yli::ontology
             throw std::runtime_error("ERROR: `Variable::set`: `entity_parent` is `nullptr`!");
         }
 
-        this->variable_value.set_new_value(new_value);
+        std::optional<data::AnyValue> maybe_value = this->variable_value.set_new_value(new_value);
 
         if (this->activate_callback != nullptr)
         {
             this->activate_callback(*entity_parent, *this);
         }
+
+        return maybe_value;
     }
 
     // Public callbacks.
-
-    std::optional<data::AnyValue> Variable::set_variable_const_std_string(
-        Variable& variable,
-        const std::string& new_value)
-    {
-        // Usage:
-        // to set variable: set2 <variable-name> <variable-value>
-
-        // Set a new value and call activate callback if there is such.
-        variable.set(new_value);
-        return std::nullopt;
-    }
-
-    std::optional<data::AnyValue> Variable::set_variable_variable(
-        Variable& dest_variable,
-        const Universe&, // A context is needed so that correct `Variable` is bound to the function call.
-        const Variable& src_variable)
-    {
-        // Usage:
-        // to set variable: set <dest-variable-name> <src-variable-name>
-
-        // Set a new value and call activate callback if there is such.
-
-        std::optional<data::AnyValue> any_value = src_variable.get();
-
-        if (any_value)
-        {
-            dest_variable.set(*any_value);
-        }
-
-        return std::nullopt;
-    }
 
     std::optional<data::AnyValue> Variable::print_value1(
         Console& console,

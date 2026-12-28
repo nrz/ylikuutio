@@ -18,8 +18,11 @@
 #ifndef YLIKUUTIO_SNIPPETS_LISP_FUNCTION_OVERLOAD_CREATION_SNIPPETS_HPP_INCLUDED
 #define YLIKUUTIO_SNIPPETS_LISP_FUNCTION_OVERLOAD_CREATION_SNIPPETS_HPP_INCLUDED
 
+#include "arithmetic_callback_snippets.hpp"
 #include "console_callback_snippets.hpp"
+#include "special_form_callback_snippets.hpp"
 #include "code/ylikuutio/console/console_logic_module.hpp"
+#include "code/ylikuutio/lisp/special_form_type.hpp"
 
 // `yli::ontology` files included in the canonical order.
 #include "code/ylikuutio/ontology/entity.hpp"
@@ -41,6 +44,35 @@
 namespace yli::snippets
 {
     template<typename EntityFactoryType>
+    void create_console_set_special_form_overloads(EntityFactoryType& entity_factory,
+                                                   ontology::Console& console)
+    {
+        entity_factory.create_console_lisp_special_form_overload(lisp::SpecialFormType::SET,
+                                                                 "set!",
+                                                                 ontology::Request(&console),
+                                                                 &set_variable_const_std_string);
+        entity_factory.create_console_lisp_special_form_overload(lisp::SpecialFormType::SET,
+                                                                 "set!",
+                                                                 ontology::Request(&console),
+                                                                 &set_variable_variable);
+    }
+
+    template<typename EntityFactoryType>
+    void create_console_lisp_function_overloads_for_arithmetic_callbacks(EntityFactoryType& entity_factory,
+                                                                         ontology::Console& console)
+    {
+        // Arithmetic callbacks.
+        entity_factory.create_console_lisp_function_overload("+", ontology::Request(&console),
+                                                             &add_2_doubles);
+        entity_factory.create_console_lisp_function_overload("-", ontology::Request(&console),
+                                                             &subtract_2_doubles);
+        entity_factory.create_console_lisp_function_overload("*", ontology::Request(&console),
+                                                             &multiply_2_doubles);
+        entity_factory.create_console_lisp_function_overload("/", ontology::Request(&console),
+                                                             &divide_2_doubles);
+    }
+
+    template<typename EntityFactoryType>
     void create_console_lisp_function_overloads_for_variable_callbacks(EntityFactoryType& entity_factory,
                                                                        ontology::Console& console)
     {
@@ -51,10 +83,6 @@ namespace yli::snippets
                                                              &ontology::Entity::print_variables1);
         entity_factory.create_console_lisp_function_overload("create-variable!", ontology::Request(&console),
                                                              &ontology::Entity::create_variable_with_parent_name_type_value);
-        entity_factory.create_console_lisp_function_overload("set!", ontology::Request(&console),
-                                                             &ontology::Variable::set_variable_const_std_string);
-        entity_factory.create_console_lisp_function_overload("copy!", ontology::Request(&console),
-                                                             &ontology::Variable::set_variable_variable);
         entity_factory.create_console_lisp_function_overload("print!", ontology::Request(&console),
                                                              &ontology::Variable::print_value1);
     }
@@ -212,6 +240,8 @@ namespace yli::snippets
     void create_all_console_lisp_function_builtin_overloads(EntityFactoryType& entity_factory,
                                                             ontology::Console& console)
     {
+        create_console_set_special_form_overloads<EntityFactoryType>(entity_factory, console);
+        create_console_lisp_function_overloads_for_arithmetic_callbacks<EntityFactoryType>(entity_factory, console);
         create_console_lisp_function_overloads_for_variable_callbacks<EntityFactoryType>(entity_factory, console);
         create_console_lisp_function_overloads_for_object_callbacks<EntityFactoryType>(entity_factory, console);
         create_console_lisp_function_overloads_for_holobiont_callbacks<EntityFactoryType>(entity_factory, console);

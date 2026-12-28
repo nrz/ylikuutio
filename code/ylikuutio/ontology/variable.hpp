@@ -97,21 +97,11 @@ namespace yli::ontology
 
         std::optional<data::AnyValue> get() const;
 
-        void set(const data::AnyValue& new_value);
+        std::optional<data::AnyValue> set(const data::AnyValue& new_value);
 
-        void set(const std::string& new_value);
+        std::optional<data::AnyValue> set(const std::string& new_value);
 
         // Public callbacks.
-
-        static std::optional<data::AnyValue> set_variable_const_std_string(
-            Variable& variable,
-            const std::string& new_value);
-
-        static std::optional<data::AnyValue> set_variable_variable(
-            Variable& dest_variable,
-            const Universe&,
-            // A context is needed so that correct `Variable` is bound to the function call.
-            const Variable& src_variable);
 
         static std::optional<data::AnyValue> print_value1(
             Console& console,

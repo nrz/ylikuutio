@@ -34,6 +34,7 @@
 // Include standard headers
 #include <cstddef>  // std::size_t
 #include <cstdint>  // std::uint32_t
+#include <memory>   // std::unique_ptr
 #include <optional> // std::optional
 #include <queue>    // std::queue
 #include <string>   // std::string
@@ -65,6 +66,12 @@ namespace yli::core
     class Application;
 }
 
+namespace yli::lisp
+{
+    class Token;
+    class CallableExpr;
+}
+
 namespace yli::hierarchy
 {
     template<typename T1>
@@ -91,6 +98,7 @@ namespace yli::ontology
     class Scene;
     class Font2d;
     class ConsoleLispFunction;
+    class ConsoleLispSpecialForm;
     class InputMode;
     class ConsoleCallbackEngine;
     struct ConsoleStruct;
@@ -123,7 +131,11 @@ namespace yli::ontology
 
         void set_input_mode(InputMode* input_mode);
 
-        void print_text(std::string_view text);
+        bool has_callable_expr(const lisp::Token& token) const override;
+
+        std::unique_ptr<lisp::CallableExpr> get_callable_expr(const lisp::Token& token) override;
+
+        void print_text(std::string_view text) override;
 
         void print_help();
 
@@ -147,6 +159,7 @@ namespace yli::ontology
         ChildModule child_of_universe;
         GenericParentModule parent_of_console_callback_engines;
         GenericParentModule parent_of_console_lisp_functions;
+        GenericParentModule parent_of_console_lisp_special_forms;
         ApprenticeModule apprentice_of_font_2d;
         MasterOfInputModesModule master_of_input_modes;
 
@@ -219,6 +232,12 @@ namespace yli::ontology
     inline GenericParentModule* Console::get_generic_parent_module<ConsoleLispFunction>()
     {
         return &this->parent_of_console_lisp_functions;
+    }
+
+    template<>
+    inline GenericParentModule* Console::get_generic_parent_module<ConsoleLispSpecialForm>()
+    {
+        return &this->parent_of_console_lisp_special_forms;
     }
 
     template<>

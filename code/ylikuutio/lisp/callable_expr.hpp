@@ -15,17 +15,19 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#ifndef YLIKUUTIO_LISP_LEGACY_PARSER_HPP_INCLUDED
-#define YLIKUUTIO_LISP_LEGACY_PARSER_HPP_INCLUDED
+#ifndef YLIKUUTIO_LISP_CALLABLE_EXPR_HPP_INCLUDED
+#define YLIKUUTIO_LISP_CALLABLE_EXPR_HPP_INCLUDED
 
-// Include standard headers
-#include <string>  // std::string
-#include <vector>  // std::vector
+#include "expr.hpp"
+#include "expr_type.hpp"
 
 namespace yli::lisp
 {
-    bool legacy_parse(const std::string& input_string, std::string& command,
-                      std::vector<std::string>& parameter_vector);
+    class CallableExpr : public Expr
+    {
+    public:
+        explicit CallableExpr(const Token& token, ExprType expr_type);
+    };
 }
 
 #endif

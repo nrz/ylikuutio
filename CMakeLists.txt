@@ -558,17 +558,22 @@ add_library(ylikuutio STATIC
         # lisp, in alphabetical order.
         code/ylikuutio/lisp/bool_expr.cpp
         code/ylikuutio/lisp/bool_expr.hpp
+        code/ylikuutio/lisp/callable_expr.cpp
+        code/ylikuutio/lisp/callable_expr.hpp
         code/ylikuutio/lisp/defun_expr.cpp
         code/ylikuutio/lisp/defun_expr.hpp
         code/ylikuutio/lisp/error.cpp
         code/ylikuutio/lisp/error.hpp
         code/ylikuutio/lisp/error_log.cpp
         code/ylikuutio/lisp/error_log.hpp
+        code/ylikuutio/lisp/error_type.cpp
         code/ylikuutio/lisp/error_type.hpp
         code/ylikuutio/lisp/expr.cpp
         code/ylikuutio/lisp/expr.hpp
         code/ylikuutio/lisp/expr_type.hpp
         code/ylikuutio/lisp/expr_visitor.hpp
+        code/ylikuutio/lisp/evaluator.cpp
+        code/ylikuutio/lisp/evaluator.hpp
         code/ylikuutio/lisp/floating_point_expr.cpp
         code/ylikuutio/lisp/floating_point_expr.hpp
         code/ylikuutio/lisp/function_arg_extractor.hpp
@@ -580,10 +585,8 @@ add_library(ylikuutio STATIC
         code/ylikuutio/lisp/identifier_expr.hpp
         code/ylikuutio/lisp/lambda_expr.cpp
         code/ylikuutio/lisp/lambda_expr.hpp
-        code/ylikuutio/lisp/legacy_executor.cpp
-        code/ylikuutio/lisp/legacy_executor.hpp
-        code/ylikuutio/lisp/legacy_parser.cpp
-        code/ylikuutio/lisp/legacy_parser.hpp
+        code/ylikuutio/lisp/lisp_exception.cpp
+        code/ylikuutio/lisp/lisp_exception.hpp
         code/ylikuutio/lisp/lisp_templates.hpp
         code/ylikuutio/lisp/literal_expr.cpp
         code/ylikuutio/lisp/literal_expr.hpp
@@ -599,6 +602,8 @@ add_library(ylikuutio STATIC
         code/ylikuutio/lisp/quote_expr.hpp
         code/ylikuutio/lisp/scanner.cpp
         code/ylikuutio/lisp/scanner.hpp
+        code/ylikuutio/lisp/set_special_form_expr.cpp
+        code/ylikuutio/lisp/set_special_form_expr.hpp
         code/ylikuutio/lisp/signed_integer_expr.cpp
         code/ylikuutio/lisp/signed_integer_expr.hpp
         code/ylikuutio/lisp/string_expr.cpp
@@ -718,11 +723,15 @@ add_library(ylikuutio STATIC
         code/ylikuutio/ontology/abstract_capability.hpp
         code/ylikuutio/ontology/abstract_console_lisp_function_overload.cpp
         code/ylikuutio/ontology/abstract_console_lisp_function_overload.hpp
+        code/ylikuutio/ontology/abstract_console_lisp_special_form_overload.cpp
+        code/ylikuutio/ontology/abstract_console_lisp_special_form_overload.hpp
         code/ylikuutio/ontology/abstract_entity_factory.hpp
         code/ylikuutio/ontology/abstract_movable.cpp
         code/ylikuutio/ontology/abstract_movable.hpp
         code/ylikuutio/ontology/abstract_lisp_function_overload.cpp
         code/ylikuutio/ontology/abstract_lisp_function_overload.hpp
+        code/ylikuutio/ontology/abstract_lisp_special_form_overload.cpp
+        code/ylikuutio/ontology/abstract_lisp_special_form_overload.hpp
         code/ylikuutio/ontology/activate_callback.hpp
         code/ylikuutio/ontology/apprentice_iterator.hpp
         code/ylikuutio/ontology/apprentice_module.cpp
@@ -771,6 +780,10 @@ add_library(ylikuutio STATIC
         code/ylikuutio/ontology/console_lisp_function.hpp
         code/ylikuutio/ontology/console_lisp_function_overload.hpp
         code/ylikuutio/ontology/console_lisp_function_struct.hpp
+        code/ylikuutio/ontology/console_lisp_special_form.cpp
+        code/ylikuutio/ontology/console_lisp_special_form.hpp
+        code/ylikuutio/ontology/console_lisp_special_form_overload.hpp
+        code/ylikuutio/ontology/console_lisp_special_form_struct.hpp
         code/ylikuutio/ontology/console_printing.cpp
         code/ylikuutio/ontology/console_printing.hpp
         code/ylikuutio/ontology/console_struct.hpp
@@ -834,6 +847,9 @@ add_library(ylikuutio STATIC
         code/ylikuutio/ontology/lisp_function.cpp
         code/ylikuutio/ontology/lisp_function.hpp
         code/ylikuutio/ontology/lisp_function_struct.hpp
+        code/ylikuutio/ontology/lisp_special_form.cpp
+        code/ylikuutio/ontology/lisp_special_form.hpp
+        code/ylikuutio/ontology/lisp_special_form_struct.hpp
         code/ylikuutio/ontology/locomotion_environment.hpp
         code/ylikuutio/ontology/locomotion_module.cpp
         code/ylikuutio/ontology/locomotion_module.hpp
@@ -997,6 +1013,8 @@ add_library(snippets STATIC
         # snippets, in alphabetical order
         code/ylikuutio/snippets/action_mode_keyboard_callback_creation_snippets.cpp
         code/ylikuutio/snippets/action_mode_keyboard_callback_creation_snippets.hpp
+        code/ylikuutio/snippets/arithmetic_callback_snippets.cpp
+        code/ylikuutio/snippets/arithmetic_callback_snippets.hpp
         code/ylikuutio/snippets/background_color_snippets.cpp
         code/ylikuutio/snippets/background_color_snippets.hpp
         code/ylikuutio/snippets/callback_snippets.cpp
@@ -1018,6 +1036,8 @@ add_library(snippets STATIC
         code/ylikuutio/snippets/movable_controller_snippets.hpp
         code/ylikuutio/snippets/movement_snippets.cpp
         code/ylikuutio/snippets/movement_snippets.hpp
+        code/ylikuutio/snippets/special_form_callback_snippets.cpp
+        code/ylikuutio/snippets/special_form_callback_snippets.hpp
         code/ylikuutio/snippets/wireframe_snippets.cpp
         code/ylikuutio/snippets/wireframe_snippets.hpp
 
@@ -1272,6 +1292,7 @@ if (DO_UNIT_TESTS_WITH_GOOGLE_TEST)
             code/ylikuutio/tests/test_line_line_intersection.cpp
             code/ylikuutio/tests/test_line_segment_line_segment_intersection.cpp
             code/ylikuutio/tests/test_linear_algebra.cpp
+            code/ylikuutio/tests/test_lisp.cpp
             code/ylikuutio/tests/test_material.cpp
             code/ylikuutio/tests/test_material_struct.cpp
             code/ylikuutio/tests/test_memory_allocator.cpp
@@ -1340,6 +1361,7 @@ if (DO_UNIT_TESTS_WITH_GOOGLE_TEST)
             code/hirvi/tests/test_console_lisp_function_overload.cpp
             code/hirvi/tests/test_elk.cpp
             code/hirvi/tests/test_ecosystem.cpp
+            code/hirvi/tests/test_lisp.cpp
             code/hirvi/tests/test_material.cpp
             code/hirvi/tests/test_memory.cpp
             code/hirvi/tests/test_movable_controller.cpp

@@ -92,7 +92,7 @@ namespace yli::lisp
             if (!maybe_codepoint.has_value())
             {
                 // Scanning failed. End scanning now.
-                this->add_error(ErrorType::INVALID_UNICODE);
+                this->add_error(ErrorType { ErrorType::Value::INVALID_UNICODE });
                 return std::nullopt;
             }
 
@@ -166,7 +166,7 @@ namespace yli::lisp
 
                         if (!maybe_codepoint.has_value()) [[unlikely]]
                         {
-                            this->add_error(ErrorType::INVALID_UNICODE);
+                            this->add_error(ErrorType { ErrorType::Value::INVALID_UNICODE });
                             break;
                         }
 
@@ -207,7 +207,7 @@ namespace yli::lisp
                     if (codepoint < 0x20) [[unlikely]]
                     {
                         // Codepoints below 0x20 (32) except the ones already processed are invalid in YliLisp.
-                        this->add_error(ErrorType::INVALID_CODEPOINT);
+                        this->add_error(ErrorType { ErrorType::Value::INVALID_CODEPOINT });
                         this->text_position.next(codepoint);
                         return std::nullopt;
                     }
@@ -248,9 +248,9 @@ namespace yli::lisp
         return std::nullopt;
     }
 
-    void Scanner::add_error(ErrorType error_type)
+    void Scanner::add_error(const ErrorType& error_type)
     {
-        this->error_log.add_error(this->text_position, error_type);
+        this->error_log.add_error(Error { this->text_position, error_type });
     }
 
     bool Scanner::get_is_digit_or_dot_or_minus() const

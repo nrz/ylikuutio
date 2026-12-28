@@ -18,21 +18,26 @@
 #ifndef YLIKUUTIO_LISP_FUNCTION_CALL_EXPR_HPP_INCLUDED
 #define YLIKUUTIO_LISP_FUNCTION_CALL_EXPR_HPP_INCLUDED
 
-#include "expr.hpp"
+#include "callable_expr.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
+
+namespace yli::ontology
+{
+    class LispContext;
+}
 
 namespace yli::lisp
 {
     class ExprVisitor;
 
-    class FunctionCallExpr final : public Expr
+    class FunctionCallExpr final : public CallableExpr
     {
     public:
         explicit FunctionCallExpr(const Token& token);
 
-        void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
 
-        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
     };
 }
 

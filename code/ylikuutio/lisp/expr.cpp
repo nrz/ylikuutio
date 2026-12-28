@@ -21,6 +21,7 @@
 // Include standard headers
 #include <memory>    // std::make_unique, std::unique_ptr
 #include <utility>   // std::move
+#include <vector>    // std::vector
 
 namespace yli::lisp
 {
@@ -70,5 +71,10 @@ namespace yli::lisp
     void Expr::emplace_back(std::unique_ptr<Expr> expr)
     {
         this->children.emplace_back(std::move(expr));
+    }
+
+    const std::vector<std::unique_ptr<Expr>>& Expr::get_children() const
+    {
+        return this->children;
     }
 }

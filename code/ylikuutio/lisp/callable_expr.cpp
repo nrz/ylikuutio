@@ -15,27 +15,15 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#ifndef YLIKUUTIO_LISP_LEGACY_EXECUTOR_HPP_INCLUDED
-#define YLIKUUTIO_LISP_LEGACY_EXECUTOR_HPP_INCLUDED
-
-#include "code/ylikuutio/data/any_value.hpp"
-
-// Include standard headers
-#include <optional> // std::optional
-#include <string>   // std::string
-#include <vector>   // std::vector
-
-namespace yli::ontology
-{
-    class Console;
-}
+#include "callable_expr.hpp"
+#include "expr.hpp"
+#include "expr_type.hpp"
 
 namespace yli::lisp
 {
-    std::optional<data::AnyValue> legacy_execute(
-        const ontology::Console& console,
-        const std::string& command,
-        const std::vector<std::string>& parameter_vector);
-}
+    class Token;
 
-#endif
+    CallableExpr::CallableExpr(const Token& token, const ExprType expr_type)
+        : Expr(token, expr_type)
+    { }
+}

@@ -30,6 +30,11 @@ namespace yli::core
     class Application;
 }
 
+namespace yli::lisp
+{
+    class ErrorLog;
+}
+
 namespace yli::memory
 {
     struct AllocationData;
@@ -50,7 +55,7 @@ namespace yli::ontology
 
         ~AbstractLispFunctionOverload() override = default;
 
-        virtual Result execute(const std::vector<std::string>& parameter_vector) = 0;
+        virtual Result execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) = 0;
     };
 }
 

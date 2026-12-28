@@ -1161,7 +1161,9 @@ TEST(scanning_must_fail_appropriately, missing_closing_double_quote)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 1u);
-    ASSERT_EQ(error.get_type(), ErrorType::CLOSING_DOUBLE_QUOTE_MISSING);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::CLOSING_DOUBLE_QUOTE_MISSING });
+    ASSERT_EQ(error.get_type_string(), "closing double quote missing");
+    ASSERT_EQ(error.get_message(), ":1:1:closing double quote missing");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                 // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (double_quote_string.size() + 1)); // Past end here.
@@ -1180,7 +1182,9 @@ TEST(scanning_must_fail_appropriately, missing_closing_double_quote_with_space)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 1u);
-    ASSERT_EQ(error.get_type(), ErrorType::CLOSING_DOUBLE_QUOTE_MISSING);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::CLOSING_DOUBLE_QUOTE_MISSING });
+    ASSERT_EQ(error.get_type_string(), "closing double quote missing");
+    ASSERT_EQ(error.get_message(), ":1:1:closing double quote missing");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                            // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (double_quote_with_space_string.size() + 1)); // Past end here.
@@ -1199,7 +1203,9 @@ TEST(scanning_must_fail_appropriately, space_missing_closing_double_quote)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 2u);
-    ASSERT_EQ(error.get_type(), ErrorType::CLOSING_DOUBLE_QUOTE_MISSING);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::CLOSING_DOUBLE_QUOTE_MISSING });
+    ASSERT_EQ(error.get_type_string(), "closing double quote missing");
+    ASSERT_EQ(error.get_message(), ":1:2:closing double quote missing");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                       // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (space_double_quote_string.size() + 1)); // Past end here.
@@ -1218,7 +1224,9 @@ TEST(scanning_must_fail_appropriately, audible_bell)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 1u);
-    ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+    ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+    ASSERT_EQ(error.get_message(), ":1:1:invalid codepoint");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                 // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (audible_bell_string.size() + 1)); // Past end here.
@@ -1239,21 +1247,27 @@ TEST(scanning_must_fail_appropriately, audible_bell_three_times)
         ASSERT_EQ(error.get_filename(), "");
         ASSERT_EQ(error.get_line(), 1u);
         ASSERT_EQ(error.get_column(), 1u);
-        ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+        ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+        ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+        ASSERT_EQ(error.get_message(), ":1:1:invalid codepoint");
     }
     {
         const Error& error = error_log.at(1);
         ASSERT_EQ(error.get_filename(), "");
         ASSERT_EQ(error.get_line(), 1u);
         ASSERT_EQ(error.get_column(), 2u);
-        ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+        ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+        ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+        ASSERT_EQ(error.get_message(), ":1:2:invalid codepoint");
     }
     {
         const Error& error = error_log.at(2);
         ASSERT_EQ(error.get_filename(), "");
         ASSERT_EQ(error.get_line(), 1u);
         ASSERT_EQ(error.get_column(), 3u);
-        ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+        ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+        ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+        ASSERT_EQ(error.get_message(), ":1:3:invalid codepoint");
     }
 
     const TextPosition& text_position = scanner.get_text_position();
@@ -1282,7 +1296,9 @@ TEST(scanning_must_fail_appropriately, audible_bell_and_a_identifier)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 1u);
-    ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+    ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+    ASSERT_EQ(error.get_message(), ":1:1:invalid codepoint");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                       // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (audible_bell_and_a_string.size() + 1)); // Past end here.
@@ -1309,7 +1325,9 @@ TEST(scanning_must_fail_appropriately, audible_bell_and_foo_identifier)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 1u);
-    ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+    ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+    ASSERT_EQ(error.get_message(), ":1:1:invalid codepoint");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                         // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (audible_bell_and_foo_string.size() + 1)); // Past end here.
@@ -1336,7 +1354,9 @@ TEST(scanning_must_fail_appropriately, foo_identifier_and_audible_bell)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 4u);
-    ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+    ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+    ASSERT_EQ(error.get_message(), ":1:4:invalid codepoint");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                                    // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (foo_identifier_and_audible_bell_string.size() + 1)); // Past end here.
@@ -1362,7 +1382,9 @@ TEST(string_must_be_scanned_appropriately, audible_bell_string_literal)
     ASSERT_EQ(error.get_filename(), "");
     ASSERT_EQ(error.get_line(), 1u);
     ASSERT_EQ(error.get_column(), 2u);
-    ASSERT_EQ(error.get_type(), ErrorType::INVALID_CODEPOINT);
+    ASSERT_EQ(error.get_type(), ErrorType { ErrorType::Value::INVALID_CODEPOINT });
+    ASSERT_EQ(error.get_type_string(), "invalid codepoint");
+    ASSERT_EQ(error.get_message(), ":1:2:invalid codepoint");
     const TextPosition& text_position = scanner.get_text_position();
     ASSERT_EQ(text_position.get_line(), 1u);                                  // Line indices start from 1 and we have not changed line.
     ASSERT_EQ(text_position.get_column(), (audible_bell_string.size() + 1)); // Past end here.

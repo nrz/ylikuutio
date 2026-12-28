@@ -27,6 +27,7 @@
 #include "code/ylikuutio/ontology/movable_variable_read.hpp"
 #include "code/ylikuutio/ontology/variable_struct.hpp"
 #include "code/ylikuutio/ontology/console_struct.hpp"
+#include "code/ylikuutio/snippets/special_form_callback_snippets.hpp"
 
 // Include standard headers
 #include <string> // std::string
@@ -81,7 +82,7 @@ TEST(set_console_lisp_function_overload_must_function_appropriately, set)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     ASSERT_NE(console_lisp_function_overload, nullptr);
 }
@@ -103,7 +104,7 @@ TEST(set_must_set_global_x, set_x)
             create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -124,7 +125,8 @@ TEST(set_must_set_global_x, set_x)
     }
 
     {
-        console_lisp_function_overload->execute({ "x", "123" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "x", "123" }, error_log);
         const float x = universe.get_x();
         ASSERT_EQ(x, 123.0f);
     }
@@ -146,7 +148,7 @@ TEST(set_must_set_global_y, set_y)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -167,7 +169,8 @@ TEST(set_must_set_global_y, set_y)
     }
 
     {
-        console_lisp_function_overload->execute({ "y", "123" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "y", "123" }, error_log);
         const float y = universe.get_y();
         ASSERT_EQ(y, 123.0f);
     }
@@ -189,7 +192,7 @@ TEST(set_must_set_global_z, set_z)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -210,7 +213,8 @@ TEST(set_must_set_global_z, set_z)
     }
 
     {
-        console_lisp_function_overload->execute({ "z", "123" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "z", "123" }, error_log);
         const float z = universe.get_z();
         ASSERT_EQ(z, 123.0f);
     }
@@ -232,7 +236,7 @@ TEST(set_must_set_global_roll, set_roll)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -252,7 +256,8 @@ TEST(set_must_set_global_roll, set_roll)
     }
 
     {
-        console_lisp_function_overload->execute({ "roll", "1.25" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "roll", "1.25" }, error_log);
         const float roll = universe.get_roll();
         ASSERT_EQ(roll, 1.25f);
     }
@@ -274,7 +279,7 @@ TEST(set_must_set_global_yaw, set_yaw)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -294,7 +299,8 @@ TEST(set_must_set_global_yaw, set_yaw)
     }
 
     {
-        console_lisp_function_overload->execute({ "yaw", "1.25" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "yaw", "1.25" }, error_log);
         const float yaw = universe.get_yaw();
         ASSERT_EQ(yaw, 1.25f);
     }
@@ -316,7 +322,7 @@ TEST(set_must_set_global_pitch, set_pitch)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -336,7 +342,8 @@ TEST(set_must_set_global_pitch, set_pitch)
     }
 
     {
-        console_lisp_function_overload->execute({ "pitch", "1.25" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "pitch", "1.25" }, error_log);
         const float pitch = universe.get_pitch();
         ASSERT_EQ(pitch, 1.25f);
     }
@@ -358,7 +365,7 @@ TEST(set_must_set_global_azimuth, set_azimuth)
             hirvi_application.get_entity_factory().create_console_lisp_function_overload(
                 console_lisp_function_name,
                 yli::ontology::Request(my_console),
-                &yli::ontology::Variable::set_variable_const_std_string);
+                &yli::snippets::set_variable_const_std_string);
 
     yli::ontology::SceneStruct scene_struct;
     // Creating a `Scene` creates a default `Camera` and makes it the currently active `Camera`.
@@ -373,12 +380,14 @@ TEST(set_must_set_global_azimuth, set_azimuth)
     universe.create_variable(azimuth_variable_struct, yli::data::AnyValue(azimuth));
 
     {
-        console_lisp_function_overload->execute({ "azimuth", "0.00" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "azimuth", "0.00" }, error_log);
         ASSERT_EQ(azimuth, 0.0f);
     }
 
     {
-        console_lisp_function_overload->execute({ "azimuth", "2.50" });
+        yli::lisp::ErrorLog error_log;
+        console_lisp_function_overload->execute({ "azimuth", "2.50" }, error_log);
         const float azimuth = universe.get_azimuth();
         ASSERT_EQ(azimuth, 2.50f);
     }

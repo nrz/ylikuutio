@@ -35,6 +35,11 @@ namespace yli::core
     class Application;
 }
 
+namespace yli::lisp
+{
+    class ErrorLog;
+}
+
 namespace yli::memory
 {
     template<typename T1, std::size_t DataSize>
@@ -78,7 +83,7 @@ namespace yli::ontology
 
         Scene* get_scene() const override;
 
-        std::optional<data::AnyValue> execute(const std::vector<std::string>& parameter_vector) const;
+        std::optional<data::AnyValue> execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) const;
 
         template<typename T1, std::size_t DataSize>
         friend class memory::MemoryAllocator;

@@ -43,7 +43,9 @@ namespace yli::lisp
 
             if (!maybe_codepoint.has_value()) [[unlikely]]
             {
-                error_log.add_error(text_position, ErrorType::INVALID_UNICODE);
+                error_log.add_error(Error {
+                    text_position, ErrorType { ErrorType::Value::INVALID_UNICODE }
+                });
                 return std::nullopt;
             }
 
@@ -83,7 +85,9 @@ namespace yli::lisp
                     maybe_uint64_t.value());
             }
 
-            error_log.add_error(start_position, ErrorType::INVALID_UNSIGNED_INTEGER_LITERAL);
+            error_log.add_error(Error {
+                text_position, ErrorType { ErrorType::Value::INVALID_UNSIGNED_INTEGER_LITERAL }
+            });
             return std::nullopt;
         }
         else if (const bool is_int64_t_string = string::check_if_signed_integer_string(
@@ -103,7 +107,9 @@ namespace yli::lisp
                     maybe_int64_t.value());
             }
 
-            error_log.add_error(start_position, ErrorType::INVALID_SIGNED_INTEGER_LITERAL);
+            error_log.add_error(Error {
+                text_position, ErrorType { ErrorType::Value::INVALID_SIGNED_INTEGER_LITERAL }
+            });
             return std::nullopt;
         }
         else if (const bool is_double_string = string::check_if_double_string(
@@ -123,11 +129,15 @@ namespace yli::lisp
                     maybe_double.value());
             }
 
-            error_log.add_error(start_position, ErrorType::INVALID_FLOATING_POINT_LITERAL);
+            error_log.add_error(Error {
+                text_position, ErrorType { ErrorType::Value::INVALID_FLOATING_POINT_LITERAL }
+            });
             return std::nullopt;
         }
 
-        error_log.add_error(start_position, ErrorType::INVALID_NUMBER_LITERAL);
+        error_log.add_error(Error {
+            text_position, ErrorType { ErrorType::Value::INVALID_NUMBER_LITERAL }
+        });
         return std::nullopt;
     }
 }

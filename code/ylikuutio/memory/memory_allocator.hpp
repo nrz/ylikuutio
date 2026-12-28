@@ -23,6 +23,7 @@
 #include "handle.hpp"
 #include "code/ylikuutio/data/queue.hpp"
 #include "code/ylikuutio/ontology/console_lisp_function_overload.hpp"
+#include "code/ylikuutio/ontology/console_lisp_special_form_overload.hpp"
 
 // Include standard headers
 #include <array>      // std::array
@@ -292,6 +293,109 @@ namespace yli::memory
     private:
         const int datatype;
         std::array<ontology::AbstractConsoleLispFunctionOverload*, DataSize> instances {};
+        data::Queue<DataSize> free_slot_id_queue {};
+        std::size_t number_of_instances { 0 };
+    };
+
+    template<std::size_t DataSize>
+    class MemoryAllocator<ontology::AbstractConsoleLispSpecialFormOverload, DataSize> : public AbstractMemoryAllocator
+    {
+    public:
+        explicit MemoryAllocator(const int datatype)
+            : datatype { datatype }
+        { }
+
+        ~MemoryAllocator() override
+        {
+            for (auto it = this->instances.begin(); it != this->instances.end(); ++it)
+            {
+                if (*it != nullptr)
+                {
+                    delete *it;
+                    --this->number_of_instances;
+                    *it = nullptr;
+                }
+            }
+        }
+
+        MemoryAllocator(const MemoryAllocator&) = delete; // Delete copy constructor.
+        MemoryAllocator& operator=(const MemoryAllocator&) = delete; // Delete copy assignment.
+
+        template<typename... Args>
+        ontology::AbstractConsoleLispSpecialFormOverload* build_in(Args&&... args)
+        {
+            std::uint32_t slot_i {};
+
+            if (this->free_slot_id_queue.empty())
+            {
+                // Queue is empty.
+                // Use the current number of instances as the index.
+                slot_i = static_cast<std::uint32_t>(this->free_slot_id_queue.size());
+            }
+            else
+            {
+                // Queue is not empty.
+                // Pop a free index from queue.
+                slot_i = this->free_slot_id_queue.pop();
+            }
+
+            const Handle handle { static_cast<std::uint32_t>(datatype), slot_i };
+            ontology::AbstractConsoleLispSpecialFormOverload* special_form_overload =
+                    new ontology::ConsoleLispSpecialFormOverload(
+                        std::move(AllocationData { *this, handle }),
+                        std::forward<Args>(args)...);
+            ++this->number_of_instances;
+            return special_form_overload;
+        }
+
+        [[nodiscard]] std::size_t get_datatype() const override
+        {
+            return this->datatype;
+        }
+
+        [[nodiscard]] std::size_t get_number_of_instances() const override
+        {
+            return this->number_of_instances;
+        }
+
+        void destroy(const AllocationData& allocation_data) noexcept override
+        {
+            if (const std::uint32_t slot_i = allocation_data.handle.get_slot_i();
+                this->instances.at(slot_i) != nullptr) [[likely]]
+            {
+                delete this->instances.at(slot_i);
+                this->instances.at(slot_i) = nullptr;
+                this->free_slot_id_queue.push(slot_i);
+                --this->number_of_instances;
+            }
+        }
+
+        void mark_destroyed(const Handle& handle) override
+        {
+            const std::uint32_t slot_i { handle.get_slot_i() };
+
+            if (slot_i == std::numeric_limits<std::uint32_t>::max()) [[unlikely]]
+            {
+                std::cerr << "ERROR: `MemoryAllocator::mark_destroyed`: `slot_i` has invalid value!\n";
+                return;
+            }
+
+            if (slot_i >= DataSize)
+            {
+                std::cerr << "ERROR: `MemoryAllocator::mark_destroyed`: `slot_i` has invalid value!\n";
+                return;
+            }
+
+            if (this->instances.at(slot_i) != nullptr)
+            {
+                this->instances.at(slot_i) = nullptr;
+                --this->number_of_instances;
+            }
+        }
+
+    private:
+        const int datatype;
+        std::array<ontology::AbstractConsoleLispSpecialFormOverload*, DataSize> instances {};
         data::Queue<DataSize> free_slot_id_queue {};
         std::size_t number_of_instances { 0 };
     };

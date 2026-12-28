@@ -82,13 +82,13 @@ namespace yli::data
 
         const ontology::AbstractMovable& get_const_movable_ref() const;
 
-        bool set_new_value(const std::string& value_string);
+        std::optional<AnyValue> set_new_value(const std::string& value_string);
 
         // copy constructor.
         AnyValue(const AnyValue& original) = default;
 
         // constructor for optional `AnyValue`.
-        explicit AnyValue(const std::optional<AnyValue> original);
+        explicit AnyValue(const std::optional<AnyValue>& original);
 
         // common constructors.
 
@@ -137,6 +137,8 @@ namespace yli::data
         explicit AnyValue(std::vector<std::uint64_t>& std_vector_uint64_t_ref);
 
         explicit AnyValue(std::vector<float>& std_vector_float_ref);
+
+        explicit AnyValue(std::vector<double>& std_vector_double_ref);
 
         // Fixed-size vectors.
         explicit AnyValue(glm::vec3& glm_vec3_ref);
@@ -197,23 +199,21 @@ namespace yli::data
             std::int64_t,
             std::uint64_t,
             // Strings.
-            std::reference_wrapper<std::string>,
-            std::reference_wrapper<const std::string>,
+            std::string,
             // Variable-size vectors.
-            std::reference_wrapper<std::vector<std::int8_t>>,
-            std::reference_wrapper<std::vector<std::uint8_t>>,
-            std::reference_wrapper<std::vector<std::int16_t>>,
-            std::reference_wrapper<std::vector<std::uint16_t>>,
-            std::reference_wrapper<std::vector<std::int32_t>>,
-            std::reference_wrapper<std::vector<std::uint32_t>>,
-            std::reference_wrapper<std::vector<std::int64_t>>,
-            std::reference_wrapper<std::vector<std::uint64_t>>,
-            std::reference_wrapper<std::vector<float>>,
+            std::vector<std::int8_t>,
+            std::vector<std::uint8_t>,
+            std::vector<std::int16_t>,
+            std::vector<std::uint16_t>,
+            std::vector<std::int32_t>,
+            std::vector<std::uint32_t>,
+            std::vector<std::int64_t>,
+            std::vector<std::uint64_t>,
+            std::vector<float>,
+            std::vector<double>,
             // Fixed-size vectors.
-            std::reference_wrapper<glm::vec3>,
-            std::reference_wrapper<const glm::vec3>,
-            std::reference_wrapper<glm::vec4>,
-            std::reference_wrapper<const glm::vec4>,
+            glm::vec3,
+            glm::vec4,
             // Ontology.
             // `yli::ontology` datatypes, 'entity' path.
             std::reference_wrapper<ontology::Entity>,

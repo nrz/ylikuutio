@@ -21,8 +21,10 @@
 #include "text_input_history.hpp"
 #include "scrollback_buffer.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
-#include "code/ylikuutio/lisp/legacy_parser.hpp"
-#include "code/ylikuutio/lisp/legacy_executor.hpp"
+#include "code/ylikuutio/lisp/scanner.hpp"
+#include "code/ylikuutio/lisp/parser.hpp"
+#include "code/ylikuutio/lisp/evaluator.hpp"
+#include "code/ylikuutio/lisp/error_log.hpp"
 #include "code/ylikuutio/ontology/universe.hpp"
 #include "code/ylikuutio/ontology/console.hpp"
 #include "code/ylikuutio/ontology/callback_magic_numbers.hpp"
@@ -39,6 +41,7 @@
 namespace yli::ontology
 {
     class GenericParentModule;
+    class LispContext;
     class CallbackEngine;
     class CallbackObject;
     class ConsoleCallbackEngine;
@@ -129,13 +132,15 @@ namespace yli::console
     // -> 8. active, in temp input (edit historical input, that is, copy it to temp input for editing)
 
     ConsoleLogicModule::ConsoleLogicModule(
+        ontology::LispContext& context,
         TextInput& new_input,
         TextInput& temp_input,
         TextInputHistory& text_input_history,
         ScrollbackBuffer& scrollback_buffer,
         const std::size_t n_columns,
         const std::size_t n_rows)
-        : new_input { new_input },
+        : context { context },
+          new_input { new_input },
           temp_input { temp_input },
           text_input_history { text_input_history },
           scrollback_buffer { scrollback_buffer },
@@ -872,6 +877,7 @@ namespace yli::console
     {
         if (!console.console_logic_module.get_active_in_console())
         {
+            std::cerr << "ERROR: `ConsoleLogicModule::enter_key`: not active in console!\n";
             return std::nullopt;
         }
 
@@ -895,23 +901,67 @@ namespace yli::console
         // Store new input prefixed with prompt to scrollback buffer.
         console.scrollback_buffer.add_to_buffer(input_string);
 
-        std::vector<std::string> parameter_vector;
-        std::string command;
+        std::vector<data::AnyValue> values {};
 
-        console.new_input.clear();
-
-        if (lisp::legacy_parse(console.command_history.at(console.command_history.size() - 1).data(), command,
-                               parameter_vector))
+        if (const lisp::Scanner scanner { active_input->data() }; !scanner.get_is_success()) [[unlikely]]
         {
-            const std::optional<data::AnyValue> any_value = lisp::legacy_execute(console, command, parameter_vector);
-            console.console_logic_module.enter_new_input();
-            console.console_logic_module.invalidate_temp_input();
-            return any_value;
+            console.print_text("Scanning failed!");
+
+            for (const lisp::Error& error : scanner.get_error_log().get_errors())
+            {
+                console.print_text(error.get_message());
+            }
+        }
+        else [[likely]]
+        {
+            if (const lisp::Parser parser { console.console_logic_module.context, scanner.get_token_list() };
+                !parser.get_is_success()) [[unlikely]]
+            {
+                console.print_text("Parsing failed!");
+
+                for (const lisp::Error& error : parser.get_error_log().get_errors())
+                {
+                    console.print_text(error.get_message());
+                }
+            }
+            else [[likely]]
+            {
+                lisp::ErrorLog error_log {};
+                if (const lisp::Evaluator evaluator {
+                        console.console_logic_module.context,
+                        parser.get_syntax_tree_list(),
+                        error_log
+                    };
+                    !evaluator.get_is_success()) [[unlikely]]
+                {
+                    console.print_text("Evaluating failed!");
+
+                    for (const lisp::Error& error : evaluator.get_error_log().get_errors())
+                    {
+                        console.print_text(error.get_message());
+                    }
+                }
+                else [[likely]]
+                {
+                    for (const data::AnyValue& value : evaluator.get_values())
+                    {
+                        values.emplace_back(value);
+                        console.print_text(value.get_string());
+                    }
+                }
+            }
         }
 
+        console.new_input.clear();
         console.console_logic_module.enter_new_input();
         console.console_logic_module.invalidate_temp_input();
-        return std::nullopt;
+
+        if (values.empty()) [[unlikely]]
+        {
+            return std::nullopt;
+        }
+
+        return data::AnyValue { values.at(0) };
     }
 
     std::optional<data::AnyValue> ConsoleLogicModule::ctrl_c(

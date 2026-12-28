@@ -25,6 +25,10 @@
 #include "code/ylikuutio/data/any_value.hpp"
 #include "code/ylikuutio/data/wrap.hpp"
 #include "code/ylikuutio/lisp/lisp_templates.hpp"
+#include "code/ylikuutio/lisp/error.hpp"
+#include "code/ylikuutio/lisp/error_type.hpp"
+#include "code/ylikuutio/lisp/error_log.hpp"
+#include "code/ylikuutio/lisp/lisp_exception.hpp"
 
 // Include standard headers
 #include <cstddef>    // std::size_t
@@ -76,10 +80,10 @@ namespace yli::ontology
             Universe& universe,
             GenericParentModule* const console_lisp_function_parent_module,
             std::optional<data::AnyValue> (*callback)(Types...))
-            : AbstractConsoleLispFunctionOverload(std::move(allocation_data), application, universe, console_lisp_function_parent_module),
+            : AbstractConsoleLispFunctionOverload(std::move(allocation_data), application, universe,
+                                                  console_lisp_function_parent_module),
               callback(callback)
-        {
-        }
+        { }
 
         ~ConsoleLispFunctionOverload() override = default;
 
@@ -92,7 +96,7 @@ namespace yli::ontology
             return "yli::ontology::ConsoleLispFunctionOverload*";
         }
 
-        Result execute(const std::vector<std::string>& parameter_vector) override
+        Result execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) override
         {
             const auto console_lisp_function_parent =
                     static_cast<ConsoleLispFunction*>(this->get_parent());
@@ -127,12 +131,17 @@ namespace yli::ontology
                 parameter_vector,
                 parameter_i);
 
-            if (arg_tuple)
+            if (arg_tuple.has_value())
             {
                 return Result(std::apply(this->callback, *arg_tuple));
             }
 
-            return Result(false);
+            if (!error_log.empty())
+            {
+                throw lisp::LispException { lisp::Error { error_log.at(0) } };
+            }
+
+            throw lisp::LispException { lisp::Error { lisp::ErrorType { lisp::ErrorType::Value::RUNTIME_ERROR } } };
         }
 
     private:
@@ -155,7 +164,7 @@ namespace yli::ontology
             }
 
             // Not all parameters were bound. Binding failed.
-            return std::nullopt;
+            throw lisp::LispException { lisp::Error { lisp::ErrorType { lisp::ErrorType::Value::BINDING_FAILED } } };
         }
 
         template<typename, typename T1, typename... RestTypes>

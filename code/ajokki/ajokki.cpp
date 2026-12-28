@@ -83,6 +83,7 @@ namespace yli::memory
 namespace yli::ontology
 {
     class Scene;
+    class Console;
     class AbstractEntityFactory;
 }
 
@@ -256,7 +257,7 @@ namespace ajokki
         ConsoleStruct my_console_struct(0, 39, 15, 0);
         my_console_struct.global_name = "my_console";
         std::cout << "Creating Console* my_console ...\n";
-        Console* const my_console = this->core.entity_factory.create_console(my_console_struct);
+        yli::ontology::Console* const my_console = this->core.entity_factory.create_console(my_console_struct);
 
         if (my_console == nullptr)
         {
@@ -270,7 +271,7 @@ namespace ajokki
         ConsoleStruct mini_console_struct(0, 39, 15, 0);
         mini_console_struct.global_name = "mini_console";
         std::cout << "Creating Console* mini_console ...\n";
-        Console* const mini_console = this->core.entity_factory.create_console(mini_console_struct);
+        yli::ontology::Console* const mini_console = this->core.entity_factory.create_console(mini_console_struct);
 
         if (mini_console == nullptr)
         {
@@ -347,11 +348,11 @@ namespace ajokki
         std::cout << "Font2d created successfully.\n";
         my_font_2d->set_global_name("my_font_2d");
 
-        Console::bind_to_new_font_2d(*my_console, *my_font_2d);
+        yli::ontology::Console::bind_to_new_font_2d(*my_console, *my_font_2d);
         my_console->print_text("Welcome! Please write \"help!\" for more");
         my_console->print_text("information.");
 
-        Console::bind_to_new_font_2d(*mini_console, *my_font_2d);
+        yli::ontology::Console::bind_to_new_font_2d(*mini_console, *my_font_2d);
         mini_console->print_text("Welcome to mini_console!");
         mini_console->print_text("Please write \"miniactivate! my_console\"");
         mini_console->print_text("to get back to \"my_console\".");
@@ -491,7 +492,7 @@ namespace ajokki
         action_mode_input_mode->activate();
 
         InputModeStruct my_console_mode_input_mode_struct;
-        my_console_mode_input_mode_struct.console_master = Request<Console>("my_console");
+        my_console_mode_input_mode_struct.console_master = Request<yli::ontology::Console>("my_console");
         my_console_mode_input_mode_struct.global_name = "my_console_mode_input_mode";
         my_console_mode_input_mode_struct.is_text_input_mode = true;
         InputMode* const my_console_mode_input_mode = this->core.entity_factory.create_input_mode(
@@ -504,7 +505,7 @@ namespace ajokki
         yli::snippets::set_console_mode_keyrelease_callback_engines_or_throw(*my_console_mode_input_mode, "my_console");
 
         InputModeStruct mini_console_mode_input_mode_struct;
-        mini_console_mode_input_mode_struct.console_master = Request<Console>("mini_console");
+        mini_console_mode_input_mode_struct.console_master = Request<yli::ontology::Console>("mini_console");
         mini_console_mode_input_mode_struct.global_name = "mini_console_mode_input_mode";
         mini_console_mode_input_mode_struct.is_text_input_mode = true;
         InputMode* const mini_console_mode_input_mode = this->core.entity_factory.create_input_mode(

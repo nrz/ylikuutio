@@ -31,6 +31,8 @@
 
 namespace yli::lisp
 {
+    class ErrorType;
+
     class Scanner
     {
     public:
@@ -49,7 +51,7 @@ namespace yli::lisp
 
         std::optional<Token> scan_token();
 
-        void add_error(ErrorType error_type);
+        void add_error(const ErrorType& error_type);
 
         bool get_is_digit_or_dot_or_minus() const;
 

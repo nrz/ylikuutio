@@ -64,6 +64,8 @@
 #include "compute_task.hpp"
 #include "console_lisp_function.hpp"
 #include "abstract_console_lisp_function_overload.hpp"
+#include "console_lisp_special_form.hpp"
+#include "abstract_console_lisp_special_form_overload.hpp"
 #include "request.hpp"
 #include "request_resolver.hpp"
 #include "variable_struct.hpp"
@@ -106,7 +108,9 @@
 #include "console_callback_parameter_struct.hpp"
 #include "compute_task_struct.hpp"
 #include "console_lisp_function_struct.hpp"
+#include "console_lisp_special_form_struct.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
+#include "code/ylikuutio/lisp/special_form_type.hpp"
 #include "code/ylikuutio/memory/memory_system.hpp"
 #include "code/ylikuutio/memory/memory_allocator.hpp"
 #include "code/ylikuutio/memory/memory_allocator_types.hpp"
@@ -119,6 +123,11 @@
 #include <string>    // std::string
 #include <utility>   // std::forward, std::move
 #include <variant>   // std::holds_alternative, std::variant, std::visit
+
+namespace yli::lisp
+{
+    enum class SpecialFormType;
+}
 
 namespace yli::core
 {
@@ -418,7 +427,8 @@ namespace yli::ontology
                 TypeEnumType::WAYPOINT,
                 waypoint_struct.scene,
                 waypoint_struct,
-                this->get_generic_master_module<AbstractMovable, MovableController>(waypoint_struct.movable_controller_master));
+                this->get_generic_master_module<AbstractMovable, MovableController>(
+                    waypoint_struct.movable_controller_master));
         }
 
         Camera* create_camera(const CameraStruct& camera_struct) const final
@@ -439,7 +449,8 @@ namespace yli::ontology
                 TypeEnumType::CAMERA,
                 camera_struct.scene,
                 camera_struct,
-                this->get_generic_master_module<AbstractMovable, MovableController>(camera_struct.movable_controller_master));
+                this->get_generic_master_module<AbstractMovable, MovableController>(
+                    camera_struct.movable_controller_master));
         }
 
         // TODO: implement `create_camera_widget` here!
@@ -494,7 +505,8 @@ namespace yli::ontology
         HeightmapSector* create_heightmap_sector(const HeightmapSectorStruct& heightmap_sector_struct) const final
         {
             return static_cast<HeightmapSector*>(this->template create_child_of_known_parent_type<
-                HeightmapSector, HeightmapSector, Heightmap, memory::HeightmapSectorMemoryAllocator, HeightmapSectorStruct>(
+                HeightmapSector, HeightmapSector, Heightmap, memory::HeightmapSectorMemoryAllocator,
+                HeightmapSectorStruct>(
                 TypeEnumType::HEIGHTMAP_SECTOR,
                 heightmap_sector_struct.heightmap_parent,
                 heightmap_sector_struct,
@@ -692,7 +704,8 @@ namespace yli::ontology
                 TypeEnumType::TEXT_3D,
                 text_3d_struct.scene,
                 text_3d_struct,
-                this->get_generic_master_module<AbstractMovable, MovableController>(text_3d_struct.movable_controller_master),
+                this->get_generic_master_module<AbstractMovable, MovableController>(
+                    text_3d_struct.movable_controller_master),
                 this->get_generic_master_module<Text3d, VectorFont>(text_3d_struct.vector_font_master));
         }
 
@@ -855,6 +868,85 @@ namespace yli::ontology
             return abstract_console_lisp_function_overload;
         }
 
+        ConsoleLispSpecialForm* create_console_lisp_special_form(
+            const ConsoleLispSpecialFormStruct& console_lisp_special_form_struct) const final
+        {
+            return this->create_child_of_known_parent_type<
+                ConsoleLispSpecialForm, ConsoleLispSpecialForm, Console, memory::ConsoleLispSpecialFormMemoryAllocator,
+                ConsoleLispSpecialFormStruct>(
+                TypeEnumType::CONSOLE_LISP_SPECIAL_FORM,
+                console_lisp_special_form_struct.console_parent,
+                console_lisp_special_form_struct);
+        }
+
+        template<typename... Args>
+        AbstractConsoleLispSpecialFormOverload* create_console_lisp_special_form_overload(
+            const lisp::SpecialFormType special_form_type,
+            const std::string& name,
+            const Request<Console>& console_request,
+            std::optional<data::AnyValue> (*callback)(Args...))
+        {
+            Console* const console = resolve_request<Console>(console_request, this->get_universe().registry);
+
+            if (console == nullptr)
+            {
+                std::cerr <<
+                        "ERROR: `EntityFactory::create_console_lisp_special_form_overload`: `console` is `nullptr`!\n";
+                return nullptr;
+            }
+
+            Entity* const console_lisp_special_form_entity = this->get_universe().get_entity(name);
+
+            ConsoleLispSpecialForm* console_lisp_special_form = nullptr;
+
+            if (console_lisp_special_form_entity == nullptr)
+            {
+                // There was not any `Entity` with that name.
+                const ConsoleLispSpecialFormStruct console_lisp_special_form_struct { Request(console), special_form_type };
+                console_lisp_special_form = this->create_console_lisp_special_form(console_lisp_special_form_struct);
+
+                if (console_lisp_special_form == nullptr)
+                {
+                    // Creating `ConsoleLispSpecialForm` failed.
+                    std::cerr <<
+                            "ERROR: `EntityFactory::create_console_lisp_special_form_overload`: creating `ConsoleLispSpecialForm` failed!\n";
+                    return nullptr;
+                }
+
+                // OK, set a name for the newly created `ConsoleLispSpecialForm`.
+                console_lisp_special_form->set_global_name(name);
+            }
+            else
+            {
+                console_lisp_special_form = dynamic_cast<ConsoleLispSpecialForm*>(console_lisp_special_form_entity);
+
+                if (console_lisp_special_form == nullptr)
+                {
+                    // The name is in use and the `Entity` is not a `ConsoleLispSpecialForm`.
+                    std::cerr <<
+                            "ERROR: `EntityFactory::create_console_lisp_special_form_overload`: referred `Entity` is not a `ConsoleLispSpecialForm`!\n";
+                    return nullptr;
+                }
+            }
+
+            memory::AbstractMemoryAllocator& generic_allocator =
+                    this->memory_system.template get_or_create_allocator<
+                        memory::GenericConsoleLispSpecialFormOverloadMemoryAllocator>(
+                        TypeEnumType::GENERIC_CONSOLE_LISP_SPECIAL_FORM_OVERLOAD);
+
+            auto& allocator =
+                    static_cast<memory::GenericConsoleLispSpecialFormOverloadMemoryAllocator&>(generic_allocator);
+
+            AbstractConsoleLispSpecialFormOverload* const abstract_console_lisp_special_form_overload = allocator.
+                    build_in(
+                        this->application,
+                        this->get_universe(),
+                        &console_lisp_special_form->parent_of_generic_console_lisp_special_form_overloads,
+                        callback);
+            abstract_console_lisp_special_form_overload->set_global_name(name);
+            return abstract_console_lisp_special_form_overload;
+        }
+
         template<EcosystemDerivative T, typename EcosystemDerivativeMemoryAllocator,
             EcosystemStructDerivativeOrEcosystemStruct EcosystemDerivativeStruct, typename... ModuleArgs>
         T* create_ecosystem_derivative(
@@ -931,7 +1023,8 @@ namespace yli::ontology
                 this->get_generic_master_module<AbstractMovable, MovableController>(
                     object_derivative_struct.movable_controller_master),
                 this->get_generic_master_module<Object, Species>(object_derivative_struct.species_master),
-                this->get_generic_master_module<AbstractMovable, ShapeType>(object_derivative_struct.sphere_shape_master),
+                this->get_generic_master_module<AbstractMovable, ShapeType>(
+                    object_derivative_struct.sphere_shape_master),
                 std::forward<ModuleArgs>(module_args)...));
 
             return object_derivative;
@@ -985,7 +1078,8 @@ namespace yli::ontology
                 this->get_generic_master_module<AbstractMovable, MovableController>(
                     holobiont_derivative_struct.movable_controller_master),
                 this->get_generic_master_module<Holobiont, Symbiosis>(holobiont_derivative_struct.symbiosis_master),
-                this->get_generic_master_module<AbstractMovable, ShapeType>(holobiont_derivative_struct.sphere_shape_master),
+                this->get_generic_master_module<AbstractMovable, ShapeType>(
+                    holobiont_derivative_struct.sphere_shape_master),
                 std::forward<ModuleArgs>(module_args)...));
 
             if (holobiont_derivative != nullptr)

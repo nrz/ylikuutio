@@ -60,6 +60,8 @@
 #include "code/ylikuutio/ontology/compute_task.hpp"
 #include "code/ylikuutio/ontology/console_lisp_function.hpp"
 #include "code/ylikuutio/ontology/abstract_console_lisp_function_overload.hpp"
+#include "code/ylikuutio/ontology/console_lisp_special_form.hpp"
+#include "code/ylikuutio/ontology/abstract_console_lisp_special_form_overload.hpp"
 
 namespace yli::memory
 {
@@ -105,6 +107,8 @@ namespace yli::memory
     using ComputeTaskMemoryAllocator                 = MemoryAllocator<ontology::ComputeTask, 256>;
     using ConsoleLispFunctionMemoryAllocator                = MemoryAllocator<ontology::ConsoleLispFunction, 256>;
     using GenericConsoleLispFunctionOverloadMemoryAllocator = MemoryAllocator<ontology::AbstractConsoleLispFunctionOverload, 256>;
+    using ConsoleLispSpecialFormMemoryAllocator                = MemoryAllocator<ontology::ConsoleLispSpecialForm, 256>;
+    using GenericConsoleLispSpecialFormOverloadMemoryAllocator = MemoryAllocator<ontology::AbstractConsoleLispSpecialFormOverload, 256>;
 }
 
 #endif

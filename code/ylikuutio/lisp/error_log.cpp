@@ -23,11 +23,9 @@
 
 namespace yli::lisp
 {
-    class TextPosition;
-
-    void ErrorLog::add_error(const TextPosition& text_position, ErrorType error_type)
+    void ErrorLog::add_error(Error&& error)
     {
-        this->errors.emplace_back(text_position, error_type);
+        this->errors.emplace_back(error);
     }
 
     const Error& ErrorLog::at(const std::size_t index) const
@@ -43,5 +41,10 @@ namespace yli::lisp
     std::size_t ErrorLog::size() const
     {
         return this->errors.size();
+    }
+
+    const std::vector<Error>& ErrorLog::get_errors() const
+    {
+        return this->errors;
     }
 }

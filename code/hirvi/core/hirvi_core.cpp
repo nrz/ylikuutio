@@ -36,6 +36,7 @@ namespace yli::core
 
 namespace yli::ontology
 {
+    class Console;
     struct UniverseStruct;
 }
 
@@ -83,7 +84,7 @@ namespace hirvi::core
             0, this->get_universe().get_window_width() / this->get_universe().get_font_size(), 15, 0);
         my_console_struct.global_name = "my_console";
         std::cout << "Creating Console* my_console ...\n";
-        Console* const my_console = this->entity_factory.create_console(my_console_struct);
+        yli::ontology::Console* const my_console = this->entity_factory.create_console(my_console_struct);
 
         if (my_console == nullptr)
         {
@@ -141,7 +142,7 @@ namespace hirvi::core
         std::cout << "Font2d created successfully.\n";
         my_font_2d->set_global_name("my_font_2d");
 
-        Console::bind_to_new_font_2d(*my_console, *my_font_2d);
+        yli::ontology::Console::bind_to_new_font_2d(*my_console, *my_font_2d);
         my_console->print_text("Welcome! Please write \"help!\" for more");
         my_console->print_text("information.");
 
@@ -183,7 +184,7 @@ namespace hirvi::core
 
         InputModeStruct my_console_mode_input_mode_struct;
         my_console_mode_input_mode_struct.global_name = "my_console_mode_input_mode";
-        my_console_mode_input_mode_struct.console_master = Request<Console>("my_console");
+        my_console_mode_input_mode_struct.console_master = Request<yli::ontology::Console>("my_console");
         my_console_mode_input_mode_struct.is_text_input_mode = true;
         InputMode* const my_console_mode_input_mode = this->entity_factory.create_input_mode(
             my_console_mode_input_mode_struct);

@@ -19,15 +19,20 @@
 #include "expr_visitor.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
 
+namespace yli::ontology
+{
+    class LispContext;
+}
+
 namespace yli::lisp
 {
-    void DefunExpr::accept_and_return_void(ExprVisitor& visitor)
+    void DefunExpr::accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const
     {
-        visitor.visit_defun_expr_and_return_void(*this);
+        visitor.visit_defun_expr_and_return_void(*this, lisp_context);
     }
 
-    data::AnyValue DefunExpr::accept_and_return_value(ExprVisitor& visitor)
+    data::AnyValue DefunExpr::accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const
     {
-        return visitor.visit_defun_expr_and_return_value(*this);
+        return visitor.visit_defun_expr_and_return_value(*this, lisp_context);
     }
 }

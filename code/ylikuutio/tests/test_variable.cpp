@@ -26,6 +26,7 @@
 #include "code/ylikuutio/ontology/variable_struct.hpp"
 #include "code/ylikuutio/ontology/ecosystem_struct.hpp"
 #include "code/ylikuutio/ontology/scene_struct.hpp"
+#include "code/ylikuutio/snippets/special_form_callback_snippets.hpp"
 
 // Include GLM
 #ifndef __GLM_GLM_HPP_INCLUDED
@@ -1099,8 +1100,8 @@ TEST(variables_must_be_initialized_appropriately, headless_universe_variable_uni
     ASSERT_NE(cartesian_coordinates_variable, nullptr);
     std::optional<yli::data::AnyValue> cartesian_coordinates_value = cartesian_coordinates_variable->get();
     ASSERT_NE(cartesian_coordinates_value, std::nullopt);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_value->data));
-    ASSERT_EQ(std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_value->data).get(), glm::vec3(1234.25f, 2345.50f, 3456.75f));
+    ASSERT_TRUE(std::holds_alternative<glm::vec3>(cartesian_coordinates_value->data));
+    ASSERT_EQ(std::get<glm::vec3>(cartesian_coordinates_value->data), glm::vec3(1234.25f, 2345.50f, 3456.75f));
 }
 
 TEST(variables_must_be_initialized_appropriately, headless_universe_variable_universe_x_y_z_cartesian_coordinates_activate_callbacks_and_read_callbacks)
@@ -1172,8 +1173,8 @@ TEST(variables_must_be_initialized_appropriately, headless_universe_variable_uni
     ASSERT_NE(cartesian_coordinates_variable, nullptr);
     std::optional<yli::data::AnyValue> cartesian_coordinates_value = cartesian_coordinates_variable->get();
     ASSERT_NE(cartesian_coordinates_value, std::nullopt);
-    ASSERT_TRUE(std::holds_alternative<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_value->data));
-    ASSERT_EQ(std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_value->data).get(), glm::vec3(1234.25f, 2345.50f, 3456.75f));
+    ASSERT_TRUE(std::holds_alternative<glm::vec3>(cartesian_coordinates_value->data));
+    ASSERT_EQ(std::get<glm::vec3>(cartesian_coordinates_value->data), glm::vec3(1234.25f, 2345.50f, 3456.75f));
 }
 
 TEST(variable_value_must_be_modified_appropriately, headless_universe_variable_universe_x_y_z_cartesian_coordinates_activate_callbacks_and_read_callbacks)
@@ -1226,21 +1227,21 @@ TEST(variable_value_must_be_modified_appropriately, headless_universe_variable_u
     ASSERT_NE(x_value, std::nullopt);
     ASSERT_TRUE(std::holds_alternative<float>(x_value->data));
     ASSERT_EQ(std::get<float>(x_value->data), 0.875f);
-    ASSERT_EQ(std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_variable->get()->data).get(), glm::vec3(0.875f, 2345.50f, 3456.75f));
+    ASSERT_EQ(std::get<glm::vec3>(cartesian_coordinates_variable->get()->data), glm::vec3(0.875f, 2345.50f, 3456.75f));
 
     y_variable->set("0.9375");
     std::optional<yli::data::AnyValue> y_value = y_variable->get();
     ASSERT_NE(y_value, std::nullopt);
     ASSERT_TRUE(std::holds_alternative<float>(y_value->data));
     ASSERT_EQ(std::get<float>(y_value->data), 0.9375f);
-    ASSERT_EQ(std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_variable->get()->data).get(), glm::vec3(0.875f, 0.9375f, 3456.75f));
+    ASSERT_EQ(std::get<glm::vec3>(cartesian_coordinates_variable->get()->data), glm::vec3(0.875f, 0.9375f, 3456.75f));
 
     z_variable->set("0.96875");
     std::optional<yli::data::AnyValue> z_value = z_variable->get();
     ASSERT_NE(z_value, std::nullopt);
     ASSERT_TRUE(std::holds_alternative<float>(z_value->data));
     ASSERT_EQ(std::get<float>(z_value->data), 0.96875f);
-    ASSERT_EQ(std::get<std::reference_wrapper<const glm::vec3>>(cartesian_coordinates_variable->get()->data).get(), glm::vec3(0.875f, 0.9375f, 0.96875f));
+    ASSERT_EQ(std::get<glm::vec3>(cartesian_coordinates_variable->get()->data), glm::vec3(0.875f, 0.9375f, 0.96875f));
 }
 
 TEST(variable_value_must_be_modified_appropriately, headless_universe_named_variable_originally_bool_true_new_value_true_no_activate_callback_no_read_callback)
@@ -2565,11 +2566,11 @@ TEST(variable_value_must_be_modified_appropriately, headless_universe_variable_w
     application.get_universe().create_variable(variable_struct, yli::data::AnyValue(bool_true));
     yli::ontology::Variable* const variable = application.get_universe().get_variable("foo");
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "false");
+    yli::snippets::set_variable_const_std_string(*variable, "false");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_FALSE(std::get<bool>(variable->variable_value.data));
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "true");
+    yli::snippets::set_variable_const_std_string(*variable, "true");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_TRUE(std::get<bool>(variable->variable_value.data));
 }
@@ -2584,11 +2585,11 @@ TEST(variable_value_must_be_modified_appropriately, headless_universe_variable_w
     application.get_universe().create_variable(variable_struct, yli::data::AnyValue(bool_false));
     yli::ontology::Variable* const variable = application.get_universe().get_variable("foo");
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "true");
+    yli::snippets::set_variable_const_std_string(*variable, "true");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_TRUE(std::get<bool>(variable->variable_value.data));
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "false");
+    yli::snippets::set_variable_const_std_string(*variable, "false");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_FALSE(std::get<bool>(variable->variable_value.data));
 }
@@ -2603,11 +2604,11 @@ TEST(variable_value_must_be_modified_appropriately, headless_universe_variable_w
     application.get_universe().create_variable(variable_struct, yli::data::AnyValue(bool_true));
     yli::ontology::Variable* const variable = application.get_universe().get_variable("foo");
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "true");
+    yli::snippets::set_variable_const_std_string(*variable, "true");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_TRUE(std::get<bool>(variable->variable_value.data));
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "false");
+    yli::snippets::set_variable_const_std_string(*variable, "false");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_FALSE(std::get<bool>(variable->variable_value.data));
 }
@@ -2622,11 +2623,11 @@ TEST(variable_value_must_be_modified_appropriately, headless_universe_variable_w
     application.get_universe().create_variable(variable_struct, yli::data::AnyValue(bool_false));
     yli::ontology::Variable* const variable = application.get_universe().get_variable("foo");
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "false");
+    yli::snippets::set_variable_const_std_string(*variable, "false");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_FALSE(std::get<bool>(variable->variable_value.data));
 
-    yli::ontology::Variable::set_variable_const_std_string(*variable, "true");
+    yli::snippets::set_variable_const_std_string(*variable, "true");
     ASSERT_TRUE(std::holds_alternative<bool>(variable->variable_value.data));
     ASSERT_TRUE(std::get<bool>(variable->variable_value.data));
 }

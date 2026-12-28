@@ -17,6 +17,7 @@
 
 #include "string_literal.hpp"
 #include "text_position.hpp"
+#include "error.hpp"
 #include "error_log.hpp"
 #include "token.hpp"
 
@@ -45,7 +46,7 @@ namespace yli::lisp
 
             if (!maybe_codepoint.has_value()) [[unlikely]]
             {
-                error_log.add_error(text_position, ErrorType::INVALID_UNICODE);
+                error_log.add_error(Error { text_position, ErrorType { ErrorType::Value::INVALID_UNICODE } });
                 return std::nullopt;
             }
 
@@ -54,7 +55,7 @@ namespace yli::lisp
             if (codepoint < 0x20) [[unlikely]]
             {
                 // Invalid codepoint. Report an error.
-                error_log.add_error(text_position, ErrorType::INVALID_CODEPOINT);
+                error_log.add_error(Error { text_position, ErrorType { ErrorType::Value::INVALID_CODEPOINT } });
             }
 
             text_position.next(codepoint);
@@ -74,7 +75,7 @@ namespace yli::lisp
                         maybe_second_codepoint.has_value())
                     {
                         // Scanning failed.
-                        error_log.add_error(text_position, ErrorType::INVALID_UNICODE);
+                        error_log.add_error(Error { text_position, ErrorType { ErrorType::Value::INVALID_UNICODE } });
                         return std::nullopt;
                     }
 
@@ -101,7 +102,9 @@ namespace yli::lisp
                     else
                     {
                         // ERROR: Invalid character after `\` escape. Report an error.
-                        error_log.add_error(text_position, ErrorType::INVALID_ESCAPE_SEQUENCE);
+                        error_log.add_error(Error {
+                            text_position, ErrorType { ErrorType::Value::INVALID_ESCAPE_SEQUENCE }
+                        });
                     }
 
                     break;
@@ -123,7 +126,9 @@ namespace yli::lisp
             text_position.get_offset(),
             text_position.get_line(),
             text_position.get_token_start_it() - text_position.get_cbegin() + 1);
-        error_log.add_error(opening_double_quote_position, ErrorType::CLOSING_DOUBLE_QUOTE_MISSING);
+        error_log.add_error(Error {
+            opening_double_quote_position, ErrorType { ErrorType::Value::CLOSING_DOUBLE_QUOTE_MISSING }
+        });
         return std::nullopt;
     }
 }

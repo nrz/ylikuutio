@@ -67,6 +67,7 @@ namespace yli::ontology
         class ConsoleCallbackParameter;
         class ComputeTask;
         class ConsoleLispFunction;
+        class ConsoleLispSpecialForm;
         struct CallbackEngineStruct;
         struct CallbackObjectStruct;
         struct VariableStruct;
@@ -105,6 +106,7 @@ namespace yli::ontology
         struct FontStruct;
         struct TextStruct;
         struct ConsoleLispFunctionStruct;
+        struct ConsoleLispSpecialFormStruct;
         struct CallbackParameterStruct;
         struct ComputeTaskStruct;
 
@@ -210,6 +212,9 @@ namespace yli::ontology
 
                 virtual ConsoleLispFunction* create_console_lisp_function(
                         const ConsoleLispFunctionStruct& console_lisp_function_struct) const = 0;
+
+                virtual ConsoleLispSpecialForm* create_console_lisp_special_form(
+                        const ConsoleLispSpecialFormStruct& console_lisp_special_form_struct) const = 0;
 
                 virtual ComputeTask* create_compute_task(const ComputeTaskStruct& compute_task_struct) const = 0;
         };

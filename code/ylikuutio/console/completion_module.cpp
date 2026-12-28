@@ -17,7 +17,6 @@
 
 #include "completion_module.hpp"
 #include "text_input.hpp"
-#include "code/ylikuutio/lisp/legacy_parser.hpp"
 #include "code/ylikuutio/ontology/universe.hpp"
 #include "code/ylikuutio/ontology/console.hpp"
 
@@ -51,7 +50,7 @@ namespace yli::console
             std::vector<std::string> parameter_vector;
             std::string command;
 
-            lisp::legacy_parse(input_string, command, parameter_vector);
+            // TODO: parse!
 
             if (command.empty() ||
                 (parameter_vector.empty() && input_string.back() != ' '))

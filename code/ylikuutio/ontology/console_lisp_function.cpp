@@ -22,6 +22,8 @@
 #include "console_lisp_function_struct.hpp"
 #include "get_number_of_descendants.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
+#include "code/ylikuutio/lisp/error_log.hpp"
+#include "code/ylikuutio/lisp/lisp_exception.hpp"
 
 // Include standard headers
 #include <cstddef> // std::size_t
@@ -75,8 +77,7 @@ namespace yli::ontology
               *this,
               this->registry,
               "generic_console_lisp_function_overloads")
-    {
-    }
+    { }
 
     std::size_t ConsoleLispFunction::get_number_of_children() const
     {
@@ -95,7 +96,8 @@ namespace yli::ontology
         return nullptr;
     }
 
-    std::optional<data::AnyValue> ConsoleLispFunction::execute(const std::vector<std::string>& parameter_vector) const
+    std::optional<data::AnyValue> ConsoleLispFunction::execute(const std::vector<std::string>& parameter_vector,
+                                                               lisp::ErrorLog& error_log) const
     {
         // The execution of a `ConsoleLispFunction` proceeds as follows:
         // The execution of `AbstractConsoleLispFunctionOverload` children of
@@ -118,14 +120,19 @@ namespace yli::ontology
         for (const auto it : this->parent_of_generic_console_lisp_function_overloads.child_pointer_vector)
         {
             Result result =
-                    static_cast<AbstractConsoleLispFunctionOverload*>(it)->execute(parameter_vector);
+                    static_cast<AbstractConsoleLispFunctionOverload*>(it)->execute(parameter_vector, error_log);
 
             if (result)
             {
-                return std::get<std::optional<data::AnyValue>>(result.data);
+                return result.data;
             }
         }
 
-        return std::nullopt;
+        if (!error_log.empty())
+        {
+            throw lisp::LispException { lisp::Error { error_log.at(0) } };
+        }
+
+        throw lisp::LispException { lisp::Error { lisp::ErrorType { lisp::ErrorType::Value::RUNTIME_ERROR } } };
     }
 }

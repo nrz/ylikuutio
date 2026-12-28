@@ -20,9 +20,19 @@
 
 #include "entity.hpp"
 
+// Include standard headers
+#include <memory>      // std::unique_ptr
+#include <string_view> // std::string_view
+
 namespace yli::core
 {
     class Application;
+}
+
+namespace yli::lisp
+{
+    class Token;
+    class CallableExpr;
 }
 
 namespace yli::memory
@@ -50,6 +60,12 @@ namespace yli::ontology
         LispContext& operator=(const LispContext&) = delete; // Delete copy assignment.
 
         ~LispContext() override = default;
+
+        virtual bool has_callable_expr(const lisp::Token& token) const = 0;
+
+        virtual std::unique_ptr<lisp::CallableExpr> get_callable_expr(const lisp::Token& token) = 0;
+
+        virtual void print_text(std::string_view text) = 0;
     };
 }
 

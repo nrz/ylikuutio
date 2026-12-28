@@ -24,9 +24,11 @@
 #include "unsigned_integer_expr.hpp"
 #include "signed_integer_expr.hpp"
 #include "floating_point_expr.hpp"
-#include "function_call_expr.hpp"
+#include "callable_expr.hpp"
 #include "text_position.hpp"
+#include "error.hpp"
 #include "error_type.hpp"
+#include "code/ylikuutio/ontology/lisp_context.hpp"
 
 // Include standard headers
 #include <cstddef> // std::size_t
@@ -38,8 +40,9 @@ namespace yli::lisp
 {
     class ErrorLog;
 
-    Parser::Parser(const TokenList& token_list)
-        : token_list { token_list },
+    Parser::Parser(ontology::LispContext& context, const TokenList& token_list)
+        : context { context },
+          token_list { token_list },
           is_success { this->parse() }
     { }
 
@@ -104,7 +107,7 @@ namespace yli::lisp
 
                 // Error: empty parenthesis block.
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::EMPTY_PARENTHESIS_BLOCK);
+                this->add_error(ErrorType { ErrorType::Value::EMPTY_PARENTHESIS_BLOCK }, text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS &&
                      !paren_token_stack.empty() &&
@@ -148,7 +151,8 @@ namespace yli::lisp
             {
                 // Error: left square bracket and right parenthesis do not match!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::LEFT_SQUARE_BRACKET_WITH_RIGHT_PARENTHESIS);
+                this->add_error(ErrorType { ErrorType::Value::LEFT_SQUARE_BRACKET_WITH_RIGHT_PARENTHESIS },
+                                text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS &&
                      !paren_token_stack.empty() &&
@@ -156,7 +160,7 @@ namespace yli::lisp
             {
                 // Error: left square bracket and right parenthesis do not match!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::LEFT_CURLY_BRACE_WITH_RIGHT_PARENTHESIS);
+                this->add_error(ErrorType { ErrorType::Value::LEFT_CURLY_BRACE_WITH_RIGHT_PARENTHESIS }, text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_SQUARE_BRACKET &&
                      !paren_token_stack.empty() &&
@@ -164,7 +168,8 @@ namespace yli::lisp
             {
                 // Error: left parenthesis and right square bracket do not match!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::LEFT_PARENTHESIS_WITH_RIGHT_SQUARE_BRACKET);
+                this->add_error(ErrorType { ErrorType::Value::LEFT_PARENTHESIS_WITH_RIGHT_SQUARE_BRACKET },
+                                text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_SQUARE_BRACKET &&
                      !paren_token_stack.empty() &&
@@ -172,7 +177,8 @@ namespace yli::lisp
             {
                 // Error: left parenthesis and right square bracket do not match!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::LEFT_CURLY_BRACE_WITH_RIGHT_SQUARE_BRACKET);
+                this->add_error(ErrorType { ErrorType::Value::LEFT_CURLY_BRACE_WITH_RIGHT_SQUARE_BRACKET },
+                                text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_CURLY_BRACE &&
                      !paren_token_stack.empty() &&
@@ -180,7 +186,7 @@ namespace yli::lisp
             {
                 // Error: left parenthesis and right curly brace do not match!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::LEFT_PARENTHESIS_WITH_RIGHT_CURLY_BRACE);
+                this->add_error(ErrorType { ErrorType::Value::LEFT_PARENTHESIS_WITH_RIGHT_CURLY_BRACE }, text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_CURLY_BRACE &&
                      !paren_token_stack.empty() &&
@@ -188,35 +194,54 @@ namespace yli::lisp
             {
                 // Error: left square bracket and right curly brace do not match!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::LEFT_SQUARE_BRACKET_WITH_RIGHT_CURLY_BRACE);
+                this->add_error(ErrorType { ErrorType::Value::LEFT_SQUARE_BRACKET_WITH_RIGHT_CURLY_BRACE },
+                                text_position);
             }
             else if (token.get_type() == TokenType::RIGHT_PARENTHESIS)
             {
                 // Error: no matching left parenthesis!
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::MATCHING_LEFT_PARENTHESIS_MISSING);
+                this->add_error(ErrorType { ErrorType::Value::MATCHING_LEFT_PARENTHESIS_MISSING }, text_position);
+            }
+            else if (token.get_type() == TokenType::RIGHT_SQUARE_BRACKET)
+            {
+                // Error: no matching left square bracket!
+                const TextPosition text_position = token.get_text_position();
+                this->add_error(ErrorType { ErrorType::Value::MATCHING_LEFT_SQUARE_BRACKET_MISSING }, text_position);
+            }
+            else if (token.get_type() == TokenType::RIGHT_CURLY_BRACE)
+            {
+                // Error: no matching left curly brace!
+                const TextPosition text_position = token.get_text_position();
+                this->add_error(ErrorType { ErrorType::Value::MATCHING_LEFT_CURLY_BRACE_MISSING }, text_position);
             }
             else if (token.get_type() == TokenType::IDENTIFIER &&
                      current_parent == nullptr &&
+                     context.has_callable_expr(token) &&
                      paren_token_stack.size() > 1)
             {
-                // This is a function call (not top level).
-                Token function_call = token;
-                function_call.set_type(TokenType::FUNCTION_CALL);
-                current_parent = this->bind_to_parent_or_become_root(parent_stack.top(),
-                                                                     std::make_unique<FunctionCallExpr>(
-                                                                         function_call));
+                // This is a callable call (not top level).
+                current_parent = this->bind_to_parent_or_become_root(
+                    parent_stack.top(),
+                    context.get_callable_expr(token));
             }
             else if (token.get_type() == TokenType::IDENTIFIER &&
                      current_parent == nullptr &&
+                     context.has_callable_expr(token) &&
                      paren_token_stack.size() == 1)
             {
-                // This is a top-level function call.
-                Token function_call = token;
-                function_call.set_type(TokenType::FUNCTION_CALL);
-                current_parent = this->bind_to_parent_or_become_root(current_parent,
-                                                                     std::make_unique<FunctionCallExpr>(
-                                                                         function_call));
+                // This is a top-level callable call.
+                current_parent = this->bind_to_parent_or_become_root(
+                    current_parent,
+                    context.get_callable_expr(token));
+            }
+            else if (token.get_type() == TokenType::IDENTIFIER &&
+                     current_parent == nullptr &&
+                     !paren_token_stack.empty())
+            {
+                // Syntax error: an identifier does not match know callable types.
+                const TextPosition text_position = token.get_text_position();
+                this->add_error(ErrorType { ErrorType::Value::CALLABLE_EXPECTED }, text_position);
             }
             else if (token.get_type() == TokenType::IDENTIFIER)
             {
@@ -227,7 +252,7 @@ namespace yli::lisp
             {
                 // Syntax error: an identifier is expected after opening parenthesis.
                 const TextPosition text_position = token.get_text_position();
-                this->error_log.add_error(text_position, ErrorType::FUNCTION_CALL_EXPECTED);
+                this->add_error(ErrorType { ErrorType::Value::CALLABLE_EXPECTED }, text_position);
             }
             else if (token.get_type() == TokenType::QUOTE)
             {
@@ -264,7 +289,7 @@ namespace yli::lisp
             Token token = paren_token_stack.top();
             paren_token_stack.pop();
             const TextPosition text_position = token.get_text_position();
-            this->error_log.add_error(text_position, ErrorType::MATCHING_RIGHT_PARENTHESIS_MISSING);
+            this->add_error(ErrorType { ErrorType::Value::MATCHING_RIGHT_PARENTHESIS_MISSING }, text_position);
         }
 
         return this->error_log.empty();
@@ -292,6 +317,6 @@ namespace yli::lisp
 
     void Parser::add_error(const ErrorType error_type, const TextPosition& text_position)
     {
-        this->error_log.add_error(text_position, error_type);
+        this->error_log.add_error(Error { text_position, error_type });
     }
 }

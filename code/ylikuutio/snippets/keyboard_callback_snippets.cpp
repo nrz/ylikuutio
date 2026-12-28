@@ -338,11 +338,10 @@ namespace yli::snippets
             return std::nullopt;
         }
 
-        if (!std::holds_alternative<std::reference_wrapper<std::string>>(entity_name_string_any_value->data) &&
-                !std::holds_alternative<std::reference_wrapper<const std::string>>(entity_name_string_any_value->data))
+        if (!std::holds_alternative<std::string>(entity_name_string_any_value->data))
         {
             std::cerr << "ERROR: `yli::snippets::delete_entity`: invalid datatype.\n";
-            std::cerr << "Datatype should be `std::reference_wrapper<std::string>` or `std::reference_wrapper<const std::string>`\n";
+            std::cerr << "Datatype should be `std::string`\n";
             return std::nullopt;
         }
 
@@ -377,11 +376,10 @@ namespace yli::snippets
             return std::nullopt;
         }
 
-        if (!std::holds_alternative<std::reference_wrapper<std::string>>(species_entity_name_string_any_value->data) &&
-                !std::holds_alternative<std::reference_wrapper<const std::string>>(species_entity_name_string_any_value->data))
+        if (!std::holds_alternative<std::string>(species_entity_name_string_any_value->data))
         {
             std::cerr << "ERROR: `yli::snippets::switch_to_new_material`: invalid datatype.\n";
-            std::cerr << "Datatype should be `std::reference_wrapper<std::string>` or `std::reference_wrapper<const std::string>`\n";
+            std::cerr << "Datatype should be `std::string`\n";
             return std::nullopt;
         }
 
@@ -411,11 +409,10 @@ namespace yli::snippets
             return std::nullopt;
         }
 
-        if (!std::holds_alternative<std::reference_wrapper<std::string>>((*material_name_string_any_value).data) &&
-                !std::holds_alternative<std::reference_wrapper<const std::string>>((*material_name_string_any_value).data))
+        if (!std::holds_alternative<std::string>(material_name_string_any_value->data))
         {
             std::cerr << "ERROR: `yli::snippets::switch_to_new_material`: invalid datatype.\n";
-            std::cerr << "Datatype should be `std::reference_wrapper<std::string>` or `std::reference_wrapper<const std::string>`\n";
+            std::cerr << "Datatype should be `std::string`\n";
             return std::nullopt;
         }
 
@@ -455,11 +452,10 @@ namespace yli::snippets
             return std::nullopt;
         }
 
-        if (!std::holds_alternative<std::reference_wrapper<std::string>>(object_entity_name_string_any_value->data) &&
-                !std::holds_alternative<std::reference_wrapper<const std::string>>(object_entity_name_string_any_value->data))
+        if (!std::holds_alternative<std::string>(object_entity_name_string_any_value->data))
         {
             std::cerr << "ERROR: `yli::snippets::transform_into_new_species`: invalid datatype.\n";
-            std::cerr << "Datatype should be `std::reference_wrapper<std::string>` or `std::reference_wrapper<const std::string>`\n";
+            std::cerr << "Datatype should be `std::string`\n";
             return std::nullopt;
         }
 
@@ -489,11 +485,10 @@ namespace yli::snippets
             return std::nullopt;
         }
 
-        if (!std::holds_alternative<std::reference_wrapper<std::string>>(species_name_string_any_value->data) &&
-                !std::holds_alternative<std::reference_wrapper<const std::string>>(species_name_string_any_value->data))
+        if (!std::holds_alternative<std::string>(species_name_string_any_value->data))
         {
             std::cerr << "ERROR: `yli::snippets::transform_into_new_species`: arg 1 is of invalid datatype.\n";
-            std::cerr << "Datatype should be `std::reference_wrapper<std::string>` or `std::reference_wrapper<const std::string>`\n";
+            std::cerr << "Datatype should be `std::string`\n";
             return std::nullopt;
         }
 

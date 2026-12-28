@@ -18,19 +18,24 @@
 #ifndef YLIKUUTIO_LISP_LAMBDA_EXPR_HPP_INCLUDED
 #define YLIKUUTIO_LISP_LAMBDA_EXPR_HPP_INCLUDED
 
-#include "expr.hpp"
+#include "callable_expr.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
+
+namespace yli::ontology
+{
+    class LispContext;
+}
 
 namespace yli::lisp
 {
     class ExprVisitor;
 
-    class LambdaExpr final : public Expr
+    class LambdaExpr final : public CallableExpr
     {
     public:
-        void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
 
-        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
     };
 }
 

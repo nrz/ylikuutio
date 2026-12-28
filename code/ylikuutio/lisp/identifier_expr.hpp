@@ -21,6 +21,11 @@
 #include "expr.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
 
+namespace yli::ontology
+{
+    class LispContext;
+}
+
 namespace yli::lisp
 {
     class Token;
@@ -32,9 +37,9 @@ namespace yli::lisp
         // Terminal expression.
         explicit IdentifierExpr(const Token& token);
 
-        void accept_and_return_void(ExprVisitor& visitor) override;
+        void accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
 
-        data::AnyValue accept_and_return_value(ExprVisitor& visitor) override;
+        data::AnyValue accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const override;
     };
 }
 

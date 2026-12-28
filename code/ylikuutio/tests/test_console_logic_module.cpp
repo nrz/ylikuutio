@@ -16,11 +16,14 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "gtest/gtest.h"
+#include "code/mock/mock_application.hpp"
 #include "code/ylikuutio/console/console_state.hpp"
 #include "code/ylikuutio/console/console_logic_module.hpp"
 #include "code/ylikuutio/console/text_input.hpp"
 #include "code/ylikuutio/console/text_input_history.hpp"
 #include "code/ylikuutio/console/scrollback_buffer.hpp"
+#include "code/ylikuutio/ontology/console.hpp"
+#include "code/ylikuutio/ontology/console_struct.hpp"
 
 // Include standard headers
 #include <limits>   // std::numeric_limits
@@ -28,11 +31,15 @@
 
 TEST(console_logic_module_must_be_initialized_appropriately, console_logic_module)
 {
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     ASSERT_EQ(console_logic_module.get(), yli::console::ConsoleState::INACTIVE_IN_NEW_INPUT);
     ASSERT_FALSE(console_logic_module.get_active_in_console());
     ASSERT_FALSE(console_logic_module.get_active_in_new_input());
@@ -53,11 +60,15 @@ TEST(console_logic_module_must_be_initialized_appropriately, console_logic_modul
 TEST(activation_must_work_appropriately, inactive_in_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
 
     console_logic_module.activate();
     ASSERT_EQ(console_logic_module.get(), yli::console::ConsoleState::ACTIVE_IN_NEW_INPUT);
@@ -75,11 +86,15 @@ TEST(activation_must_work_appropriately, inactive_in_new_input)
 TEST(deactivation_must_work_appropriately, active_in_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     console_logic_module.enter_new_input();
 
@@ -100,11 +115,15 @@ TEST(deactivation_must_work_appropriately, active_in_new_input)
 TEST(editing_current_input_must_work_appropriately, editing_current_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
 
     const yli::console::TextInput* const active_input = console_logic_module.edit_input();
@@ -118,11 +137,15 @@ TEST(editing_current_input_must_work_appropriately, editing_current_input)
 TEST(changing_to_scrollback_buffer_must_fail_appropriately, inactive_in_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
 
     ASSERT_FALSE(console_logic_module.enter_scrollback_buffer());
     ASSERT_EQ(console_logic_module.get(), yli::console::ConsoleState::INACTIVE_IN_NEW_INPUT);
@@ -139,11 +162,15 @@ TEST(changing_to_scrollback_buffer_must_fail_appropriately, inactive_in_new_inpu
 TEST(changing_to_historical_input_must_fail_appropriately, inactive_in_new_input_and_no_historical_input_yet)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
 
     ASSERT_FALSE(console_logic_module.enter_historical_input());
     ASSERT_EQ(console_logic_module.get(), yli::console::ConsoleState::INACTIVE_IN_NEW_INPUT);
@@ -160,11 +187,15 @@ TEST(changing_to_historical_input_must_fail_appropriately, inactive_in_new_input
 TEST(changing_to_historical_input_must_fail_appropriately, inactive_in_new_input_but_with_historical_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
 
@@ -181,11 +212,15 @@ TEST(changing_to_historical_input_must_fail_appropriately, inactive_in_new_input
 TEST(changing_to_historical_input_must_fail_appropriately, active_in_new_input_but_no_historical_input_yet)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.enter_new_input();
 
     ASSERT_FALSE(console_logic_module.enter_historical_input());
@@ -202,11 +237,15 @@ TEST(changing_to_historical_input_must_fail_appropriately, active_in_new_input_b
 TEST(entering_new_input_from_new_input_must_work_appropriately, no_change)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
 
     std::optional<yli::console::ConsoleState> console_state = console_logic_module.enter_new_input();
@@ -227,11 +266,15 @@ TEST(entering_new_input_from_new_input_must_work_appropriately, no_change)
 TEST(entering_historical_input_from_new_input_must_work_appropriately, historical_input_from_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -254,11 +297,15 @@ TEST(entering_historical_input_from_new_input_must_work_appropriately, historica
 TEST(editing_historical_input_must_work_appropriately, editing_historical_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -275,11 +322,15 @@ TEST(editing_historical_input_must_work_appropriately, editing_historical_input)
 TEST(entering_scrollback_buffer_from_new_input_must_work_appropriately, scrollback_buffer_from_new_input_n_columns_1_n_rows_1_input_a)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer, 1, 1);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer, 1, 1);
     console_logic_module.activate();
     new_input.add_characters("a");
     text_input_history.add_to_history(new_input);
@@ -305,11 +356,15 @@ TEST(entering_scrollback_buffer_from_new_input_must_work_appropriately, scrollba
 TEST(entering_new_input_from_historical_input_must_work_appropriately, new_input_from_historical_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -333,11 +388,15 @@ TEST(entering_new_input_from_historical_input_must_work_appropriately, new_input
 TEST(entering_historical_input_from_historical_input_must_work_appropriately, historical_input_from_historical_input_no_effect)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -361,11 +420,15 @@ TEST(entering_historical_input_from_historical_input_must_work_appropriately, hi
 TEST(entering_temp_input_from_historical_input_must_work_appropriately, temp_input_from_historical_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -390,11 +453,15 @@ TEST(entering_temp_input_from_historical_input_must_work_appropriately, temp_inp
 TEST(editing_temp_input_must_work_appropriately, editing_temp_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -413,11 +480,15 @@ TEST(editing_temp_input_must_work_appropriately, editing_temp_input)
 TEST(entering_scrollback_buffer_from_historical_input_must_work_appropriately, scrollback_buffer_from_historical_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -441,11 +512,15 @@ TEST(entering_scrollback_buffer_from_historical_input_must_work_appropriately, s
 TEST(entering_new_input_from_temp_input_must_work_appropriately, new_input_from_temp_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     console_logic_module.enter_historical_input();
     console_logic_module.enter_temp_input();
@@ -466,11 +541,15 @@ TEST(entering_new_input_from_temp_input_must_work_appropriately, new_input_from_
 TEST(entering_historical_input_from_temp_input_must_work_appropriately, historical_input_from_temp_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -493,11 +572,15 @@ TEST(entering_historical_input_from_temp_input_must_work_appropriately, historic
 TEST(entering_temp_input_from_temp_input_must_work_appropriately, temp_input_from_temp_input_no_effect)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -521,11 +604,15 @@ TEST(entering_temp_input_from_temp_input_must_work_appropriately, temp_input_fro
 TEST(entering_scrollback_buffer_from_temp_input_must_work_appropriately, scrollback_buffer_from_temp_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -549,11 +636,15 @@ TEST(entering_scrollback_buffer_from_temp_input_must_work_appropriately, scrollb
 TEST(entering_new_input_from_scrollback_buffer_must_work_appropriately, new_input_from_scrollback_buffer)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     console_logic_module.enter_scrollback_buffer();
 
@@ -573,11 +664,15 @@ TEST(entering_new_input_from_scrollback_buffer_must_work_appropriately, new_inpu
 TEST(entering_historical_input_from_scrollback_buffer_must_fail_appropriately, historical_input_from_scrollback_buffer)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     console_logic_module.enter_scrollback_buffer();
 
@@ -595,11 +690,15 @@ TEST(entering_historical_input_from_scrollback_buffer_must_fail_appropriately, h
 TEST(entering_scrollback_buffer_from_scrollback_buffer_must_work_appropriately, scrollback_buffer_from_scrollback_buffer_while_in_new_input_no_effect)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     console_logic_module.enter_scrollback_buffer();
 
@@ -619,11 +718,15 @@ TEST(entering_scrollback_buffer_from_scrollback_buffer_must_work_appropriately, 
 TEST(entering_scrollback_buffer_from_scrollback_buffer_must_work_appropriately, scrollback_buffer_from_scrollback_buffer_while_in_historical_input_no_effect)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -646,11 +749,15 @@ TEST(entering_scrollback_buffer_from_scrollback_buffer_must_work_appropriately, 
 TEST(entering_scrollback_buffer_from_scrollback_buffer_must_work_appropriately, scrollback_buffer_from_scrollback_buffer_while_in_temp_input_no_effect)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -675,11 +782,15 @@ TEST(entering_scrollback_buffer_from_scrollback_buffer_must_work_appropriately, 
 TEST(exiting_scrollback_buffer_must_work_appropriately, scrollback_buffer_while_in_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer, 1, 1);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer, 1, 1);
     console_logic_module.activate();
     new_input.add_characters("a");
     text_input_history.add_to_history(new_input);
@@ -697,11 +808,15 @@ TEST(exiting_scrollback_buffer_must_work_appropriately, scrollback_buffer_while_
 TEST(exiting_scrollback_buffer_must_work_appropriately, scrollback_buffer_while_in_historical_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -719,11 +834,15 @@ TEST(exiting_scrollback_buffer_must_work_appropriately, scrollback_buffer_while_
 TEST(exiting_scrollback_buffer_must_work_appropriately, scrollback_buffer_while_in_temp_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -743,11 +862,15 @@ TEST(exiting_scrollback_buffer_must_work_appropriately, scrollback_buffer_while_
 TEST(editing_historical_input_and_returning_to_new_input_must_work_appropriately, editing_historical_input_and_returning_to_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -775,11 +898,15 @@ TEST(editing_historical_input_and_returning_to_new_input_must_work_appropriately
 TEST(adding_x_to_historical_input_and_returning_to_new_input_must_work_appropriately, adding_x_to_historical_input_and_returning_to_new_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);
@@ -809,11 +936,15 @@ TEST(adding_x_to_historical_input_and_returning_to_new_input_must_work_appropria
 TEST(invalidating_temp_input_must_clear_temp_input_and_reset_temp_input_index, temp_input)
 {
     // Do the necessary setup.
+    mock::MockApplication application;
+    yli::ontology::ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    yli::ontology::Console* const console = application.get_abstract_entity_factory().create_console(
+            console_struct);
     yli::console::TextInput new_input(yli::console::TextInputType::NEW_INPUT);
     yli::console::TextInput temp_input(yli::console::TextInputType::TEMP_INPUT);
     yli::console::TextInputHistory text_input_history;
     yli::console::ScrollbackBuffer scrollback_buffer;
-    yli::console::ConsoleLogicModule console_logic_module(new_input, temp_input, text_input_history, scrollback_buffer);
+    yli::console::ConsoleLogicModule console_logic_module(*console, new_input, temp_input, text_input_history, scrollback_buffer);
     console_logic_module.activate();
     new_input.add_characters("abc");
     text_input_history.add_to_history(new_input);

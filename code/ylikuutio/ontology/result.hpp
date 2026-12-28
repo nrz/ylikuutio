@@ -23,7 +23,6 @@
 // Include standard headers
 #include <optional> // std::optional
 #include <utility>  // std::move
-#include <variant>  // std::holds_alternative, std::variant
 
 namespace yli::ontology
 {
@@ -44,22 +43,17 @@ namespace yli::ontology
         {
         }
 
-        explicit Result(const bool success)
-            : data { success }
-        {
-        }
-
         explicit operator bool() const
         {
-            if (std::holds_alternative<std::optional<data::AnyValue>>(this->data))
+            if (this->data.has_value())
             {
                 return true;
             }
 
-            return std::get<bool>(this->data);
+            return false;
         }
 
-        std::variant<std::optional<data::AnyValue>, bool> data {};
+        std::optional<data::AnyValue> data {};
     };
 }
 

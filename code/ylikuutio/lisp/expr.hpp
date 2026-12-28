@@ -26,6 +26,11 @@
 #include <memory>  // std::unique_ptr
 #include <vector>  // std::vector
 
+namespace yli::ontology
+{
+    class LispContext;
+}
+
 namespace yli::lisp
 {
     class ExprVisitor;
@@ -112,7 +117,7 @@ namespace yli::lisp
 
         [[nodiscard]] const Token& get_token() const;
 
-        [[nodiscard]] const Expr& at(const std::size_t index) const;
+        [[nodiscard]] const Expr& at(std::size_t index) const;
 
         [[nodiscard]] Expr& last() const;
 
@@ -120,9 +125,11 @@ namespace yli::lisp
 
         void emplace_back(std::unique_ptr<Expr> expr);
 
-        virtual void accept_and_return_void(ExprVisitor& visitor) = 0;
+        const std::vector<std::unique_ptr<Expr>>& get_children() const;
 
-        virtual data::AnyValue accept_and_return_value(ExprVisitor& visitor) = 0;
+        virtual void accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const = 0;
+
+        virtual data::AnyValue accept_and_return_value(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const = 0;
 
     private:
         const Token token;
