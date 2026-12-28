@@ -606,6 +606,7 @@ add_library(ylikuutio STATIC
         code/ylikuutio/lisp/set_special_form_expr.hpp
         code/ylikuutio/lisp/signed_integer_expr.cpp
         code/ylikuutio/lisp/signed_integer_expr.hpp
+        code/ylikuutio/lisp/special_form_type.hpp
         code/ylikuutio/lisp/string_expr.cpp
         code/ylikuutio/lisp/string_expr.hpp
         code/ylikuutio/lisp/string_literal.cpp
