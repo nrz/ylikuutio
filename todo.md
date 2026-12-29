@@ -15,7 +15,11 @@
 - [ ] BUG/CONSOLE/UI Ajokki: `miniactivate my_console` in `mini_console` and then exiting `my_console` leaves console text on screen, which it should not.
 
 ## Next tasks
+- [ ] YLILISP Pass numerical values to YliLisp functions and special forms as numbers instead of strings.
+- [ ] YLILISP Implement member/slot access to YliLisp.
+- [ ] YLILISP Implement `LispContext` scope to YliLisp.
 - [ ] YLILISP Implement semantic analyzer for YliLisp.
+- [ ] YLILISP/CONSOLE/UI Implement context-sensitive autocomplete to YliLisp REPL.
 - [ ] YLILISP Implement intermediate code generator for YliLisp.
 - [ ] YLILISP Implement intermediate code optimizer for YliLisp.
 - [ ] LIBRARIES/DATA/TERRAIN/TOOLS Use libgeotiff to load GeoTIFF elevation model 2 m data of the National Land Survey of Finland (`yli_convert`). https://github.com/OSGeo/libgeotiff
