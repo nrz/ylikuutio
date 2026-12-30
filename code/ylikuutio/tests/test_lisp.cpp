@@ -69,7 +69,7 @@ TEST(evaluating_variables_must_work_appropriately, evaluate_float_variable)
     text_input->add_characters("x");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_generic_parent_module<ConsoleLispFunction>(),
+                                      *console->get_universe().get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -151,7 +151,7 @@ TEST(adding_literals_must_work_appropriately, add_2_floats)
     text_input->add_characters("(+ 1.0 2.0)");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_generic_parent_module<ConsoleLispFunction>(),
+                                      *console->get_universe().get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -182,7 +182,7 @@ TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_
     text_input->add_characters("(* (/ 4 3) (* 3.14159265 (* 6371 (* 6371 6371))))");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_generic_parent_module<ConsoleLispFunction>(),
+                                      *console->get_universe().get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -225,7 +225,7 @@ TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_
     text_input->add_characters("(* (/ 4 3) (* pi (* r (* r r))))");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_generic_parent_module<ConsoleLispFunction>(),
+                                      *console->get_universe().get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -261,7 +261,7 @@ TEST(set_variable_const_std_string_must_work_appropriately, set_variable_const_s
     text_input->add_characters("(set! x 2.0)");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_generic_parent_module<ConsoleLispFunction>(),
+                                      *console->get_universe().get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
