@@ -192,6 +192,49 @@ TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_
     ASSERT_LT(std::get<float>(result->data), 1.084e12f);
 }
 
+TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_float_variables)
+{
+    MockApplication application;
+    auto& entity_factory = application.get_entity_factory();
+    Universe& universe = application.get_universe();
+
+    {
+        VariableStruct x_variable_struct { universe, &universe };
+        x_variable_struct.local_name = "pi";
+        entity_factory.create_variable(x_variable_struct, AnyValue { 3.14159265 });
+    }
+    {
+        VariableStruct x_variable_struct { universe, &universe };
+        x_variable_struct.local_name = "r";
+        entity_factory.create_variable(x_variable_struct, AnyValue { 6371.0 });
+    }
+
+    ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    Console* const console = entity_factory.create_console(
+        console_struct);
+    entity_factory.create_console_lisp_function_overload("*",
+                                                         Request(console),
+                                                         &yli::snippets::multiply_2_floats);
+    entity_factory.create_console_lisp_function_overload("/",
+                                                         Request(console),
+                                                         &yli::snippets::divide_2_floats);
+    console->activate();
+    console->console_logic_module.activate();
+    TextInput* const text_input = console->console_logic_module.edit_input();
+    ASSERT_NE(text_input, nullptr);
+    text_input->add_characters("(* (/ 4 3) (* pi (* r (* r r))))");
+    std::optional result {
+        ConsoleLogicModule::enter_key(nullptr, nullptr,
+                                      *console->get_generic_parent_module<ConsoleLispFunction>(),
+                                      *console)
+    };
+    ASSERT_TRUE(result.has_value());
+    ASSERT_FALSE(std::holds_alternative<std::monostate>(result->data));
+    ASSERT_TRUE(std::holds_alternative<float>(result->data));
+    ASSERT_GT(std::get<float>(result->data), 1.083e12f);
+    ASSERT_LT(std::get<float>(result->data), 1.084e12f);
+}
+
 TEST(set_variable_const_std_string_must_work_appropriately, set_variable_const_std_string)
 {
     MockApplication application;
