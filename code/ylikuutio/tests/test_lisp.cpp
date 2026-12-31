@@ -69,7 +69,7 @@ TEST(evaluating_variables_must_work_appropriately, evaluate_float_variable)
     text_input->add_characters("x");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_universe().get_generic_parent_module<Console>(),
+                                      *universe.get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -115,7 +115,7 @@ TEST(adding_variables_must_work_appropriately, add_2_floats)
     ASSERT_EQ(text_input->data(), "(+ x y)");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_universe().get_generic_parent_module<Console>(),
+                                      *universe.get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -151,7 +151,7 @@ TEST(adding_literals_must_work_appropriately, add_2_floats)
     text_input->add_characters("(+ 1.0 2.0)");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_universe().get_generic_parent_module<Console>(),
+                                      *universe.get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -182,7 +182,7 @@ TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_
     text_input->add_characters("(* (/ 4 3) (* 3.14159265 (* 6371 (* 6371 6371))))");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_universe().get_generic_parent_module<Console>(),
+                                      *universe.get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
@@ -199,14 +199,14 @@ TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_
     Universe& universe = application.get_universe();
 
     {
-        VariableStruct x_variable_struct { universe, &universe };
-        x_variable_struct.local_name = "pi";
-        entity_factory.create_variable(x_variable_struct, AnyValue { 3.14159265 });
+        VariableStruct pi_variable_struct { universe, &universe };
+        pi_variable_struct.local_name = "pi";
+        entity_factory.create_variable(pi_variable_struct, AnyValue { 3.14159265 });
     }
     {
-        VariableStruct x_variable_struct { universe, &universe };
-        x_variable_struct.local_name = "r";
-        entity_factory.create_variable(x_variable_struct, AnyValue { 6371.0 });
+        VariableStruct r_variable_struct { universe, &universe };
+        r_variable_struct.local_name = "r";
+        entity_factory.create_variable(r_variable_struct, AnyValue { 6371.0 });
     }
 
     ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
@@ -225,7 +225,7 @@ TEST(computing_earth_volume_must_work_appropriately, compute_earth_volume_using_
     text_input->add_characters("(* (/ 4 3) (* pi (* r (* r r))))");
     std::optional result {
         ConsoleLogicModule::enter_key(nullptr, nullptr,
-                                      *console->get_universe().get_generic_parent_module<Console>(),
+                                      *universe.get_generic_parent_module<Console>(),
                                       *console)
     };
     ASSERT_TRUE(result.has_value());
