@@ -384,3 +384,47 @@ TEST(setting_3_variables_must_work_appropriately, set_variable_const_std_string)
     // `Entity` member functions of `Console`.
     ASSERT_EQ(console->get_number_of_non_variable_children(), 1);
 }
+
+TEST(adding_and_setting_variable_must_work_appropriately, set_variable_const_std_string)
+{
+    MockApplication application;
+    auto& entity_factory = application.get_entity_factory();
+    Universe& universe = application.get_universe();
+
+    VariableStruct x_variable_struct { universe, &universe };
+    x_variable_struct.local_name = "x";
+    Variable* const x = entity_factory.create_variable(x_variable_struct, AnyValue { 1.0f });
+    ASSERT_TRUE(std::holds_alternative<float>(x->variable_value.data));
+    ASSERT_EQ(std::get<float>(x->variable_value.data), 1.0f);
+
+    ConsoleStruct console_struct(0, 39, 15, 0); // Some dummy dimensions.
+    Console* const console = entity_factory.create_console(
+        console_struct);
+    entity_factory.create_console_lisp_function_overload("+",
+                                                         Request(console),
+                                                         &yli::snippets::add_2_floats);
+    entity_factory.create_console_lisp_special_form_overload(yli::lisp::SpecialFormType::SET,
+                                                             "set!",
+                                                             Request(console),
+                                                             &yli::snippets::set_variable_const_std_string);
+    console->activate();
+    console->console_logic_module.activate();
+    TextInput* const text_input = console->console_logic_module.edit_input();
+    ASSERT_NE(text_input, nullptr);
+    text_input->add_characters("(set! x (+ 3.0 4.0))");
+    std::optional result {
+        ConsoleLogicModule::enter_key(nullptr, nullptr,
+                                      *console->get_universe().get_generic_parent_module<Console>(),
+                                      *console)
+    };
+    ASSERT_TRUE(result.has_value());
+    ASSERT_FALSE(std::holds_alternative<std::monostate>(result->data));
+    ASSERT_TRUE(std::holds_alternative<float>(result->data));
+    ASSERT_EQ(std::get<float>(result->data), 7.0f);
+
+    ASSERT_TRUE(std::holds_alternative<float>(x->variable_value.data));
+    ASSERT_EQ(std::get<float>(x->variable_value.data), 7.0f);
+
+    // `Entity` member functions of `Console`.
+    ASSERT_EQ(console->get_number_of_non_variable_children(), 2);
+}
