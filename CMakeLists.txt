@@ -890,7 +890,6 @@ add_library(ylikuutio STATIC
         code/ylikuutio/ontology/registry.hpp
         code/ylikuutio/ontology/request.hpp
         code/ylikuutio/ontology/request_resolver.hpp
-        code/ylikuutio/ontology/result.hpp
         code/ylikuutio/ontology/scene.cpp
         code/ylikuutio/ontology/scene.hpp
         code/ylikuutio/ontology/scene_struct.hpp

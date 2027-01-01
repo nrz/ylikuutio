@@ -125,7 +125,7 @@ namespace yli::lisp
 
         void emplace_back(std::unique_ptr<Expr> expr);
 
-        const std::vector<std::unique_ptr<Expr>>& get_children() const;
+        [[nodiscard]] const std::vector<std::unique_ptr<Expr>>& get_children() const;
 
         virtual void accept_and_return_void(const ExprVisitor& visitor, ontology::LispContext& lisp_context) const = 0;
 

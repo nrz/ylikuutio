@@ -25,7 +25,6 @@
 
 // Include standard headers
 #include <cstddef> // std::size_t
-#include <optional> // std::optional
 #include <string>   // std::string
 #include <string_view> // std::string_view
 #include <vector>   // std::vector
@@ -83,7 +82,7 @@ namespace yli::ontology
 
         Scene* get_scene() const override;
 
-        std::optional<data::AnyValue> execute(const std::vector<std::string>& parameter_vector,
+        data::AnyValue execute(const std::vector<std::string>& parameter_vector,
                                               lisp::ErrorLog& error_log) const;
 
         template<typename T1, std::size_t DataSize>

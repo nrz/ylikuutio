@@ -21,7 +21,6 @@
 #include "abstract_console_lisp_special_form_overload.hpp"
 #include "console.hpp"
 #include "console_lisp_special_form.hpp"
-#include "result.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
 #include "code/ylikuutio/data/wrap.hpp"
 #include "code/ylikuutio/lisp/lisp_templates.hpp"
@@ -92,7 +91,7 @@ namespace yli::ontology
             return "yli::ontology::ConsoleLispSpecialFormOverload*";
         }
 
-        Result execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) override
+        data::AnyValue execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) override
         {
             const auto console_lisp_special_form_parent =
                     static_cast<ConsoleLispSpecialForm*>(this->get_parent());
@@ -129,7 +128,12 @@ namespace yli::ontology
 
             if (arg_tuple.has_value())
             {
-                return Result(std::apply(this->callback, *arg_tuple));
+                if (std::optional result { std::apply(this->callback, *arg_tuple) }; result.has_value()) [[likely]]
+                {
+                    return result.value();
+                }
+
+                throw lisp::LispException { lisp::Error { lisp::ErrorType { lisp::ErrorType::Value::RUNTIME_ERROR } } };
             }
 
             if (!error_log.empty())

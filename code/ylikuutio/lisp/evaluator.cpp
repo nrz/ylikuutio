@@ -55,13 +55,12 @@ namespace yli::lisp
         {
             for (const std::unique_ptr<Expr>& expr : this->syntax_tree_list.data())
             {
-                data::AnyValue value { expr->accept_and_return_value(*this, this->context) };
-                this->values.emplace_back(value);
+                this->values.emplace_back(expr->accept_and_return_value(*this, this->context));
             }
 
             return true;
         }
-        catch (LispException lisp_exception)
+        catch (const LispException& lisp_exception)
         {
             this->context.print_text(lisp_exception.get_error().get_message());
             return false;
@@ -189,7 +188,7 @@ namespace yli::lisp
                                        {
                                            return child_value.get_string();
                                        });
-                return data::AnyValue { console_lisp_function->execute(string_parameter_vector, this->error_log) };
+                return console_lisp_function->execute(string_parameter_vector, this->error_log);
             }
         }
 
@@ -238,7 +237,7 @@ namespace yli::lisp
 
                 std::vector parameter_vector {
                     data::AnyValue { std::string { target_expr->get_token().get_lexeme() } },
-                    data::AnyValue { value_expr->accept_and_return_value(*this, lisp_context) }
+                    value_expr->accept_and_return_value(*this, lisp_context)
                 };
 
                 // TODO: remove this conversion into strings by enabling `ConsoleLispSpecialFormOverload` to

@@ -18,7 +18,6 @@
 #include "console_lisp_special_form.hpp"
 #include "console.hpp"
 #include "abstract_console_lisp_special_form_overload.hpp"
-#include "result.hpp"
 #include "console_lisp_special_form_struct.hpp"
 #include "get_number_of_descendants.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
@@ -26,7 +25,6 @@
 
 // Include standard headers
 #include <cstddef> // std::size_t
-#include <optional> // std::optional
 #include <string>   // std::string
 #include <string_view> // std::string_view
 #include <utility>     // std::move
@@ -97,7 +95,7 @@ namespace yli::ontology
         return nullptr;
     }
 
-    std::optional<data::AnyValue> ConsoleLispSpecialForm::execute(const std::vector<std::string>& parameter_vector,
+    data::AnyValue ConsoleLispSpecialForm::execute(const std::vector<std::string>& parameter_vector,
                                                                   lisp::ErrorLog& error_log) const
     {
         // The execution of a `ConsoleLispSpecialForm` proceeds as follows:
@@ -120,13 +118,7 @@ namespace yli::ontology
 
         for (const auto it : this->parent_of_generic_console_lisp_special_form_overloads.child_pointer_vector)
         {
-            Result result =
-                    static_cast<AbstractConsoleLispSpecialFormOverload*>(it)->execute(parameter_vector, error_log);
-
-            if (result)
-            {
-                return result.data;
-            }
+            return static_cast<AbstractConsoleLispSpecialFormOverload*>(it)->execute(parameter_vector, error_log);
         }
 
         if (!error_log.empty())

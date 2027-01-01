@@ -18,7 +18,6 @@
 #include "console_lisp_function.hpp"
 #include "console.hpp"
 #include "abstract_console_lisp_function_overload.hpp"
-#include "result.hpp"
 #include "console_lisp_function_struct.hpp"
 #include "get_number_of_descendants.hpp"
 #include "code/ylikuutio/data/any_value.hpp"
@@ -27,7 +26,6 @@
 
 // Include standard headers
 #include <cstddef> // std::size_t
-#include <optional> // std::optional
 #include <string>   // std::string
 #include <string_view> // std::string_view
 #include <utility>     // std::move
@@ -96,7 +94,7 @@ namespace yli::ontology
         return nullptr;
     }
 
-    std::optional<data::AnyValue> ConsoleLispFunction::execute(const std::vector<std::string>& parameter_vector,
+    data::AnyValue ConsoleLispFunction::execute(const std::vector<std::string>& parameter_vector,
                                                                lisp::ErrorLog& error_log) const
     {
         // The execution of a `ConsoleLispFunction` proceeds as follows:
@@ -119,13 +117,7 @@ namespace yli::ontology
 
         for (const auto it : this->parent_of_generic_console_lisp_function_overloads.child_pointer_vector)
         {
-            Result result =
-                    static_cast<AbstractConsoleLispFunctionOverload*>(it)->execute(parameter_vector, error_log);
-
-            if (result)
-            {
-                return result.data;
-            }
+            return static_cast<AbstractConsoleLispFunctionOverload*>(it)->execute(parameter_vector, error_log);
         }
 
         if (!error_log.empty())

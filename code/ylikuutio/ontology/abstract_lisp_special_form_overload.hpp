@@ -19,7 +19,7 @@
 #define YLIKUUTIO_ONTOLOGY_ABSTRACT_LISP_SPECIAL_FORM_OVERLOAD_HPP_INCLUDED
 
 #include "entity.hpp"
-#include "result.hpp"
+#include "code/ylikuutio/data/any_value.hpp"
 
 // Include standard headers
 #include <string>     // std::string
@@ -55,7 +55,7 @@ namespace yli::ontology
 
         ~AbstractLispSpecialFormOverload() override = default;
 
-        virtual Result execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) = 0;
+        virtual data::AnyValue execute(const std::vector<std::string>& parameter_vector, lisp::ErrorLog& error_log) = 0;
     };
 }
 
